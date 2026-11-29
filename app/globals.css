@@ -974,3 +974,18 @@ html.nav-open .header-tools .icon-btn { color: white; background: #30394a; }
     .header-phone { padding-inline: 7px; font-size: 13px; }
     .header-phone svg { display: none; }
 }
+
+.brief-page { width: min(100%, 780px); margin-inline: auto; display: grid; gap: 16px; }
+.brief, .brief form, .brief-field { display: grid; gap: 12px; }
+.brief { padding: clamp(18px, 4vw, 40px); }
+.brief h2 { scroll-margin-top: calc(var(--topbar-h) + 20px); }
+.brief progress { width: 100%; height: 6px; accent-color: var(--brand); }
+.brief input:not([type=radio],[type=checkbox]), .brief textarea {
+    width: 100%; min-width: 0; padding: 10px 14px; border-radius: 10px; border: 1px solid var(--line-strong);
+    background: var(--card-2); color: var(--ink); font: inherit;
+}
+.brief textarea { resize: vertical; }
+.brief fieldset { min-width: 0; border: 1px solid var(--line); border-radius: 12px; padding: 14px; }
+.brief-options { display: flex; flex-wrap: wrap; gap: 8px 18px; }
+.brief-options label { display: inline-flex; gap: 7px; align-items: center; cursor: pointer; }
+.brief .btn-row { margin-block-start: 12px; }
