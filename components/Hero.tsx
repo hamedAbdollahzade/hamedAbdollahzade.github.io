@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import {localePath} from "@/lib/locale";
 import {useLocale} from "./LocaleProvider";
 import OpenChat from "./OpenChat";
@@ -21,7 +22,8 @@ export default function Hero() {
                     <h1 className="vh-title" id="hero-title">{h.heroTitle} <span className="vh-accent">{h.heroAccent}</span></h1>
                     <p className="vh-lead">{h.heroLead}</p>
                     <div className="btn-row vh-actions">
-                        <OpenChat className="btn btn--lg" topic={h.heroCtaTopic}>{h.heroCta}</OpenChat>
+                        <Link className="btn btn--lg" href="/project-brief/">{locale === "fa" ? "تکمیل فرم اطلاعات پروژه" : "Website project brief (Persian)"}</Link>
+                        <OpenChat className="btn btn--lg vh-ghost" topic={h.heroCtaTopic}>{h.heroCta}</OpenChat>
                         <a className="btn btn--lg vh-ghost" href={localePath(locale, "/#learn")}>{h.heroSecondary}</a>
                     </div>
                     <ul className="vh-points">{h.heroPoints.map((x: string) => <li key={x}>{x}</li>)}</ul>

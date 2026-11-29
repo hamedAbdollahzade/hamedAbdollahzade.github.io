@@ -168,7 +168,6 @@ export default function HomeView({locale}: {locale: Locale}) {
                     <h2 id="contact-title">{t.home.ctaTitle}</h2>
                     <p>{t.home.ctaText}</p>
                     <div className="btn-row">
-                        <Link className="btn btn--lg" href="/project-brief/">{locale === "fa" ? "تکمیل فرم اطلاعات پروژه" : "Website project brief (Persian)"}</Link>
                         <OpenChat className="btn btn--lg">{t.home.startChat}</OpenChat>
                         <a className="btn btn--lg btn--wa" href={waLink(t.chat.defaultWa)} target="_blank" rel="noopener noreferrer"><WhatsAppIcon/>{t.footer.whatsapp}</a>
                         <a className="btn btn--lg btn--ghost" href={`tel:${brand.phone}`}><PhoneIcon/>{t.home.callPhone}</a>

@@ -8,7 +8,7 @@ export default function ProjectBriefPage() {
     return <Shell crumbs={[{label: title}]}>
         <section className="brief-page">
             <h1>{title}</h1>
-            <p>پاسخ‌های شما مبنای طراحی، برآورد هزینه و زمان‌بندی پروژه است. اگر دربارهٔ موردی مطمئن نیستید، در بخش توضیحات بنویسید «نیاز به مشاوره دارم».</p>
+            <p>برای شروع، راه تماس و یک توضیح کوتاه دربارهٔ سایت مورد نظرتان بنویسید. بودجه و زمان راه‌اندازی اختیاری‌اند.</p>
             <ProjectBrief/>
         </section>
     </Shell>;

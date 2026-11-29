@@ -29,7 +29,7 @@ const BOOT_SCRIPT = `(function () {
 
     document.addEventListener("animationend", onAnimationEnd);
     // Keep the document usable if styles fail to load or the animation is interrupted.
-    var fallback = setTimeout(finishIntro, 8500);
+    var fallback = setTimeout(finishIntro, 4000);
     html.classList.add("intro-on");
 })();`;
 
