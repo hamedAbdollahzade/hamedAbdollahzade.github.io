@@ -3,7 +3,7 @@
 import Link from "next/link";
 import {usePathname} from "next/navigation";
 import {Fragment, useEffect, useState} from "react";
-import type {CSSProperties, MouseEvent, ReactNode} from "react";
+import type {CSSProperties, ReactNode} from "react";
 import {getBrand, getProjects, getServices} from "@/data/localized";
 import {localePath, parsePath} from "@/lib/locale";
 import Footer from "./Footer";
@@ -81,7 +81,7 @@ export default function Shell({children, crumbs}: {children: ReactNode; crumbs?:
     useEffect(() => { setOpen(false); setSub(""); }, [pathname]);
     useEffect(() => {
         const close = () => setOpen(false);
-        const onKey = (e: KeyboardEvent) => { if (e.key === "Escape") setOpen(false); };
+        const onKey = (e: KeyboardEvent) => { if (e.key === "Escape" && document.documentElement.classList.contains("nav-open")) { setOpen(false); document.querySelector<HTMLButtonElement>(".menu-toggle")?.focus(); } };
         window.addEventListener("webino:open-chat", close);
         window.addEventListener("keydown", onKey);
         window.addEventListener("pagehide", close);
@@ -95,14 +95,6 @@ export default function Shell({children, crumbs}: {children: ReactNode; crumbs?:
         document.documentElement.classList.toggle("nav-open", open);
         return () => document.documentElement.classList.remove("nav-open");
     }, [open]);
-
-    // The menu opens as a circle growing out of the button, so remember where the button is.
-    const toggleMenu = (e: MouseEvent<HTMLButtonElement>) => {
-        const r = e.currentTarget.getBoundingClientRect();
-        document.documentElement.style.setProperty("--menu-x", `${r.left + r.width / 2}px`);
-        document.documentElement.style.setProperty("--menu-y", `${r.top + r.height / 2}px`);
-        setOpen((v) => !v);
-    };
 
     const go = (key: string, href: string) => {
         if (isHome && href.startsWith("/#")) setSection(href.slice(2));
@@ -126,13 +118,11 @@ export default function Shell({children, crumbs}: {children: ReactNode; crumbs?:
                             <PhoneIcon/>{brand.phoneDisplay}
                         </a>
                     </div>
-                    <button className="menu-toggle" type="button" aria-expanded={open} aria-controls="site-menu" aria-label={open ? t.closeMenu : t.openMenu} onClick={toggleMenu}>
+                    <button className="menu-toggle" type="button" aria-expanded={open} aria-controls="site-menu" aria-label={open ? t.closeMenu : t.openMenu} onClick={() => setOpen(value => !value)}>
                         <span className="burger" aria-hidden="true"><i/><i/><i/></span>
                     </button>
                 </div>
             </header>
-            {/* Full-screen menu: everything that used to sit in the header, on every screen size. It sits outside <header>
-                because the header's backdrop-filter would trap a fixed element inside it. */}
             <nav id="site-menu" className={`m-panel${open ? " is-open" : ""}${sub ? " has-sub" : ""}`} aria-label={t.mainNav} aria-hidden={!open} inert={!open}>
                 <div className="m-inner">
                     {items.map((it, i) => (
@@ -155,13 +145,13 @@ export default function Shell({children, crumbs}: {children: ReactNode; crumbs?:
                         <OpenChat className="btn btn--lg">{t.announce.cta}</OpenChat>
                         <Link className="btn btn--lg btn--ghost" href={localePath(locale, "/#contact")} onClick={() => setOpen(false)}><PhoneIcon/>{t.contactUs}</Link>
                     </div>
-                    <button type="button" className="m-close" style={{"--i": items.length + 2} as CSSProperties} onClick={() => setOpen(false)}>
+                    <button type="button" className="m-close" style={{"--i": items.length + 2} as CSSProperties} onClick={() => { setOpen(false); document.querySelector<HTMLButtonElement>(".menu-toggle")?.focus(); }}>
                         <span aria-hidden="true">✕</span>{t.closeMenu}
                     </button>
                 </div>
             </nav>
 
-            <div className="main">
+            <div className="main" inert={open}>
                 <main className="content" id="main-content">
                     {crumbs && crumbs.length > 0 && (
                         <nav className="crumbs" aria-label={t.breadcrumbs}>

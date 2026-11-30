@@ -382,7 +382,7 @@ a.contact-card:hover { background: var(--card-3); }
 }
 
 /* ---------- Header: logo and a menu button; everything else is in the full-screen menu ---------- */
-.menu-toggle { position: relative; display: inline-grid; place-items: center; width: 48px; height: 48px; border: 0; border-radius: 14px; background: var(--soft); color: var(--ink); cursor: pointer; transition: background .3s, color .3s; }
+.menu-toggle { position: relative; margin-inline-start: auto; display: inline-grid; place-items: center; width: 48px; height: 48px; border: 0; border-radius: 14px; background: var(--soft); color: var(--ink); cursor: pointer; transition: background .3s, color .3s; }
 .menu-toggle:hover { background: var(--soft-hover); }
 /* Three bars that turn into an X. */
 .burger { position: relative; width: 22px; height: 16px; }
@@ -393,29 +393,20 @@ a.contact-card:hover { background: var(--card-3); }
 .menu-toggle[aria-expanded="true"] .burger i:nth-child(1) { top: 7px; transform: rotate(45deg); }
 .menu-toggle[aria-expanded="true"] .burger i:nth-child(2) { opacity: 0; transform: scaleX(0); }
 .menu-toggle[aria-expanded="true"] .burger i:nth-child(3) { top: 7px; transform: rotate(-45deg); }
-/* While the menu is open the header floats on top of it, see-through. */
-html.nav-open .topbar { background: transparent; border-color: transparent; box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none; }
-html.nav-open .topbar .brand, html.nav-open .menu-toggle { color: #fff; }
-html.nav-open .menu-toggle { background: rgba(255, 255, 255, .12); }
 html.nav-open, html.nav-open body { overflow: hidden; }
 html.nav-open :is(.chat-fab, .chat-tip) { opacity: 0; visibility: hidden; pointer-events: none; }
 
-/* The menu grows as a circle out of the menu button (--menu-x/--menu-y are set on click) and covers the screen. */
-.m-panel { position: fixed; inset: 0; z-index: 79; overflow-y: auto; overscroll-behavior: contain; color: #fff;
-    background: radial-gradient(70% 55% at 85% 8%, rgba(115, 131, 255, .5), transparent 65%), radial-gradient(60% 55% at 8% 95%, rgba(95, 216, 172, .32), transparent 65%), radial-gradient(50% 45% at 30% 30%, rgba(255, 92, 170, .18), transparent 70%), #0a0c1b;
-    clip-path: circle(0 at var(--menu-x, 40px) var(--menu-y, 36px)); visibility: hidden;
-    transition: clip-path .6s cubic-bezier(.7, 0, .2, 1) .1s, visibility 0s linear .7s; }
-.m-panel.is-open { clip-path: circle(150vmax at var(--menu-x, 40px) var(--menu-y, 36px)); visibility: visible; transition: clip-path .75s cubic-bezier(.7, 0, .2, 1), visibility 0s; }
-.m-inner { width: 100%; max-width: 640px; min-height: 100%; margin-inline: auto; display: grid; align-content: center; padding: calc(var(--topbar-h) + clamp(4px, 1.6vh, 18px)) 24px clamp(10px, 2.4vh, 28px); }
-/* Items rise in one after another (--i is each item's place in the list). */
-.m-inner > * { opacity: 0; transform: translateY(30px); transition: opacity .25s, transform .25s; }
-.m-panel.is-open .m-inner > * { opacity: 1; transform: none; transition: opacity .5s ease calc(.3s + var(--i, 0) * .07s), transform .7s cubic-bezier(.2, .7, .2, 1) calc(.3s + var(--i, 0) * .07s); }
+.m-panel { position: fixed; inset: 0; z-index: 91; overflow-y: auto; overscroll-behavior: contain; color: white; background: #11182a; visibility: hidden; opacity: 0; transition: opacity .2s ease, visibility 0s .2s; }
+.m-panel.is-open { visibility: visible; opacity: 1; transition-delay: 0s; }
+html.nav-open .topbar { z-index: 92; background: var(--card); }
+.m-inner { width: 100%; max-width: 720px; min-height: 100%; margin-inline: auto; display: grid; align-content: center; padding: calc(var(--topbar-h) + 24px) clamp(20px, 5vw, 48px) max(24px, env(safe-area-inset-bottom)); }
+.m-panel :is(a, button):focus-visible { outline: 2px solid #7ef0c5; outline-offset: 2px; }
 .m-row { display: flex; align-items: center; border-bottom: 1px solid rgba(255, 255, 255, .1); }
 /* Sizes follow the screen height, so the whole menu fits without scrolling. */
-.m-link { flex: 1; padding: clamp(3px, 1vh, 12px) 4px; text-decoration: none; color: #fff; font-size: clamp(17px, min(4vw, 3.5vh), 36px); font-weight: 800; line-height: 1.55; transition: color .25s, padding .3s cubic-bezier(.2, .7, .2, 1); }
+.m-link { display: flex; align-items: center; min-height: 48px; flex: 1; padding: clamp(3px, 1vh, 12px) 4px; text-decoration: none; color: #fff; font-size: clamp(17px, min(4vw, 3.5vh), 36px); font-weight: 800; line-height: 1.55; transition: color .25s, padding .3s cubic-bezier(.2, .7, .2, 1); }
 .m-link:hover { color: #a9b6ff; padding-inline-start: 14px; }
 .m-link.is-active { color: #7ef0c5; }
-.m-exp { width: clamp(34px, 5vh, 46px); height: clamp(34px, 5vh, 46px); border: 0; border-radius: 12px; background: rgba(255, 255, 255, .08); color: #fff; display: grid; place-items: center; cursor: pointer; }
+.m-exp { width: 44px; height: 44px; border: 0; border-radius: 12px; background: rgba(255, 255, 255, .08); color: #fff; display: grid; place-items: center; cursor: pointer; }
 .m-exp svg { width: 18px; height: 18px; transform: rotate(90deg); transition: transform .3s; }
 .m-exp[aria-expanded="true"] svg { transform: rotate(-90deg); }
 /* Sub-items as small chips side by side, so an open sub-menu takes little room. */
@@ -423,16 +414,12 @@ html.nav-open :is(.chat-fab, .chat-tip) { opacity: 0; visibility: hidden; pointe
 @keyframes m-sub-in { from { opacity: 0; transform: translateY(-6px); } }
 .m-sub a { display: block; padding: 4px 12px; border-radius: 99px; background: rgba(255, 255, 255, .07); text-decoration: none; color: rgba(255, 255, 255, .82); font-size: clamp(12.5px, 1.7vh, 15px); line-height: 1.8; }
 .m-sub a:hover { background: rgba(255, 255, 255, .16); color: #fff; }
-/* Two chips per row; long names are cut with an ellipsis (the full name is the link's title). */
-.m-sub li { max-width: calc(50% - 3px); }
-.m-sub a { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-/* With a sub-menu open, drop the short notice text so everything still fits. */
-.m-panel.has-sub .m-announce p { display: none; }
-.m-panel.has-sub .m-link { padding-block: clamp(2px, .6vh, 8px); }
+.m-sub li { max-width: 100%; }
+.m-sub a { display: flex; align-items: center; min-height: 44px; overflow-wrap: anywhere; }
 .m-announce { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(6px, 1vh, 10px); margin-top: clamp(10px, 2.2vh, 24px); padding: clamp(10px, 1.8vh, 18px); border-radius: 18px; background: rgba(255, 255, 255, .07); border: 1px solid rgba(255, 255, 255, .14); text-align: center; }
 .m-announce p { grid-column: 1 / -1; }
 .m-announce .btn { min-height: clamp(38px, 5.2vh, 52px); padding-inline: 12px; font-size: clamp(13.5px, 1.8vh, 16px); }
-.m-close { justify-self: center; display: inline-flex; align-items: center; gap: 8px; margin-top: clamp(8px, 1.8vh, 18px); padding: clamp(5px, .9vh, 9px) 22px; border-radius: 99px; border: 1px solid rgba(255, 255, 255, .3); background: transparent; color: #fff; font: 600 clamp(13.5px, 1.8vh, 15.5px)/1.6 var(--font); cursor: pointer; transition: background .2s; }
+.m-close { min-height: 44px; justify-self: center; display: inline-flex; align-items: center; gap: 8px; margin-top: clamp(8px, 1.8vh, 18px); padding: clamp(5px, .9vh, 9px) 22px; border-radius: 99px; border: 1px solid rgba(255, 255, 255, .3); background: transparent; color: #fff; font: 600 clamp(13.5px, 1.8vh, 15.5px)/1.6 var(--font); cursor: pointer; transition: background .2s; }
 .m-close:hover { background: rgba(255, 255, 255, .12); }
 .m-close span { font-size: 1.1em; }
 .m-announce p { margin: 0; font-size: clamp(13px, 1.8vh, 15px); color: rgba(255, 255, 255, .85); }
@@ -503,17 +490,11 @@ html.nav-open :is(.chat-fab, .chat-tip) { opacity: 0; visibility: hidden; pointe
 html.intro-on .intro { display: grid; place-items: center; background: #101324; animation: intro-out 4s linear both; }
 html.intro-on body { overflow: hidden; }
 @keyframes intro-out { 0%, 87% { opacity: 1; } 100% { opacity: 0; } }
-.design-preview { width: min(78vw, 520px, 90vh); padding: 3%; border: 1px solid #9198c9; border-radius: 16px; background: #202641; animation: design-in .6s ease-out both; }
-.design-nav, .design-cards { display: flex; gap: 6px; }
-.design-nav i { width: 7px; height: 7px; border-radius: 50%; background: #a8b0d1; }
-.design-layout { margin: 6% 0; padding: 6%; display: grid; gap: 8px; border-radius: 8px; background: linear-gradient(115deg,#44368e,#23676f); animation: design-in .7s .6s both; }
-.design-layout i { width: 60%; height: 6px; background: #e1e4fb; border-radius: 4px; }
-.design-layout i:nth-child(2) { width: 40%; }
-.design-layout i:last-child { width: 20%; height: 13px; margin-top: 6px; background: #83e5d2; }
-.design-cards i { flex: 1; aspect-ratio: 2; border-radius: 6px; background: #465075; animation: design-in .55s 1.4s both; }
-.design-cards i:nth-child(2) { animation-delay: 1.75s; }
-.design-cards i:last-child { animation-delay: 2.1s; }
-@keyframes design-in { from { opacity: 0; transform: translateY(10px) scale(.96); } to { opacity: 1; transform: none; } }
+.matrix-rain { position: absolute; inset: 0; display: flex; justify-content: space-around; overflow: hidden; background: #04120e; }
+.matrix-rain span { writing-mode: vertical-rl; align-self: flex-start; font: bold 18px/1 monospace; color: #43b58b; letter-spacing: 7px; animation: matrix-fall 2s linear infinite; }
+@keyframes matrix-fall { from { transform: translateY(-100%); } to { transform: translateY(100vh); } }
+.matrix-name { position: relative; overflow: hidden; white-space: nowrap; color: #a4ffcf; text-shadow: 0 0 16px #36c88d; background: #04120ee8; font: bold clamp(32px,8vw,82px)/1.4 monospace; animation: matrix-write 1.65s .55s steps(10) both; }
+@keyframes matrix-write { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }
 .intro-skip {
     position: absolute; inset-inline-end: 18px; inset-block-end: calc(13px + env(safe-area-inset-bottom));
     padding: 7px 16px; border: 1px solid #bbc2ff65; border-radius: 999px; background: #101429;
@@ -678,7 +659,7 @@ html.intro-on body { overflow: hidden; }
    ========================================================================== */
 :root, :root[data-theme="light"] {
     color-scheme: light;
-    --bg: #f3f5fc;
+    --bg: #fff;
     --bg-2: #eceffa;
     --card: #ffffff;
     --card-2: #ffffff;
@@ -769,7 +750,7 @@ body { background: var(--bg); color: var(--ink); }
 
 /* ---------- Header ---------- */
 .topbar { position: sticky; top: 0; z-index: 80; background: var(--nav-bg); -webkit-backdrop-filter: blur(14px) saturate(160%); backdrop-filter: blur(14px) saturate(160%); border-bottom: 1px solid var(--line); box-shadow: 0 4px 12px rgba(13, 15, 20, .04); }
-.topbar-in { max-width: 1240px; margin-inline: auto; height: var(--topbar-h); padding-inline: clamp(16px, 3vw, 28px); display: flex; align-items: center; gap: 18px; }
+.topbar-in { max-width: 1240px; margin-inline: auto; height: var(--topbar-h); padding-inline: clamp(16px, 3vw, 28px); display: flex; justify-content: flex-start; align-items: center; gap: clamp(16px, 2vw, 32px); }
 .brand { display: inline-flex; align-items: center; gap: 10px; white-space: nowrap; flex: none; font-size: 19px; }
 
 /* Services row under the header */
@@ -921,13 +902,15 @@ body[data-home-section] .band { background: transparent; box-shadow: none; }
     body[data-home-section] { transition: background-color .45s ease; }
 }
 
-.topbar .brand { direction: inherit; }
+.topbar .brand { direction: inherit; justify-content: center; min-width: 44px; min-height: 44px; }
+.header-tools .icon-btn { min-width: 44px; min-height: 44px; }
+.topbar-in :is(a, button):focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
 .header-tools { display: flex; align-items: center; gap: 8px; }
 .header-phone { padding-inline: 12px; white-space: nowrap; }
 html.nav-open .header-tools .icon-btn { color: white; background: #30394a; }
 @media (max-width: 600px) {
-    .topbar-in { gap: 5px; padding-inline: 8px; }
-    .header-tools { gap: 4px; }
+    .topbar-in { gap: clamp(8px, calc(10vw - 24px), 16px); padding-inline: 8px; }
+    .topbar .menu-toggle { width: 44px; height: 44px; flex: none; }
     .topbar .brand > span:last-child { display: none; }
     .header-phone { padding-inline: 7px; font-size: 13px; }
     .header-phone svg { display: none; }

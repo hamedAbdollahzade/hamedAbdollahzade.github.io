@@ -24,11 +24,12 @@ export default function IntroLoader() {
     return (
         <div className="intro" id="site-intro">
             <span className="sr-only" role="status">{t.intro.label(BRAND.name)}</span>
-            <div className="design-preview" aria-hidden="true">
-                <div className="design-nav"><i/><i/><i/></div>
-                <div className="design-layout"><i/><i/><i/></div>
-                <div className="design-cards"><i/><i/><i/></div>
+            <div className="matrix-rain" aria-hidden="true">
+                {Array.from({length: 32}, (_, i) => <span key={i} style={{animationDelay: `-${(i * 0.73) % 2}s`}}>
+                    {i % 2 ? "0101ア001カ101" : "10カ110イ0010"}
+                </span>)}
             </div>
+            <strong dir="ltr" className="matrix-name" aria-hidden="true">{BRAND.name}</strong>
             <button type="button" className="intro-skip" onClick={skipIntro}>{t.intro.skip}</button>
         </div>
     );
