@@ -23,7 +23,7 @@ const NAV = [
     {key: "about", href: "/about/", path: (p: string) => p.startsWith("/about"), spy: []},
 ] as const;
 
-const SPY_IDS = ["projects", "services", "process", "learn", "developers", "faq", "contact"];
+const SPY_IDS = ["services", "projects", "learn", "developers", "process", "faq", "contact"];
 
 export interface Crumb { label: string; href?: string }
 

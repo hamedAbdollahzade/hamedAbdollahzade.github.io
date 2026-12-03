@@ -1,8 +1,8 @@
 import Link from "next/link";
-import ProjectGuide from "@/components/ProjectGuide";
 import Hero from "@/components/Hero";
 import {PhoneIcon, ServiceIcon, WhatsAppIcon} from "@/components/Icons";
 import JsonLd from "@/components/JsonLd";
+import OpenChat from "@/components/OpenChat";
 import Avatar from "@/components/Avatar";
 import ProjectCard from "@/components/ProjectCard";
 import Shell from "@/components/Shell";
@@ -64,7 +64,6 @@ export default function HomeView({locale}: {locale: Locale}) {
     const courses = getCourses()
         .map((c) => ({...c, ...getCourseCopy(c.title, locale), count: posts.filter((p) => p.category === c.title).length}))
         .filter((c) => c.count > 0);
-    const projects = getProjects(locale);
     const faq = getFaq(locale);
     const lead = getDevelopers(locale)[0];
 
@@ -74,7 +73,7 @@ export default function HomeView({locale}: {locale: Locale}) {
             <JsonLd data={{"@context": "https://schema.org", "@type": "FAQPage", mainEntity: faq.map(([q, a]) => ({"@type": "Question", name: q, acceptedAnswer: {"@type": "Answer", text: a}}))}}/>
 
             <Hero/>
-            <ProjectGuide locale={locale} images={Object.fromEntries(projects.map(p => [p.slug, p.img]))}/>
+            <TechStrip/>
 
             <section className="section band band--mint" id="projects" aria-labelledby="projects-title" data-reveal>
                 <div className="block-head">
@@ -84,7 +83,7 @@ export default function HomeView({locale}: {locale: Locale}) {
                     </div>
                 </div>
                 <div className="grid grid--cards">
-                    {projects.map((project) => <ProjectCard key={project.slug} project={project} locale={locale}/>)}
+                    {getProjects(locale).map((project) => <ProjectCard key={project.slug} project={project} locale={locale}/>)}
                 </div>
             </section>
 
@@ -108,16 +107,6 @@ export default function HomeView({locale}: {locale: Locale}) {
             </section>
 
 
-
-            <section className="section" id="process" aria-labelledby="process-title" data-reveal>
-                <div className="block-head"><h2 className="block-title" id="process-title">{t.home.processTitle}</h2></div>
-                <ol className="steps">
-                    {getProcess(locale).map(([title, text], i) => (
-                        <li className="step" key={title}><span className="step-num">{i + 1}</span><h3>{title}</h3><p>{text}</p></li>
-                    ))}
-                </ol>
-            </section>
-            <TechStrip/>
 
             <section className="section" id="learn" aria-labelledby="learn-title" data-reveal>
                 <div className="block-head">
@@ -160,7 +149,14 @@ export default function HomeView({locale}: {locale: Locale}) {
                 </div>
             </section>
 
-
+            <section className="section" id="process" aria-labelledby="process-title" data-reveal>
+                <div className="block-head"><h2 className="block-title" id="process-title">{t.home.processTitle}</h2></div>
+                <ol className="steps">
+                    {getProcess(locale).map(([title, text], i) => (
+                        <li className="step" key={title}><span className="step-num">{i + 1}</span><h3>{title}</h3><p>{text}</p></li>
+                    ))}
+                </ol>
+            </section>
 
             <section className="section band band--sky" id="faq" aria-labelledby="faq-title" data-reveal>
                 <div className="block-head"><h2 className="block-title" id="faq-title">{t.home.faqTitle}</h2></div>
@@ -174,7 +170,7 @@ export default function HomeView({locale}: {locale: Locale}) {
                     <h2 id="contact-title">{t.home.ctaTitle}</h2>
                     <p>{t.home.ctaText}</p>
                     <div className="btn-row">
-                        <Link className="btn btn--lg" href="/project-brief/">{locale === "fa" ? "درخواست بررسی پروژه" : "Project brief (Persian)"}</Link>
+                        <OpenChat className="btn btn--lg">{t.home.startChat}</OpenChat>
                         <a className="btn btn--lg btn--wa" href={waLink(t.chat.defaultWa)} target="_blank" rel="noopener noreferrer"><WhatsAppIcon/>{t.footer.whatsapp}</a>
                         <a className="btn btn--lg btn--ghost" href={`tel:${brand.phone}`}><PhoneIcon/>{t.home.callPhone}</a>
                     </div>
