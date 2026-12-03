@@ -34,7 +34,7 @@ export default function DevelopersView({locale}: {locale: Locale}) {
                     <Link className="dev-card" href={localePath(locale, `/developers/${d.slug}/`)} key={d.slug}>
                         <div className="dev-top">
                             <Avatar name={d.name} photo={d.photo} size={72} alt={d.slug === "hamed-abdollahzade" ? photoAlt(locale) : `${d.name}، ${d.role}`}/>
-                            <div><h2 style={{fontSize: 20, fontWeight: 800}}>{d.name}</h2><div className="dev-role">{d.role}</div></div>
+                            <div><h2 className="dev-name">{d.name}</h2><div className="dev-role">{d.role}</div></div>
                         </div>
                         <p>{summarize(d.bio, 160)}</p>
                         <ul className="tags">{d.skills.map((s) => <li key={s}>{s}</li>)}</ul>

@@ -7,7 +7,7 @@ export const metadata = {title, alternates: {canonical: "/project-brief/"}};
 export default function ProjectBriefPage() {
     return <Shell crumbs={[{label: title}]}>
         <section className="brief-page">
-            <h1>{title}</h1>
+            <h1 className="page-title">{title}</h1>
             <p>برای شروع، راه تماس و یک توضیح کوتاه دربارهٔ سایت مورد نظرتان بنویسید. بودجه و زمان راه‌اندازی اختیاری‌اند.</p>
             <ProjectBrief/>
         </section>

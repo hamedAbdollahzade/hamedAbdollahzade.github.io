@@ -30,7 +30,8 @@ const TRANSLATED = [/^\/$/, /^\/about\/$/, /^\/developers\/$/, /^\/developers\/[
 
 /** The equivalent page in the other language; articles fall back to the tutorials index, other pages to the home page. */
 export function switchLocalePath(pathname: string, target: Locale): string {
-    const {path} = parsePath(pathname);
+    const route = parsePath(pathname).path;
+    const path = route.endsWith("/") ? route : route + "/";
     const exists = TRANSLATED.some((re) => re.test(path));
     const fallback = path.startsWith("/blog/") ? "/blog/" : "/";
     return localePath(target, exists ? path : fallback);

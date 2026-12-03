@@ -30,6 +30,10 @@ export default function ChatWidget() {
     const [value, setValue] = useState("");
     const [error, setError] = useState("");
     const bodyRef = useRef<HTMLDivElement>(null);
+    const fabRef = useRef<HTMLButtonElement>(null);
+    const opener = useRef<HTMLElement | null>(null);
+    const closeRef = useRef<HTMLButtonElement>(null);
+    const readyRef = useRef<HTMLButtonElement>(null);
     const inputRef = useRef<HTMLTextAreaElement>(null);
 
     const pickTopic = useCallback((topic: string) => {
@@ -38,9 +42,18 @@ export default function ChatWidget() {
         setStep("idea");
     }, [c.askIdea]);
 
+    const closeChat = useCallback(() => {
+        setOpen(false);
+        requestAnimationFrame(() => {
+            if (opener.current?.isConnected) opener.current.focus();
+            else fabRef.current?.focus();
+        });
+    }, []);
+
     // Open from any <OpenChat> button.
     useEffect(() => {
         const onOpen = (e: Event) => {
+            opener.current = document.activeElement instanceof HTMLElement ? document.activeElement : null;
             setOpen(true);
             setTip(false);
             const topic = (e as CustomEvent<{topic?: string}>).detail?.topic;
@@ -60,17 +73,21 @@ export default function ChatWidget() {
     }, []);
 
     useEffect(() => {
-        const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
+        if (!open) return;
+        const onKey = (e: KeyboardEvent) => { if (e.key === "Escape") closeChat(); };
         document.addEventListener("keydown", onKey);
         return () => document.removeEventListener("keydown", onKey);
-    }, []);
+    }, [open, closeChat]);
 
     useEffect(() => {
-        bodyRef.current?.scrollTo({top: bodyRef.current.scrollHeight, behavior: "smooth"});
-    }, [msgs, step]);
+        if (open && bodyRef.current) bodyRef.current.scrollTop = bodyRef.current.scrollHeight;
+    }, [open, msgs, step]);
 
     useEffect(() => {
-        if (open && (step === "idea" || step === "name" || step === "phone")) inputRef.current?.focus();
+        if (!open) return;
+        if (step === "topic") closeRef.current?.focus();
+        else if (step === "ready") readyRef.current?.focus();
+        else inputRef.current?.focus();
     }, [open, step]);
 
     useEffect(() => {
@@ -120,7 +137,7 @@ export default function ChatWidget() {
                 keepalive: true,
             }).catch(() => { /* WhatsApp already has the message */ });
         }
-        setOpen(false);
+        closeChat();
         setToast(true);
         setTimeout(() => {
             setStep("topic");
@@ -141,11 +158,11 @@ export default function ChatWidget() {
                     <div><strong>{c.tipTitle}</strong><span>{c.tipText}</span></div>
                 </div>
             )}
-            <section className={`chat-panel${open ? " is-open" : ""}`} role="dialog" aria-label={c.title} aria-hidden={!open}>
+            <section className={`chat-panel${open ? " is-open" : ""}`} id="site-chat" role="dialog" inert={!open} aria-label={c.title} aria-hidden={!open}>
                 <header className="chat-head">
                     <span className="chat-avatar"><ChatIcon/></span>
                     <div><h2>{brand.name}</h2><p>{c.status}</p></div>
-                    <button className="chat-close" type="button" aria-label={c.close} onClick={() => setOpen(false)}>×</button>
+                    <button ref={closeRef} className="chat-close" type="button" aria-label={c.close} onClick={closeChat}>×</button>
                 </header>
                 <div className="chat-body" ref={bodyRef} aria-live="polite">
                     {msgs.map((m, i) => <div key={i} className={`msg msg--${m.from}`}>{m.text}</div>)}
@@ -167,22 +184,24 @@ export default function ChatWidget() {
                                 dir={step === "phone" ? "ltr" : "auto"}
                                 inputMode={step === "phone" ? "tel" : "text"}
                                 aria-label={placeholder}
-                                onChange={(e) => setValue(e.target.value)}
-                                onKeyDown={(e) => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); onSubmit(e); } }}
+                                aria-invalid={!!error}
+                                aria-describedby={error ? "chat-input-error" : undefined}
+                                onChange={(e) => { setValue(e.target.value); setError(""); }}
+                                onKeyDown={(e) => { if (e.key === "Enter" && !e.shiftKey && !e.nativeEvent.isComposing) { e.preventDefault(); onSubmit(e); } }}
                             />
                             <button className="chat-send" type="submit" aria-label={c.send} disabled={!value.trim()}><SendIcon/></button>
                         </form>
                     )}
-                    {error && <p className="chat-error" role="alert">{error}</p>}
+                    {error && <p id="chat-input-error" className="chat-error" role="alert">{error}</p>}
                     {step === "ready" && (
-                        <button type="button" className="btn btn--wa btn--lg chat-wa" onClick={sendToWhatsApp}><WhatsAppIcon/>{c.sendWhatsApp}</button>
+                        <button type="button" ref={readyRef} className="btn btn--wa btn--lg chat-wa" onClick={sendToWhatsApp}><WhatsAppIcon/>{c.sendWhatsApp}</button>
                     )}
                     {step === "topic" && <p className="chat-note">{c.orCall} <a href={`tel:${brand.phone}`}>{c.callLink}</a></p>}
                     {step === "ready" && <p className="chat-note">{c.noStorage}</p>}
                 </div>
             </section>
             {toast && <div className="chat-toast" role="status">{c.toast}</div>}
-            <button className="chat-fab" type="button" aria-label={open ? c.close : c.open} onClick={() => { setOpen(!open); dismissTip(); }}><ChatIcon/></button>
+            <button ref={fabRef} className="chat-fab" type="button" aria-label={open ? c.close : c.open} aria-expanded={open} aria-controls="site-chat" onClick={event => { if (open) closeChat(); else { opener.current = event.currentTarget; setOpen(true); } dismissTip(); }}><ChatIcon/></button>
         </>
     );
 }

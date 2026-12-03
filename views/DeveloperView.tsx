@@ -51,7 +51,7 @@ export default function DeveloperView({locale, slug}: {locale: Locale; slug: str
             <div className="profile">
                 <aside className="card profile-side">
                     <Avatar name={d.name} photo={d.photo} size={128} priority alt={isAuthor ? photoAlt(locale) : `${d.name}، ${d.role}`}/>
-                    <h1 className="block-title" style={{fontSize: 24}}>{d.name}</h1>
+                    <h1 className="block-title">{d.name}</h1>
                     <div className="dev-role">{d.role}</div>
                     <ul className="tags" style={{justifyContent: "center"}}>{d.skills.map((s) => <li key={s}>{s}</li>)}</ul>
                     <div className="btn-row" style={{justifyContent: "center"}}>

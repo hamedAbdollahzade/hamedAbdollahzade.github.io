@@ -78,7 +78,7 @@ export function markdownToHtml(source: string): string {
             i += 2;
             const rows: string[][] = [];
             while (i < lines.length && lines[i].trim().startsWith("|")) rows.push(cells(lines[i++]));
-            out.push(`<div class="table-wrap"><table><thead><tr>${head.map((c) => `<th>${inlineMd(c)}</th>`).join("")}</tr></thead><tbody>${rows.map((r) => `<tr>${r.map((c) => `<td>${inlineMd(c)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`);
+            out.push(`<div class="table-wrap" tabindex="0" role="region" aria-label="جدول مقاله"><table><thead><tr>${head.map((c) => `<th scope="col">${inlineMd(c)}</th>`).join("")}</tr></thead><tbody>${rows.map((r) => `<tr>${r.map((c) => `<td>${inlineMd(c)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`);
             continue;
         }
         // Blockquote
