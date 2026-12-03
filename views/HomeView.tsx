@@ -75,6 +75,18 @@ export default function HomeView({locale}: {locale: Locale}) {
             <Hero/>
             <TechStrip/>
 
+            <section className="section band band--mint" id="projects" aria-labelledby="projects-title" data-reveal>
+                <div className="block-head">
+                    <div>
+                        <h2 className="block-title" id="projects-title">{t.home.projectsTitle}</h2>
+                        <p className="block-desc">{t.home.projectsDesc}</p>
+                    </div>
+                </div>
+                <div className="grid grid--cards">
+                    {getProjects(locale).map((project) => <ProjectCard key={project.slug} project={project} locale={locale}/>)}
+                </div>
+            </section>
+
             <section className="section" id="services" aria-labelledby="services-title" data-reveal>
                 <div className="block-head">
                     <div>
@@ -94,17 +106,7 @@ export default function HomeView({locale}: {locale: Locale}) {
                 </div>
             </section>
 
-            <section className="section band band--mint" id="projects" aria-labelledby="projects-title" data-reveal>
-                <div className="block-head">
-                    <div>
-                        <h2 className="block-title" id="projects-title">{t.home.projectsTitle}</h2>
-                        <p className="block-desc">{t.home.projectsDesc}</p>
-                    </div>
-                </div>
-                <div className="grid grid--cards">
-                    {getProjects(locale).map((project) => <ProjectCard key={project.slug} project={project} locale={locale}/>)}
-                </div>
-            </section>
+
 
             <section className="section" id="learn" aria-labelledby="learn-title" data-reveal>
                 <div className="block-head">

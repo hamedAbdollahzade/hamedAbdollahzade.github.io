@@ -29,7 +29,7 @@ export const PROJECTS_EN: Record<string, ProjectCopy> = {
       {title: "Word-by-word intro and scroll animation", text: "The intro text lights up word by word as it scrolls, and sections ease into view. All of these effects are a few lines of JavaScript with no library, and the content is complete without JavaScript too."},
       {title: "Product page and ordering", text: "The product page has an image gallery, features, the device video and an order section. Because sales go through a conversation, call and WhatsApp buttons take the place of a cart. One settings file holds the store name, number and products for every page."},
     ],
-    linkLabels: [],
+    linkLabels: ["Visit Aura Vent"],
     videoCaptions: ["The site on desktop: 3D intro, first screen and sections", "The site on a phone"],
     imageCaptions: ["3D loading intro", "First screen with full-screen video", "Intro that lights up word by word", "Device features", "Photos and specifications", "Price and ordering (the seller's number is blurred)", "Product page"],
     galleryCaptions: ["Loading on a phone", "First screen on a phone", "Features", "Ordering", "Product page", "Footer with the designer's name"],

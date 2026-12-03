@@ -110,6 +110,11 @@ export default function Shell({children, crumbs}: {children: ReactNode; crumbs?:
                     <Link className="brand" href={localePath(locale, "/")} aria-label={`${brand.name}, ${t.brandHome}`}>
                         <span className="brand-mark"><Logo/></span><span>{brand.name}</span>
                     </Link>
+                    <nav className="desktop-nav" aria-label={t.mainNav}>
+                        {["services", "projects", "learn"].map(id => <Link key={id} href={localePath(locale, "/#" + id)}>
+                            {id === "learn" ? t.home.learnTitle : id === "projects" ? t.nav.projects : t.nav.services}
+                        </Link>)}
+                    </nav>
                     <div className="header-tools">
                         <LanguageSwitch/>
                         <ThemeToggle/>

@@ -3,7 +3,7 @@
 import Link from "next/link";
 import {localePath} from "@/lib/locale";
 import {useLocale} from "./LocaleProvider";
-import OpenChat from "./OpenChat";
+
 
 export default function Hero() {
     const {locale, t} = useLocale();
@@ -23,7 +23,7 @@ export default function Hero() {
                     <p className="vh-lead">{h.heroLead}</p>
                     <div className="btn-row vh-actions">
                         <Link className="btn btn--lg" href="/project-brief/">{locale === "fa" ? "تکمیل فرم اطلاعات پروژه" : "Website project brief (Persian)"}</Link>
-                        <OpenChat className="btn btn--lg vh-ghost" topic={h.heroCtaTopic}>{h.heroCta}</OpenChat>
+                        <a className="btn btn--lg vh-ghost" href="#projects">{locale === "fa" ? "مشاهدهٔ نمونه‌کارها" : "Explore our work"}</a>
                         <a className="btn btn--lg vh-ghost" href={localePath(locale, "/#learn")}>{h.heroSecondary}</a>
                     </div>
                     <ul className="vh-points">{h.heroPoints.map((x: string) => <li key={x}>{x}</li>)}</ul>

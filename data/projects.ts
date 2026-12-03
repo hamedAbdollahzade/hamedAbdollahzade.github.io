@@ -67,7 +67,7 @@ export const PROJECTS: Project[] = [
       {title: "صفحه‌ی محصول و سفارش", text: "صفحه‌ی محصول گالری تصاویر، ویژگی‌ها، ویدیوی دستگاه و بخش سفارش دارد. چون فروش با مشاوره انجام می‌شود، به‌جای سبد خرید، دکمه‌های تماس و واتساپ در دسترس هستند. یک خانه‌ی تنظیمات، نام فروشگاه، شماره و محصولات را برای همه‌ی صفحه‌ها نگه می‌دارد."},
     ],
     tech: ["Next.js", "TypeScript", "Three.js", "CSS", "Canvas", "SEO", "GitHub Pages"],
-    links: [],
+    links: [{label: "مشاهدهٔ سایت Aura Vent", url: "https://aura-vent.ir/"}],
     img: "assets/images/aura-shop/hero-desktop.webp",
     videos: [
       {src: "assets/video/projects/aura-shop-desktop.mp4", poster: "assets/images/aura-shop/hero-desktop.webp", caption: "ویدیوی سایت در دسکتاپ: لودینگ سه‌بعدی، صفحه‌ی اول و بخش‌ها", width: 1280, height: 720},
