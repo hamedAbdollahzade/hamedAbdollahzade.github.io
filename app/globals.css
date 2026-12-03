@@ -952,3 +952,20 @@ html.nav-open .header-tools .icon-btn { color: white; background: #30394a; }
 }
 #services .tile-card { align-items: start; text-align: start; border-radius: 16px; }
 #services .tile-icon { width: 48px; height: 48px; border-radius: 12px; background: var(--brand-soft); color: var(--brand); box-shadow: none; }
+
+.project-guide { display: grid; grid-template-columns: minmax(0,.82fr) minmax(0,1.18fr); gap: clamp(24px,5vw,76px); align-items: center; padding: clamp(24px,5vw,64px); border-radius: 26px; background: #102c31; color: #f2fffc; }
+.guide-controls h2 { font-size: clamp(26px,3.8vw,52px); line-height: 1.4; text-wrap: balance; }
+.guide-options { display: flex; flex-wrap: wrap; gap: 8px; margin-block-start: 24px; }
+.guide-options button { min-height: 44px; padding: 8px 16px; border: 1px solid #799695; border-radius: 12px; background: transparent; color: inherit; font: inherit; cursor: pointer; }
+.guide-options button[aria-pressed=true] { background: #adf1d8; color: #103735; border-color: transparent; }
+.guide-example { background: #f2f7f5; color: #152e30; border-radius: 16px; overflow: hidden; }
+.guide-example img { display: block; width: 100%; aspect-ratio: 16/9; height: auto; object-fit: cover; object-position: top; }
+.guide-example > div { padding: clamp(18px,3vw,32px); }
+.guide-example p { margin: 8px 0 16px; }
+.guide-example a { display: inline-flex; align-items: center; min-height: 44px; color: #125a51; font-weight: 750; }
+@media (min-width: 900px) {
+    #services, #process { grid-template-columns: minmax(210px, .7fr) minmax(0, 1.6fr); align-items: start; gap: clamp(24px,4vw,60px); }
+    #services > .block-head, #process > .block-head { position: sticky; top: calc(var(--topbar-h) + 32px); }
+    #services .grid--services, #process .steps { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); }
+}
+@media (max-width: 740px) { .project-guide { grid-template-columns: minmax(0,1fr); } }
