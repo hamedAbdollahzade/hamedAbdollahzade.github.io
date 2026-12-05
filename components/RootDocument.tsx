@@ -2,35 +2,19 @@ import type {ReactNode} from "react";
 import {DIR} from "@/lib/locale";
 import type {Locale} from "@/lib/locale";
 import ChatWidget from "./ChatWidget";
-import IntroLoader from "./IntroLoader";
 import {LocaleProvider} from "./LocaleProvider";
 import RevealInit from "./RevealInit";
 import {UI} from "@/lib/ui";
 
-/* Runs before first paint: marks JS support, applies the saved/system theme and shows the intro on every page load (not with reduced motion). */
+/* Apply the saved theme before the first paint. */
 const BOOT_SCRIPT = `(function () {
     var html = document.documentElement;
     html.classList.add("js");
     try {
-        html.dataset.theme = localStorage.getItem("webino-theme") || "light";
+        html.dataset.theme = localStorage.getItem("webino-theme") === "dark" ? "dark" : "light";
     } catch (error) {
         html.dataset.theme = "light";
     }
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-
-    function finishIntro() {
-        html.classList.remove("intro-on");
-        document.removeEventListener("animationend", onAnimationEnd);
-        clearTimeout(fallback);
-    }
-    function onAnimationEnd(event) {
-        if (event.animationName === "intro-out" && event.target.id === "site-intro") finishIntro();
-    }
-
-    document.addEventListener("animationend", onAnimationEnd);
-    // Keep the document usable if styles fail to load or the animation is interrupted.
-    var fallback = setTimeout(finishIntro, 4000);
-    html.classList.add("intro-on");
 })();`;
 
 const PRELOAD: Record<Locale, string[]> = {
@@ -48,7 +32,6 @@ export default function RootDocument({locale, children}: {locale: Locale; childr
         </head>
         <body>
         <LocaleProvider locale={locale}>
-            <IntroLoader/>
             <a className="skip-link" href="#main-content">{UI[locale].skipToContent}</a>
             {children}
             <ChatWidget/>

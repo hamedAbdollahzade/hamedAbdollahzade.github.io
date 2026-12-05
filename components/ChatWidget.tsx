@@ -22,7 +22,6 @@ export default function ChatWidget() {
     const greeting: Msg[] = [{from: "bot", text: c.greeting1}, {from: "bot", text: c.greeting2}];
 
     const [open, setOpen] = useState(false);
-    const [tip, setTip] = useState(false);
     const [toast, setToast] = useState(false);
     const [step, setStep] = useState<Step>("topic");
     const [msgs, setMsgs] = useState<Msg[]>(greeting);
@@ -55,22 +54,12 @@ export default function ChatWidget() {
         const onOpen = (e: Event) => {
             opener.current = document.activeElement instanceof HTMLElement ? document.activeElement : null;
             setOpen(true);
-            setTip(false);
             const topic = (e as CustomEvent<{topic?: string}>).detail?.topic;
             if (topic && step === "topic") pickTopic(topic);
         };
         window.addEventListener("webino:open-chat", onOpen);
         return () => window.removeEventListener("webino:open-chat", onOpen);
     }, [pickTopic, step]);
-
-    // Friendly nudge after a few seconds (once per session).
-    useEffect(() => {
-        let seen = false;
-        try { seen = sessionStorage.getItem("webino-chat-tip") === "1"; } catch { /* storage may be blocked */ }
-        if (seen) return;
-        const timer = setTimeout(() => setTip(true), 5000);
-        return () => clearTimeout(timer);
-    }, []);
 
     useEffect(() => {
         if (!open) return;
@@ -95,11 +84,6 @@ export default function ChatWidget() {
         const timer = setTimeout(() => setToast(false), 5000);
         return () => clearTimeout(timer);
     }, [toast]);
-
-    function dismissTip() {
-        setTip(false);
-        try { sessionStorage.setItem("webino-chat-tip", "1"); } catch { /* ignore */ }
-    }
 
     function onSubmit(e: {preventDefault: () => void}) {
         e.preventDefault();
@@ -152,12 +136,6 @@ export default function ChatWidget() {
 
     return (
         <>
-            {tip && !open && (
-                <div className="chat-tip" role="status" onClick={() => { setOpen(true); dismissTip(); }}>
-                    <button type="button" aria-label={c.closeTip} onClick={(e) => { e.stopPropagation(); dismissTip(); }}>×</button>
-                    <div><strong>{c.tipTitle}</strong><span>{c.tipText}</span></div>
-                </div>
-            )}
             <section className={`chat-panel${open ? " is-open" : ""}`} id="site-chat" role="dialog" inert={!open} aria-label={c.title} aria-hidden={!open}>
                 <header className="chat-head">
                     <span className="chat-avatar"><ChatIcon/></span>
@@ -201,7 +179,7 @@ export default function ChatWidget() {
                 </div>
             </section>
             {toast && <div className="chat-toast" role="status">{c.toast}</div>}
-            <button ref={fabRef} className="chat-fab" type="button" aria-label={open ? c.close : c.open} aria-expanded={open} aria-controls="site-chat" onClick={event => { if (open) closeChat(); else { opener.current = event.currentTarget; setOpen(true); } dismissTip(); }}><ChatIcon/></button>
+            <button ref={fabRef} className="chat-fab" type="button" aria-label={open ? c.close : c.open} aria-expanded={open} aria-controls="site-chat" onClick={event => { if (open) closeChat(); else { opener.current = event.currentTarget; setOpen(true); } }}><ChatIcon/></button>
         </>
     );
 }

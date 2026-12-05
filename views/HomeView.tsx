@@ -1,12 +1,11 @@
 import Link from "next/link";
-import Hero from "@/components/Hero";
 import {PhoneIcon, ServiceIcon, WhatsAppIcon} from "@/components/Icons";
 import JsonLd from "@/components/JsonLd";
 import OpenChat from "@/components/OpenChat";
 import Avatar from "@/components/Avatar";
 import ProjectCard from "@/components/ProjectCard";
 import Shell from "@/components/Shell";
-import TechStrip from "@/components/TechStrip";
+import StudioOverview from "./StudioOverview";
 import {getBrand, getCourseCopy, getCourses, getDevelopers, getFaq, getProcess, getProjects, getServices} from "@/data/localized";
 import {getPosts} from "@/lib/blog";
 import {localePath} from "@/lib/locale";
@@ -64,6 +63,9 @@ export default function HomeView({locale}: {locale: Locale}) {
     const courses = getCourses()
         .map((c) => ({...c, ...getCourseCopy(c.title, locale), count: posts.filter((p) => p.category === c.title).length}))
         .filter((c) => c.count > 0);
+    const reading = locale === "fa"
+        ? posts.slice(0, 2).map(post => ({title: post.title, href: to(`/blog/${post.slug}/`), meta: post.dateFa}))
+        : courses.slice(0, 2).map(course => ({title: course.title, href: to(`/blog/#${course.slug}`), meta: `${course.count} ${t.home.lessons}`}));
     const faq = getFaq(locale);
     const lead = getDevelopers(locale)[0];
 
@@ -72,8 +74,7 @@ export default function HomeView({locale}: {locale: Locale}) {
             <JsonLd data={graph(locale)}/>
             <JsonLd data={{"@context": "https://schema.org", "@type": "FAQPage", mainEntity: faq.map(([q, a]) => ({"@type": "Question", name: q, acceptedAnswer: {"@type": "Answer", text: a}}))}}/>
 
-            <Hero/>
-            <TechStrip/>
+            <StudioOverview locale={locale} reading={reading}/>
 
             <section className="section band band--mint" id="projects" aria-labelledby="projects-title" data-reveal>
                 <div className="block-head">
@@ -153,7 +154,7 @@ export default function HomeView({locale}: {locale: Locale}) {
                 <div className="block-head"><h2 className="block-title" id="process-title">{t.home.processTitle}</h2></div>
                 <ol className="steps">
                     {getProcess(locale).map(([title, text], i) => (
-                        <li className="step" key={title}><span className="step-num">{i + 1}</span><h3>{title}</h3><p>{text}</p></li>
+                        <li className="step" id={`process-step-${i + 1}`} key={title}><span className="step-num">{i + 1}</span><h3>{title}</h3><p>{text}</p></li>
                     ))}
                 </ol>
             </section>

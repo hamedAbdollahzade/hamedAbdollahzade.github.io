@@ -46,3 +46,10 @@ export function ServiceIcon({slug}: {slug: string}) {
     const Icon = SERVICE_ICONS[slug] ?? CodeIcon;
     return <Icon/>;
 }
+
+export const GridIcon = make(<><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></>);
+export const CalendarIcon = make(<><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 10h18m-13 4h.01m4 0h.01m-4 3h.01"/></>);
+export const PieIcon = make(<><path d="M11 3a9 9 0 1 0 10 10H11Z"/><path d="M14 2v8h8a9 9 0 0 0-8-8Z"/></>);
+export const PlusIcon = make(<path d="M12 5v14M5 12h14"/>);
+export const CloseIcon = make(<path d="m6 6 12 12M18 6 6 18"/>);
+export const CheckIcon = make(<path d="m5 12 4 4L19 6"/>);

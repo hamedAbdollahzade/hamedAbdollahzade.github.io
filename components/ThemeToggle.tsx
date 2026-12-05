@@ -12,14 +12,17 @@ export default function ThemeToggle() {
     const [theme, setTheme] = useState<Theme>("light");
 
     useEffect(() => {
-        setTheme(document.documentElement.dataset.theme === "light" ? "light" : "dark");
+        const syncTheme = () => setTheme(document.documentElement.dataset.theme === "dark" ? "dark" : "light");
+        syncTheme();
+        window.addEventListener("webino:theme-changed", syncTheme);
+        return () => window.removeEventListener("webino:theme-changed", syncTheme);
     }, []);
 
     function toggle() {
         const next: Theme = theme === "dark" ? "light" : "dark";
         document.documentElement.dataset.theme = next;
         try { localStorage.setItem("webino-theme", next); } catch { /* storage may be blocked */ }
-        setTheme(next);
+        window.dispatchEvent(new Event("webino:theme-changed"));
     }
 
     const label = theme === "dark" ? t.theme.toLight : t.theme.toDark;
