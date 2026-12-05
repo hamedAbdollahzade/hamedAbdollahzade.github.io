@@ -42,7 +42,7 @@ function graph(locale: Locale) {
             {
                 "@type": "Person", "@id": `${SITE}/#person`, name: locale === "fa" ? AUTHOR : AUTHOR_EN,
                 alternateName: AUTHOR_NAMES.filter((n) => n !== (locale === "fa" ? AUTHOR : AUTHOR_EN)),
-                jobTitle: locale === "fa" ? "طراح و توسعه‌دهنده‌ی وب" : "Web designer and frontend developer",
+                jobTitle: locale === "fa" ? "توسعه‌دهندهٔ فول‌استک" : "Full-stack developer",
                 description: t.home.meta.description,
                 image: {"@id": `${SITE}/#photo`}, url: AUTHOR_URL, mainEntityOfPage: `${SITE}${localePath(locale, "/")}`,
                 homeLocation: {"@type": "Place", name: locale === "fa" ? "مشهد، ایران" : "Mashhad, Iran"},

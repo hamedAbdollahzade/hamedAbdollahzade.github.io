@@ -71,7 +71,7 @@ export const PROJECTS: Project[] = [
     id: 11,
     slug: "classic1store",
     title: "کلاسیک‌وان؛ فروشگاه آرایشی و مراقبت شخصی",
-    description: "فروشگاه نمایشی فارسی با صفحهٔ معرفی کمپین و کاتالوگ محصولات آرایشی و مراقبت شخصی. بازدیدکننده می‌تواند محصولات را جست‌وجو کند، براساس دسته فیلتر کند و به سبد خرید آزمایشی اضافه کند.",
+    description: "فروشگاه نمایشی فارسی برای محصولات آرایشی و مراقبت شخصی، با صفحهٔ اصلی بازطراحی‌شده، منوی جمع‌وجور موبایل و جست‌وجوی زندهٔ محصولات. بازدیدکننده می‌تواند کاتالوگ را براساس دسته فیلتر کند، جزئیات هر محصول را ببیند و آن را به سبد خرید آزمایشی اضافه کند.",
     learned: [
       "نمایش کاتالوگ در خروجی ایستا و بارگیری داده‌ها در مرورگر با Axios",
       "مدیریت وضعیت سبد و کاتالوگ با Redux و طراحی واکنش‌گرای فروشگاه",
@@ -83,7 +83,10 @@ export const PROJECTS: Project[] = [
       {src: "assets/images/classic1store/home.webp", caption: "معرفی کمپین کلاسیک‌وان در صفحهٔ اصلی", width: 1440, height: 960},
       {src: "assets/images/classic1store/catalog.webp", caption: "کاتالوگ و فیلتر دسته‌بندی محصولات", width: 1440, height: 960},
     ],
-    gallery: [{src: "assets/images/classic1store/mobile.webp", caption: "کاتالوگ کلاسیک‌وان در موبایل", width: 390, height: 844}],
+    gallery: [
+      {src: "assets/images/classic1store/mobile-home.webp", caption: "صفحهٔ اصلی و نوار ناوبری کلاسیک‌وان در موبایل", width: 390, height: 844},
+      {src: "assets/images/classic1store/mobile.webp", caption: "کاتالوگ کلاسیک‌وان در موبایل", width: 390, height: 844},
+    ],
   },
   {
     id: 8,
@@ -109,23 +112,7 @@ export const PROJECTS: Project[] = [
       {src: "assets/video/projects/aura-shop-desktop.mp4", poster: "assets/images/aura-shop/hero-desktop.webp", caption: "ویدیوی سایت در دسکتاپ: لودینگ سه‌بعدی، صفحه‌ی اول و بخش‌ها", width: 1280, height: 720},
       {src: "assets/video/projects/aura-shop-mobile.mp4", poster: "assets/images/aura-shop/hero-mobile.webp", caption: "ویدیوی سایت در موبایل", width: 600, height: 1298},
     ],
-    images: [
-      {src: "assets/images/aura-shop/loader-desktop.webp", caption: "لودینگ سه‌بعدی دستگاه"},
-      {src: "assets/images/aura-shop/hero-desktop.webp", caption: "صفحه‌ی اول با ویدیوی تمام‌صفحه"},
-      {src: "assets/images/aura-shop/about-desktop.webp", caption: "معرفی که کلمه‌به‌کلمه روشن می‌شود"},
-      {src: "assets/images/aura-shop/features-desktop.webp", caption: "ویژگی‌های دستگاه"},
-      {src: "assets/images/aura-shop/product-desktop.webp", caption: "تصاویر و مشخصات"},
-      {src: "assets/images/aura-shop/order-desktop.webp", caption: "قیمت و سفارش (شماره‌ی فروشنده محو شده است)"},
-      {src: "assets/images/aura-shop/product-page-desktop.webp", caption: "صفحه‌ی محصول"},
-    ],
-    gallery: [
-      {src: "assets/images/aura-shop/loader-mobile.webp", caption: "لودینگ در موبایل", width: 600, height: 1298},
-      {src: "assets/images/aura-shop/hero-mobile.webp", caption: "صفحه‌ی اول در موبایل", width: 600, height: 1298},
-      {src: "assets/images/aura-shop/features-mobile.webp", caption: "ویژگی‌ها", width: 600, height: 1298},
-      {src: "assets/images/aura-shop/order-mobile.webp", caption: "سفارش", width: 600, height: 1298},
-      {src: "assets/images/aura-shop/product-page-mobile.webp", caption: "صفحه‌ی محصول", width: 600, height: 1298},
-      {src: "assets/images/aura-shop/footer-mobile.webp", caption: "فوتر با نام طراح", width: 600, height: 1298},
-    ],
+    images: [],
   },
   {
     id: 1,

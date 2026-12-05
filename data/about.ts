@@ -1,9 +1,18 @@
 /* About page data: skills and experience. Edit here. */
 
 export interface SkillGroup { title: string; icon: string; tags: string[] }
-export interface TimelineEntry { kind: "work" | "education"; period: string; role: string; org: string; text: string; tags: string[] }
+export interface TimelineEntry { kind: "work" | "education"; period?: string; role: string; org: string; text: string; tags: string[] }
 
 export const SKILLS: SkillGroup[] = [
+  {
+    title: "Back-End Development",
+    icon: '<rect x="3" y="4" width="18" height="7" rx="2"/> <rect x="3" y="13" width="18" height="7" rx="2"/> <path d="M7 8h.01M7 17h.01"/>',
+    tags: [
+      "Node.js", "NestJS", "TypeScript", "REST API Design", "WebSocket",
+      "Database Design", "Data Modeling", "Authentication", "Authorization",
+      "Input Validation", "Error Handling", "Logging", "API Documentation", "API Testing",
+    ],
+  },
   {
     "title": "مبانی وب",
     "icon": "<circle cx=\"12\" cy=\"12\" r=\"9\"/> <path d=\"M3 12h18M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18\"/>",

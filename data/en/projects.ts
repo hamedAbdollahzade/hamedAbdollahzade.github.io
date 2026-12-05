@@ -27,14 +27,14 @@ export const PROJECTS_EN: Record<string, ProjectCopy> = {
   },
   "classic1store": {
     title: "Classic One · Beauty and personal care storefront",
-    description: "A Persian demo storefront featuring a campaign homepage and a beauty and personal care catalog. Visitors can search and filter products and add them to a demo cart.",
+    description: "A Persian demo storefront for beauty and personal care products, with a redesigned homepage, compact mobile navigation, and live product search. Visitors can filter the catalog by category, open individual product pages, and add items to a demo cart.",
     learned: [
       "Pre-rendered the catalog and loaded product data in the browser with Axios",
       "Managed cart and catalog state with Redux and built responsive storefront views",
     ],
     linkLabels: [],
     imageCaptions: ["Classic One campaign homepage", "Product catalog and category filters"],
-    galleryCaptions: ["Classic One catalog on mobile"],
+    galleryCaptions: ["Classic One homepage and navigation on mobile", "Classic One catalog on mobile"],
   },
   "aura-shop": {
     title: "Aura Shop: a store for a keratin ventilation device",
@@ -53,8 +53,6 @@ export const PROJECTS_EN: Record<string, ProjectCopy> = {
     ],
     linkLabels: ["Visit Aura Vent"],
     videoCaptions: ["The site on desktop: 3D intro, first screen and sections", "The site on a phone"],
-    imageCaptions: ["3D loading intro", "First screen with full-screen video", "Intro that lights up word by word", "Device features", "Photos and specifications", "Price and ordering (the seller's number is blurred)", "Product page"],
-    galleryCaptions: ["Loading on a phone", "First screen on a phone", "Features", "Ordering", "Product page", "Footer with the designer's name"],
   },
   "robot-market": {
     title: "Frontend for the Robot Market vending ecosystem",

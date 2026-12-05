@@ -29,7 +29,7 @@ export default function Footer() {
                     <li><Link href={to("/about/")}>{t.footer.aboutUs}</Link></li>
                     <li><Link href={to("/developers/")}>{t.footer.developers}</Link></li>
                     <li><Link href={to("/blog/")}>{t.footer.learn}</Link></li>
-                    <li><a href="/resume.html">{t.footer.resume}</a></li>
+                    <li><a href="/resume/">{t.footer.resume}</a></li>
                     <li><Link href={to("/#faq")}>{t.footer.faq}</Link></li>
                 </ul></div>
                 <div><h2>{t.footer.contact}</h2><ul>

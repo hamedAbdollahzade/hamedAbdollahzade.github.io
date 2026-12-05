@@ -48,7 +48,7 @@ const fa = {
     intro: {label: (name: string) => `در حال بارگذاری ${name}`, skip: "ورود مستقیم", coding: "کدنویسی", website: "ساخت وب‌سایت", application: "ساخت اپلیکیشن"},
     announce: {text: "مشاوره و پیشنهاد اولیه‌ی پروژه", strong: "رایگان است", cta: "شروع گفتگو"},
     home: {
-        heroEyebrow: "حامد عبداله زاده · طراح و توسعه‌دهنده‌ی وب در مشهد",
+        heroEyebrow: "حامد عبداله زاده · توسعه‌دهندهٔ فول‌استک در مشهد",
         heroTitle: "طراحی سایت و اپلیکیشن",
         heroAccent: "برای کسب‌وکار شما",
         heroLead: "از ایده تا راه‌اندازی همراهتان هستم. اگر می‌خواهید خودتان هم سایت و اپلیکیشن بسازید، با آموزش‌های پروژه‌محور برنامه‌نویسی شروع کنید.",
@@ -159,7 +159,7 @@ const en: typeof fa = {
     intro: {label: (name: string) => `Loading ${name}`, skip: "Enter site", coding: "Writing code", website: "Building a website", application: "Building an app"},
     announce: {text: "Your first consultation and project proposal", strong: "are free", cta: "Start a chat"},
     home: {
-        heroEyebrow: "Hamed Abdollahzade · Web designer and developer in Mashhad",
+        heroEyebrow: "Hamed Abdollahzade · Full-stack developer in Mashhad",
         heroTitle: "Website and app design",
         heroAccent: "for your business",
         heroLead: "I’ll work with you from idea to launch. If you’d like to build websites and apps yourself, start with my project-based programming tutorials.",

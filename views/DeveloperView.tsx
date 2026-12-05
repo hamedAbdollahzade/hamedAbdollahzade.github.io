@@ -24,7 +24,7 @@ export default function DeveloperView({locale, slug}: {locale: Locale; slug: str
     const snippet = [
         "const developer = {",
         `  name: "${d.nameEn}",`,
-        '  role: "Frontend Developer",',
+        `  role: "${d.role}",`,
         `  stack: [${d.skills.slice(0, 3).map((s) => `"${s}"`).join(", ")}],`,
         "  learning: true, // always",
         "};",
@@ -56,7 +56,7 @@ export default function DeveloperView({locale, slug}: {locale: Locale; slug: str
                     <ul className="tags" style={{justifyContent: "center"}}>{d.skills.map((s) => <li key={s}>{s}</li>)}</ul>
                     <div className="btn-row" style={{justifyContent: "center"}}>
                         <OpenChat>{t.developers.collaborate}</OpenChat>
-                        <a className="btn btn--soft" href="/resume.html">{t.developers.resume}</a>
+                        {isAuthor && <a className="btn btn--soft" href="/resume/">{t.developers.resume}</a>}
                     </div>
                     <div className="btn-row" style={{justifyContent: "center"}}>
                         {d.links.map((l) => <a className="link-more" key={l.url} href={l.url} target="_blank" rel="noopener noreferrer">{l.label}</a>)}
@@ -117,9 +117,9 @@ export default function DeveloperView({locale, slug}: {locale: Locale; slug: str
                             <div className="block-head"><h2 className="block-title" id="exp-title">{t.developers.experienceTitle}</h2></div>
                             <div className="timeline">
                                 {d.timeline.map((e) => (
-                                    <div className="timeline-item" data-entry={e.kind} key={e.period + e.org}>
+                                    <div className="timeline-item" data-entry={e.kind} key={e.org + (e.period ?? "")}>
                                         <div className="timeline-card">
-                                            <div className="timeline-period">{e.period}</div>
+                                            {e.period && <div className="timeline-period">{e.period}</div>}
                                             <h3 className="timeline-role">{e.role}</h3>
                                             <div className="timeline-org">{e.org}</div>
                                             <p>{e.text}</p>

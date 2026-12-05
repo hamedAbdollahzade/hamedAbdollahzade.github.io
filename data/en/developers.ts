@@ -48,8 +48,8 @@ export const TIMELINE_EN: Pick<TimelineEntry, "period" | "role" | "org" | "text"
 export const DEVELOPER_EN: Record<string, {role: string; bio: string; timeline?: typeof TIMELINE_EN; links?: string[]; mentors: {name: string; role: string; text: string; linkLabel?: string}[]}> = {
   "hamed-abdollahzade": {
     timeline: TIMELINE_EN,
-    role: "Founder · Frontend Developer",
-    bio: "A mid-level frontend developer. My experience ranges from enterprise CRM and ERP panels to the user interfaces of vending machines. I work with React, Next.js, TypeScript and Vue, and these days I focus on offline apps, PWAs and connecting user interfaces with hardware. An important part of my learning happened in the Faravin program, and I learned a lot from teachers such as Mojtaba Ghasemzadeh Tehrani and Erfan Taghinia.",
+    role: "Founder · Full-Stack Developer",
+    bio: "I build web interfaces with React, Next.js and Vue and backend services with Node.js, NestJS and TypeScript. My backend work includes API design, data modeling, authentication and access control. My experience also includes CRM and ERP dashboards, offline apps, and vending machine interfaces. An important part of my learning happened in the Faravin program, and I learned a lot from teachers such as Mojtaba Ghasemzadeh Tehrani and Erfan Taghinia.",
     mentors: [
       {
         name: "Mojtaba Ghasemzadeh Tehrani",
@@ -75,12 +75,12 @@ export const DEVELOPER_EN: Record<string, {role: string; bio: string; timeline?:
     mentors: [],
     links: ["LinkedIn", "Visai", "Launching Max", "Jooiakar"],
     timeline: [
-      {period: "Jun 2024 – Apr 2026", role: "Frontend Developer", org: "Link CRM", text: "Worked on frontend development with the Link CRM team."},
-      {period: "Jul 2023 – May 2024", role: "Frontend Developer", org: "Launching Max", text: "Contributed to the Visai website with Next.js and the Launching Max website with Nuxt.js."},
-      {period: "Dec 2021 – May 2022", role: "Frontend Developer", org: "Oostajoo", text: "Built the site's React interface in collaboration with a backend developer."},
-      {period: "Jun – Nov 2021", role: "Frontend Redesign", org: "Jooiakar", text: "Updated the homepage, job listings, job seeker section and listing details."},
-      {period: "Jun – Oct 2021", role: "Frontend Developer", org: "Rasasazeh", text: "Built the registration interface and the admin and user dashboards."},
-      {period: "2018 – 2024", role: "BSc in Mechanical Engineering", org: "Islamic Azad University, Mashhad", text: ""},
+      {role: "Frontend Developer", org: "Link CRM", text: "Worked on frontend development with the Link CRM team."},
+      {role: "Frontend Developer", org: "Launching Max", text: "Contributed to the Visai website with Next.js and the Launching Max website with Nuxt.js."},
+      {role: "Frontend Developer", org: "Oostajoo", text: "Built the site's React interface in collaboration with a backend developer."},
+      {role: "Frontend Redesign", org: "Jooiakar", text: "Updated the homepage, job listings, job seeker section and listing details."},
+      {role: "Frontend Developer", org: "Rasasazeh", text: "Built the registration interface and the admin and user dashboards."},
+      {role: "BSc in Mechanical Engineering", org: "Islamic Azad University, Mashhad", text: ""},
     ],
   },
 };
