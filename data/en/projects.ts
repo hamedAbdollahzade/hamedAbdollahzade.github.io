@@ -14,6 +14,28 @@ export interface ProjectCopy {
 }
 
 export const PROJECTS_EN: Record<string, ProjectCopy> = {
+  "charm-arad": {
+    title: "Arcadia Leather · Leather goods storefront",
+    description: "A Persian, right-to-left storefront for leather bags, shoes, and accessories. An interactive 3D bag introduces the collection, followed by category pages, product details, color choices, and a cart that prepares an order message for Telegram.",
+    learned: [
+      "Built a guided 3D bag experience with texture views, camera changes, and color choices",
+      "Statically generated category, product, and journal pages with Next.js",
+    ],
+    linkLabels: [],
+    imageCaptions: ["Arcadia Leather homepage", "Product catalog and categories"],
+    galleryCaptions: ["Arcadia catalog on mobile"],
+  },
+  "classic1store": {
+    title: "Classic One · Beauty and personal care storefront",
+    description: "A Persian demo storefront featuring a campaign homepage and a beauty and personal care catalog. Visitors can search and filter products and add them to a demo cart.",
+    learned: [
+      "Pre-rendered the catalog and loaded product data in the browser with Axios",
+      "Managed cart and catalog state with Redux and built responsive storefront views",
+    ],
+    linkLabels: [],
+    imageCaptions: ["Classic One campaign homepage", "Product catalog and category filters"],
+    galleryCaptions: ["Classic One catalog on mobile"],
+  },
   "aura-shop": {
     title: "Aura Shop: a store for a keratin ventilation device",
     description: "Aura Shop is a single-product store for the Aura Vent keratin ventilation device, made for beauty salons. I built it myself from design to launch: Next.js 16 and TypeScript, a static export on GitHub Pages, Persian and right-to-left, with a dark glass theme and a light option. Orders go through phone and WhatsApp, so there is no cart or online payment.",

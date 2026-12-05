@@ -965,10 +965,6 @@ html.nav-open .header-tools .icon-btn { color: white; background: #30394a; }
 #projects .project-card .tile-more { text-align: start; padding-inline: 16px; background: var(--card); color: var(--brand); }
 @media (min-width: 850px) {
     #projects .grid--cards { grid-template-columns: repeat(3,minmax(0,1fr)); }
-    #projects .project-card:first-child { grid-column: span 2; display: grid; grid-template-columns: 1.15fr 1fr; align-content: center; align-items: center; gap: 12px; }
-    #projects .project-card:first-child .project-media { grid-row: span 3; height: 100%; aspect-ratio: auto; min-height: 260px; }
-    #projects .project-card:first-child h3 { font-size: clamp(20px,2.2vw,34px); align-self: end; }
-    #projects .project-card:first-child .tile-more { align-self: start; margin: 0; }
 }
 #services .tile-card { align-items: start; text-align: start; border-radius: 16px; }
 #services .tile-icon { width: 48px; height: 48px; border-radius: 12px; background: var(--brand-soft); color: var(--brand); box-shadow: none; }

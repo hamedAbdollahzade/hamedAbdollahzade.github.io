@@ -50,6 +50,42 @@ export interface Project {
 
 export const PROJECTS: Project[] = [
   {
+    id: 10,
+    slug: "charm-arad",
+    title: "چرم آرکادیا؛ فروشگاه محصولات چرمی",
+    description: "فروشگاه فارسی و راست‌چین کیف، کفش و اکسسوری چرم طبیعی. صفحهٔ معرفی، مدل تعاملی سه‌بعدی کیف را نمایش می‌دهد و فروشگاه صفحات دسته‌بندی، جزئیات محصول، انتخاب رنگ و سبد خرید دارد. متن سفارش برای هماهنگی در تلگرام آماده می‌شود.",
+    learned: [
+      "معرفی مرحله‌ای کیف سه‌بعدی با نمایش بافت، تغییر زاویه و گزینه‌های رنگ",
+      "تولید ایستای صفحه‌های دسته‌بندی، محصول و مجله با Next.js",
+    ],
+    tech: ["Next.js", "TypeScript", "Tailwind CSS", "Three.js", "GSAP"],
+    links: [],
+    img: "assets/images/charm-arad/home.webp",
+    images: [
+      {src: "assets/images/charm-arad/home.webp", caption: "صفحهٔ معرفی چرم آرکادیا", width: 1440, height: 960},
+      {src: "assets/images/charm-arad/catalog.webp", caption: "کاتالوگ و دسته‌بندی محصولات", width: 1440, height: 960},
+    ],
+    gallery: [{src: "assets/images/charm-arad/mobile.webp", caption: "کاتالوگ آرکادیا در موبایل", width: 390, height: 844}],
+  },
+  {
+    id: 11,
+    slug: "classic1store",
+    title: "کلاسیک‌وان؛ فروشگاه آرایشی و مراقبت شخصی",
+    description: "فروشگاه نمایشی فارسی با صفحهٔ معرفی کمپین و کاتالوگ محصولات آرایشی و مراقبت شخصی. بازدیدکننده می‌تواند محصولات را جست‌وجو کند، براساس دسته فیلتر کند و به سبد خرید آزمایشی اضافه کند.",
+    learned: [
+      "نمایش کاتالوگ در خروجی ایستا و بارگیری داده‌ها در مرورگر با Axios",
+      "مدیریت وضعیت سبد و کاتالوگ با Redux و طراحی واکنش‌گرای فروشگاه",
+    ],
+    tech: ["Next.js", "React", "Redux", "Axios", "Ant Design", "Tailwind CSS"],
+    links: [],
+    img: "assets/images/classic1store/home.webp",
+    images: [
+      {src: "assets/images/classic1store/home.webp", caption: "معرفی کمپین کلاسیک‌وان در صفحهٔ اصلی", width: 1440, height: 960},
+      {src: "assets/images/classic1store/catalog.webp", caption: "کاتالوگ و فیلتر دسته‌بندی محصولات", width: 1440, height: 960},
+    ],
+    gallery: [{src: "assets/images/classic1store/mobile.webp", caption: "کاتالوگ کلاسیک‌وان در موبایل", width: 390, height: 844}],
+  },
+  {
     id: 8,
     slug: "aura-shop",
     title: "فروشگاه اورا؛ سایت فروش دستگاه تهویه کراتین",

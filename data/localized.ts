@@ -4,7 +4,7 @@ import type {Locale} from "@/lib/locale";
 import {COURSES, courseOf} from "./courses";
 import type {Course} from "./courses";
 import {COURSES_EN} from "./en/courses";
-import {DEVELOPER_EN, SKILL_TITLES_EN, TIMELINE_EN} from "./en/developers";
+import {DEVELOPER_EN, SKILL_TITLES_EN} from "./en/developers";
 import {PROJECTS_EN} from "./en/projects";
 import {BRAND_EN, FAQ_EN, PROCESS_EN, SERVICES_EN} from "./en/services";
 import {DEVELOPERS} from "./developers";
@@ -77,9 +77,10 @@ export function getDevelopers(locale: Locale): Developer[] {
             name: dev.nameEn,
             role: copy.role,
             bio: copy.bio,
+            links: dev.links.map((link, i) => ({...link, label: copy.links?.[i] ?? link.label})),
             mentors: dev.mentors?.map((m, i) => ({...m, ...copy.mentors[i]})),
             skillGroups: dev.skillGroups?.map((g) => ({...g, title: SKILL_TITLES_EN[g.title] ?? g.title})),
-            timeline: dev.timeline?.map((entry, i) => ({...entry, ...TIMELINE_EN[i]})),
+            timeline: dev.timeline?.map((entry, i) => ({...entry, ...copy.timeline?.[i]})),
         };
     });
 }
