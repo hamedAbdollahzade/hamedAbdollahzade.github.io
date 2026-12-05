@@ -37,8 +37,8 @@ export default function StudioOverview({locale, reading}: {
     const team = getDevelopers(locale);
     const services = getServices(locale);
     const process = getProcess(locale);
-    const featured = projects.map(({slug, title, img, tech}) => ({
-        slug, img, tech,
+    const featured = projects.map(({slug, title, img, preview, tech}) => ({
+        slug, img: preview ?? img, tech,
         title: slug === "robot-market" ? (fa ? "ربات مارکت" : "Robot Market") : title.split(fa ? "؛" : /\s[—–]\s/)[0],
         href: to(`/projects/${slug}/`),
         category: PROJECT_GROUPS[slug] ?? "web",

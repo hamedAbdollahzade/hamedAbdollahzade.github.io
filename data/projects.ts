@@ -37,6 +37,7 @@ export interface Project {
   tech: string[];
   links: {label: string; url: string}[];
   img: string;
+  preview?: string;
   images?: {src: string; caption: string; width?: number; height?: number}[];
   /** Screen recordings shown at the top of the project page (a wide one and/or a phone one). */
   videos?: {src: string; poster: string; caption: string; width: number; height: number}[];
@@ -61,6 +62,7 @@ export const PROJECTS: Project[] = [
     tech: ["Next.js", "TypeScript", "Tailwind CSS", "Three.js", "GSAP"],
     links: [],
     img: "assets/images/charm-arad/home.webp",
+    preview: "assets/images/previews/charm-arad.webp",
     images: [
       {src: "assets/images/charm-arad/home.webp", caption: "صفحهٔ معرفی چرم آرکادیا", width: 1440, height: 960},
       {src: "assets/images/charm-arad/catalog.webp", caption: "کاتالوگ و دسته‌بندی محصولات", width: 1440, height: 960},
@@ -79,6 +81,7 @@ export const PROJECTS: Project[] = [
     tech: ["Next.js", "React", "Redux", "Axios", "Ant Design", "Tailwind CSS"],
     links: [],
     img: "assets/images/classic1store/home.webp",
+    preview: "assets/images/previews/classic1store.webp",
     images: [
       {src: "assets/images/classic1store/home.webp", caption: "معرفی کمپین کلاسیک‌وان در صفحهٔ اصلی", width: 1440, height: 960},
       {src: "assets/images/classic1store/catalog.webp", caption: "کاتالوگ و فیلتر دسته‌بندی محصولات", width: 1440, height: 960},
@@ -108,6 +111,7 @@ export const PROJECTS: Project[] = [
     tech: ["Next.js", "TypeScript", "Three.js", "CSS", "Canvas", "SEO", "GitHub Pages"],
     links: [{label: "مشاهدهٔ سایت Aura Vent", url: "https://aura-vent.ir/"}],
     img: "assets/images/aura-shop/hero-desktop.webp",
+    preview: "assets/images/previews/aura-shop.webp",
     videos: [
       {src: "assets/video/projects/aura-shop-desktop.mp4", poster: "assets/images/aura-shop/hero-desktop.webp", caption: "ویدیوی سایت در دسکتاپ: لودینگ سه‌بعدی، صفحه‌ی اول و بخش‌ها", width: 1280, height: 720},
       {src: "assets/video/projects/aura-shop-mobile.mp4", poster: "assets/images/aura-shop/hero-mobile.webp", caption: "ویدیوی سایت در موبایل", width: 600, height: 1298},
@@ -259,6 +263,7 @@ export const PROJECTS: Project[] = [
     tech: ["React", "Next.js", "Vite", "PWA", "Redux Toolkit", "Ant Design", "Tailwind CSS", "Three.js", "Remotion", "ESP32", "Orange Pi"],
     links: [{label: "وب‌سایت ربات مارکت", url: "https://my-rm.com/"}],
     img: "assets/images/robot-market.webp",
+    preview: "assets/images/previews/robot-market.webp",
     images: [{src: "assets/images/robot-market.webp", caption: "نمای پنل مدیریت ربات مارکت"}],
   },
   {
@@ -296,6 +301,7 @@ export const PROJECTS: Project[] = [
     tech: ["React", "Ant Design", "Redux Toolkit", "Axios", "JavaScript", "Vite"],
     links: [{ label: "مشاهده", url: "https://linkcrm.app/" }],
     img: "assets/images/link-Crm-Project.png",
+    preview: "assets/images/previews/link-crm.webp",
   },
   {
     id: 4,
@@ -321,6 +327,7 @@ export const PROJECTS: Project[] = [
       {label: "اپلیکیشن ویکی‌کیو", url: "https://wikiq.co/download-app"},
     ],
     img: "assets/images/wikiq/appImg1.webp",
+    preview: "assets/images/previews/wikiq.webp",
     imgFit: "contain",
     images: [],
     gallery: [
@@ -351,6 +358,7 @@ export const PROJECTS: Project[] = [
     links: [{label: "مشاهدهٔ فروشگاه آزمایشی", url: "https://beautystore.mohammadghorbani-dev.ir/"}],
     author: {fa: "محمد قربانی", en: "Mohammad Ghorbani"},
     img: "assets/images/mohammad/beauty-store/home-desktop.jpg",
+    preview: "assets/images/previews/beauty-store.webp",
     images: [
       {src: "assets/images/mohammad/beauty-store/home-desktop.jpg", caption: "صفحهٔ اصلی فروشگاه و بنر معرفی محصولات", width: 1272, height: 716},
       {src: "assets/images/mohammad/beauty-store/catalog-desktop.jpg", caption: "فهرست محصولات با فیلترها و مرتب‌سازی", width: 1272, height: 716},
@@ -371,6 +379,7 @@ export const PROJECTS: Project[] = [
     links: [{label: "مشاهده‌ی دمو", url: "https://portfolio-demo.mohammadghorbani-dev.ir/"}],
     author: {fa: "محمد قربانی", en: "Mohammad Ghorbani"},
     img: "assets/images/mohammad/portfolio.webp",
+    preview: "assets/images/previews/personal-portfolio.webp",
   },
   {
     id: 7,
@@ -389,6 +398,7 @@ export const PROJECTS: Project[] = [
     ],
     author: {fa: "محمد قربانی", en: "Mohammad Ghorbani"},
     img: "assets/images/mohammad/tasksnap-today.webp",
+    preview: "assets/images/previews/tasksnap.webp",
     imgFit: "contain",
     gallery: [
       {src: "assets/images/mohammad/tasksnap-today.webp", caption: "نمای امروز با پیشرفت و سه وضعیت کار", width: 450, height: 800},

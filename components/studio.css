@@ -1,5 +1,5 @@
 .studio {
-    --studio-gap: clamp(12px, 1.3vw, 20px);
+    --studio-gap: clamp(16px, 1.4vw, 24px);
     --studio-sidebar-width: clamp(190px, 16vw, 246px);
     --studio-rail: 77px;
     --studio-mint: #06b590;
@@ -274,6 +274,7 @@
 .studio-filter[aria-pressed="true"] { background: var(--card); color: var(--ink); border-color: var(--line); }
 
 .studio-featured-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); gap: var(--studio-gap); }
+.studio-panel, .studio-header, .studio-filter[aria-pressed="true"] { border: 1px solid var(--line); }
 .studio-panel { min-width: 0; padding: clamp(13px, 1.55vw, 23px); border-radius: 23px; background: var(--card); }
 .studio-panel-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 32px; }
 .studio-panel-head :is(h2, strong) { display: flex; align-items: center; gap: 7px; min-width: 0; font-size: clamp(14px, 1.2vw, 18px); font-weight: 750; line-height: 1.45; }
@@ -326,7 +327,7 @@
     grid-template-columns: repeat(10, minmax(0, 1fr));
     grid-template-rows: repeat(3, minmax(37px, auto));
     align-content: space-evenly;
-    gap: 5px 0;
+    gap: 8px 0;
     min-height: 167px;
     margin-block-start: 9px;
     border-block-end: 1px solid var(--line);
@@ -446,8 +447,8 @@
     .studio-header-tools { flex: 0 1 auto; min-width: 0; gap: 6px; }
     .studio-heading { flex: 1; }
     .studio-heading-title { font-size: 14px; }
-    .studio-filters { flex-wrap: wrap; gap: 5px; }
-    .studio-filter { min-height: 39px; padding: 5px 8px; font-size: 12px; }
+    .studio-filters { flex-wrap: wrap; gap: 6px; }
+    .studio-filter { min-height: 44px; padding: 6px 9px; font-size: 12px; }
     .studio-filter svg { display: none; }
     .studio-search { width: clamp(95px, 29vw, 210px); }
     .studio-search input { font-size: 12px; padding-inline-start: 8px; padding-inline-end: 34px; }
@@ -490,3 +491,16 @@
 }
 
 html:has(.studio-drawer[open]) { overflow: hidden; }
+
+
+@media (min-width: 701px) and (max-width: 820px) {
+    .studio .studio-overview { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .studio-featured-grid, .studio-workflow, .studio-services { grid-column: 1 / -1; }
+    .studio-stats { grid-column: 2; grid-row: 3; }
+    .studio-notes { grid-column: 1 / -1; }
+}
+
+@media (max-width: 375px) {
+    .studio-featured-grid { grid-template-columns: minmax(0, 1fr); }
+    .studio-project { min-height: auto; gap: 12px; }
+}

@@ -10,7 +10,6 @@ import Avatar from "./Avatar";
 import Footer from "./Footer";
 import {ChatIcon, ChevronIcon, CloseIcon, FolderIcon, GridIcon, InfoIcon, LayersIcon, Logo, MenuIcon, BookIcon, PlusIcon, UsersIcon} from "./Icons";
 import LanguageSwitch from "./LanguageSwitch";
-import OpenChat from "./OpenChat";
 import {useLocale} from "./LocaleProvider";
 import SiteSearch from "./SiteSearch";
 import ThemeToggle from "./ThemeToggle";
@@ -34,6 +33,7 @@ export default function Shell({children, crumbs}: {children: ReactNode; crumbs?:
     const to = (href: string) => localePath(locale, href);
     const number = new Intl.NumberFormat(locale);
     const isHome = path === "/";
+    const briefLabel = fa ? "درخواست طراحی سایت" : "Web design request (Persian)";
     const workspace = fa ? "میز کار" : "Workspace";
     const [section, setSection] = useState("");
     const [collapsed, setCollapsed] = useState(false);
@@ -111,6 +111,8 @@ export default function Shell({children, crumbs}: {children: ReactNode; crumbs?:
                 </Link>
             ))}
             <div className="studio-nav-tools">
+                <Link className="studio-nav-link" href="/project-brief/" hrefLang="fa" aria-label={briefLabel} title={briefLabel}
+                    aria-current={path === "/project-brief/" ? "page" : undefined} onClick={close}><PlusIcon/><span>{briefLabel}</span></Link>
                 <Link className="studio-nav-link" href={to("/#contact")} aria-label={t.contactUs} title={t.contactUs} onClick={close}><ChatIcon/><span>{t.contactUs}</span></Link>
                 <LanguageSwitch/>
                 <ThemeToggle/>
@@ -163,7 +165,7 @@ export default function Shell({children, crumbs}: {children: ReactNode; crumbs?:
                             {new Intl.DateTimeFormat(locale, {day: "numeric", month: "long", year: "numeric", timeZone: "Asia/Tehran"}).format(date)}
                         </time>}
                         <SiteSearch key={pathname} entries={searchEntries} label={fa ? "جستجو" : "Search"} empty={fa ? "نتیجه‌ای پیدا نشد." : "No results found."}/>
-                        <OpenChat className="studio-icon-button studio-header-chat"><PlusIcon/><span>{t.requestShort}</span></OpenChat>
+                        <Link className="studio-icon-button studio-header-chat" href="/project-brief/" hrefLang="fa" aria-label={briefLabel} title={briefLabel}><PlusIcon/><span>{t.requestShort}</span></Link>
                         {lead && <Link className="studio-header-avatar" href={to(`/developers/${lead.slug}/`)} title={lead.name} aria-label={lead.name}>
                             <Avatar name={lead.name} photo={lead.photo} size={38} alt=""/>
                         </Link>}

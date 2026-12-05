@@ -19,7 +19,7 @@ const BOOT_SCRIPT = `(function () {
 
 const PRELOAD: Record<Locale, string[]> = {
     fa: ["vazirmatn-arabic-wght-normal.woff2", "vazirmatn-latin-wght-normal.woff2"],
-    en: ["inter-latin-wght-normal.woff2", "vazirmatn-arabic-wght-normal.woff2"],
+    en: ["vazirmatn-latin-wght-normal.woff2"],
 };
 
 /** The <html> document shared by both languages' root layouts. */
