@@ -5,8 +5,8 @@
     display: grid;
     place-items: end center;
     padding-block-end: calc(22px + env(safe-area-inset-bottom));
-    background: radial-gradient(ellipse at 50% 40%, #14201b 0%, #090a0a 66%);
-    color: #bec2bd;
+    background: radial-gradient(ellipse at 50% 40%, var(--mint-soft) 0%, var(--bg) 68%);
+    color: var(--muted);
     opacity: 0;
     visibility: hidden;
     pointer-events: none;
@@ -27,8 +27,8 @@
     width: 4px;
     height: 4px;
     border-radius: 50%;
-    background: #bbf1da;
-    box-shadow: -15px 3px #bbf1da63, 13px -4px #bbf1da91;
+    background: var(--brand);
+    box-shadow: -15px 3px var(--line-strong), 13px -4px var(--line-strong);
     content: "";
 }
 
@@ -45,8 +45,7 @@
     width: 6px;
     height: 6px;
     border-radius: 50%;
-    background: #bbf1da;
-    box-shadow: 0 0 12px #bbf1da75;
+    background: var(--brand);
 }
 
 :root[data-portfolio-entry="loading"] .portfolio-entry { opacity: 1; visibility: visible; }

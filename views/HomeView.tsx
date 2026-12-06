@@ -1,17 +1,21 @@
+import Image from "next/image";
 import Link from "next/link";
-import {PhoneIcon, ServiceIcon, WhatsAppIcon} from "@/components/Icons";
+import {PhoneIcon, WhatsAppIcon} from "@/components/Icons";
 import JsonLd from "@/components/JsonLd";
 import OpenChat from "@/components/OpenChat";
 import Avatar from "@/components/Avatar";
-import PortfolioStage from "@/components/PortfolioStage";
+import LandingHero from "@/components/LandingHero";
 import ProjectCard from "@/components/ProjectCard";
+import ServiceExplorer from "@/components/ServiceExplorer";
 import Shell from "@/components/Shell";
+import {designTemplates} from "@/data/designTemplates";
 import {getBrand, getCourseCopy, getCourses, getDevelopers, getFaq, getProcess, getProjects, getServices} from "@/data/localized";
 import {getPosts} from "@/lib/blog";
 import {localePath} from "@/lib/locale";
 import type {Locale} from "@/lib/locale";
-import {AUTHOR, AUTHOR_EN, AUTHOR_NAMES, AUTHOR_PHOTO, AUTHOR_URL, OG_IMAGE, SITE, photoAlt, photoObject, summarize, waLink} from "@/lib/site";
+import {AUTHOR, AUTHOR_EN, AUTHOR_NAMES, AUTHOR_URL, OG_IMAGE, SITE, photoAlt, photoObject, summarize, waLink} from "@/lib/site";
 import {UI} from "@/lib/ui";
+import "./landing.css";
 
 const SAME_AS = ["https://github.com/hamedAbdollahzade", "https://www.linkedin.com/in/hamed-abdollahzade"];
 
@@ -57,6 +61,7 @@ function graph(locale: Locale) {
 /** The home page in the given language. */
 export default function HomeView({locale}: {locale: Locale}) {
     const t = UI[locale];
+    const fa = locale === "fa";
     const brand = getBrand(locale);
     const to = (path: string) => localePath(locale, path);
     const posts = getPosts();
@@ -67,55 +72,87 @@ export default function HomeView({locale}: {locale: Locale}) {
     const developers = getDevelopers(locale);
     const lead = developers[0];
     const projects = getProjects(locale);
-    const works = projects.map(({slug, title, preview, img, description, tech}) => ({
-        slug,
-        title: slug === "robot-market"
-            ? locale === "fa" ? "ربات مارکت" : "Robot Market"
-            : title.split(locale === "fa" ? "؛" : /:\s|\s[·—–]\s/)[0],
-        fullTitle: title,
-        image: `/${img}`,
-        tile: `/${preview ?? img}`,
-        description: summarize(description, 235),
-        tech: tech.slice(0, 5),
-    }));
-
+    const services = getServices(locale).slice().sort((a, b) => Number(b.slug === "website-design") - Number(a.slug === "website-design"));
+    const process = getProcess(locale);
+    const number = new Intl.NumberFormat(locale);
+    const stats = [
+        [projects.length, fa ? "نمونه‌کار منتشرشده" : "Published projects"],
+        [services.length, fa ? "حوزهٔ تخصصی" : "Service areas"],
+        [developers.length, fa ? "توسعه‌دهنده" : "Developers"],
+    ] as const;
     return (
-        <Shell intro={<PortfolioStage locale={locale} works={works} portrait={new URL(AUTHOR_PHOTO).pathname}/>}>
+        <Shell intro={<LandingHero locale={locale}/>}>
             <JsonLd data={graph(locale)}/>
             <JsonLd data={{"@context": "https://schema.org", "@type": "FAQPage", mainEntity: faq.map(([q, a]) => ({"@type": "Question", name: q, acceptedAnswer: {"@type": "Answer", text: a}}))}}/>
 
-            <section className="section" id="projects" aria-labelledby="projects-title" data-reveal>
-                <div className="block-head">
-                    <div>
-                        <h2 className="block-title" id="projects-title">{t.home.projectsTitle}</h2>
-                        <p className="block-desc">{t.home.projectsDesc}</p>
+            <section className="landing-services landing-bleed" id="services" aria-labelledby="services-title">
+                <div className="landing-wrap">
+                    <div className="landing-section-head landing-section-head--center">
+                        <h2 id="services-title">{fa ? "وبینو چه کمکی به کسب‌وکار شما می‌کند؟" : "How can Webino help your business?"}</h2>
+                        <p>{fa ? "خدمتی را انتخاب کنید تا جزئیات و یک نمونهٔ مرتبط را ببینید." : "Choose a service to see what we offer and explore a related project."}</p>
                     </div>
+                    <ServiceExplorer services={services.map(({slug, title, short, deliver}) => ({slug, title, short, deliver}))} locale={locale}/>
+                </div>
+            </section>
+
+            <section className="section landing-projects" id="projects" aria-labelledby="projects-title">
+                <span className="landing-anchor" id="showcase" aria-hidden="true"/>
+                <div className="landing-section-head">
+                    <div>
+                        <h2 id="projects-title">{t.home.projectsTitle}</h2>
+                        <p>{t.home.projectsDesc}</p>
+                    </div>
+                    <a className="btn btn--ghost landing-secondary" href="#templates">{fa ? "قالب‌های پیشنهادی" : "Design templates"} <span aria-hidden="true">{t.arrow}</span></a>
                 </div>
                 <div className="grid grid--cards">
                     {projects.map((project) => <ProjectCard key={project.slug} project={project} locale={locale}/>)}
                 </div>
             </section>
 
-            <section className="section" id="services" aria-labelledby="services-title" data-reveal>
-                <div className="block-head">
+            <section className="section landing-templates" id="templates" aria-labelledby="templates-title">
+                <div className="landing-section-head">
                     <div>
-                        <h2 className="block-title" id="services-title">{t.home.servicesTitle}</h2>
-                        <p className="block-desc">{t.home.servicesDesc}</p>
+                        <h2 id="templates-title">{fa ? "قالب‌های پیشنهادی" : "Design templates"}</h2>
+                        <p>{fa ? "پیش‌نمایش دو طرح برای شروع طراحی سایت یا پنل شما." : "Two design previews to start planning your site or dashboard."}</p>
                     </div>
                 </div>
-                <div className="grid grid--services">
-                    {getServices(locale).map((s) => (
-                        <Link className="tile-card" href={to(`/services/${s.slug}/`)} key={s.slug}>
-                            <span className="tile-icon"><ServiceIcon slug={s.slug}/></span>
-                            <h3>{s.title}</h3>
-                            <p>{s.short}</p>
-                            <span className="tile-more">{t.home.more} {t.arrow}</span>
+                <div className="grid landing-template-grid">
+                    {designTemplates.map(({service, image, copy}) => (
+                        <Link className="landing-template" href={to(`/services/${service}/`)} key={service}>
+                            <Image src={image} alt="" width={1536} height={1024}/>
+                            <div>
+                                <h3>{copy[locale].title}</h3>
+                                <p>{copy[locale].description}</p>
+                                <span className="landing-text-link">{fa ? "جزئیات طراحی" : "Design service"} <span aria-hidden="true">{t.arrow}</span></span>
+                            </div>
                         </Link>
                     ))}
                 </div>
             </section>
 
+            <section className="landing-proof" aria-labelledby="proof-title">
+                <div className="landing-section-head landing-section-head--center">
+                    <h2 id="proof-title">{fa ? "وبینو در یک نگاه" : "Webino at a glance"}</h2>
+                </div>
+                <ul>
+                    {stats.map(([value, label]) => <li key={label}><strong>{number.format(value)}</strong><span>{label}</span></li>)}
+                </ul>
+            </section>
 
+            <section className="section landing-process" id="process" aria-labelledby="process-title">
+                <div className="landing-section-head">
+                    <div>
+                        <h2 id="process-title">{fa ? "از اولین گفتگو تا تحویل پروژه" : "From first conversation to launch"}</h2>
+                        <p>{fa ? "پیش از شروع، مسیر کار، زمان‌بندی و هزینه را با هم روشن می‌کنیم." : "Before work begins, we agree on the scope, schedule and cost together."}</p>
+                    </div>
+                    <Link className="btn landing-primary" href="/project-brief/" hrefLang="fa">{t.requestShort}</Link>
+                </div>
+                <ol className="steps">
+                    {process.map(([title, text], i) => (
+                        <li className="step" id={`process-step-${i + 1}`} key={title}><span className="step-num" aria-hidden="true">{number.format(i + 1)}</span><div><h3>{title}</h3><p>{text}</p></div></li>
+                    ))}
+                </ol>
+            </section>
 
             <section className="section" id="learn" aria-labelledby="learn-title" data-reveal>
                 <div className="block-head">
@@ -158,29 +195,23 @@ export default function HomeView({locale}: {locale: Locale}) {
                 </div>
             </section>
 
-            <section className="section" id="process" aria-labelledby="process-title" data-reveal>
-                <div className="block-head"><h2 className="block-title" id="process-title">{t.home.processTitle}</h2></div>
-                <ol className="steps">
-                    {getProcess(locale).map(([title, text], i) => (
-                        <li className="step" id={`process-step-${i + 1}`} key={title}><span className="step-num">{i + 1}</span><h3>{title}</h3><p>{text}</p></li>
-                    ))}
-                </ol>
-            </section>
-
-            <section className="section" id="faq" aria-labelledby="faq-title" data-reveal>
-                <div className="block-head"><h2 className="block-title" id="faq-title">{t.home.faqTitle}</h2></div>
-                <div className="faq">
-                    {faq.map(([q, a]) => <details className="faq-item" key={q}><summary>{q}</summary><p>{a}</p></details>)}
+            <section className="landing-faq landing-bleed" id="faq" aria-labelledby="faq-title">
+                <div className="landing-wrap">
+                    <div className="landing-section-head landing-section-head--center"><h2 id="faq-title">{t.home.faqTitle}</h2></div>
+                    <div className="faq">
+                        {faq.map(([q, a]) => <details className="faq-item" name="home-faq" key={q}><summary>{q}</summary><p>{a}</p></details>)}
+                    </div>
                 </div>
             </section>
 
-            <section className="cta-card" id="contact" aria-labelledby="contact-title" data-reveal>
+            <section className="cta-card landing-contact" id="contact" aria-labelledby="contact-title">
                 <div className="cta-text">
                     <h2 id="contact-title">{t.home.ctaTitle}</h2>
                     <p>{t.home.ctaText}</p>
                     <div className="btn-row">
-                        <OpenChat className="btn btn--lg">{t.home.startChat}</OpenChat>
-                        <a className="btn btn--lg btn--wa" href={waLink(t.chat.defaultWa)} target="_blank" rel="noopener noreferrer"><WhatsAppIcon/>{t.footer.whatsapp}</a>
+                        <Link className="btn landing-primary" href="/project-brief/" hrefLang="fa">{t.requestShort}<span aria-hidden="true">{t.arrow}</span></Link>
+                        <OpenChat className="btn btn--ghost">{t.home.startChat}</OpenChat>
+                        <a className="btn btn--ghost" href={waLink(t.chat.defaultWa)} target="_blank" rel="noopener noreferrer"><WhatsAppIcon/>{t.footer.whatsapp}</a>
                         <a className="btn btn--lg btn--ghost" href={`tel:${brand.phone}`}><PhoneIcon/>{t.home.callPhone}</a>
                     </div>
                 </div>

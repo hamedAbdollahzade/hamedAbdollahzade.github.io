@@ -30,15 +30,15 @@ export default function Shell({children, crumbs, intro}: {children: ReactNode; c
     useEffect(() => { menu.current?.close(); }, [pathname]);
 
     const links = [
-        {label: t.nav.projects, href: "/#showcase", active: path.startsWith("/projects/")},
+        {label: t.nav.services, href: "/#services", active: path.startsWith("/services/")},
+        {label: t.nav.projects, href: "/#projects", active: path.startsWith("/projects/")},
+        {label: t.nav.learn, href: "/blog/", active: path.startsWith("/blog/")},
         {label: t.nav.about, href: "/about/", active: path === "/about/"},
         {label: t.contactUs, href: "/#contact", active: false},
     ];
     const extraLinks = [
-        {label: t.home.projectsTitle, href: "/#projects", active: false},
-        {label: t.nav.services, href: "/#services", active: path.startsWith("/services/")},
+        {label: fa ? "قالب‌های پیشنهادی" : "Design templates", href: "/#templates", active: false},
         {label: t.nav.developers, href: "/developers/", active: path.startsWith("/developers/")},
-        {label: t.nav.learn, href: "/blog/", active: path.startsWith("/blog/")},
     ];
     const searchEntries = [
         ...getProjects(locale).map(project => ({title: project.title, href: to(`/projects/${project.slug}/`), category: t.project.kind, keywords: [project.slug, ...project.tech].join(" ")})),
@@ -54,20 +54,22 @@ export default function Shell({children, crumbs, intro}: {children: ReactNode; c
     return (
         <div className="site-shell main" data-landing={Boolean(intro)}>
             <header className="site-masthead">
-                <a className="site-wordmark" href={intro ? "#intro" : to("/")} aria-label={`${brand.name} · ${t.brandHome}`}>
-                    <Logo/><span lang="en" dir="ltr">{brand.name}</span>
-                </a>
-                <span className="site-masthead-location"><span aria-hidden="true"/>{brand.city}</span>
-                <nav className="site-primary-nav" aria-label={t.mainNav}>
-                    {links.map(({label, href, active}) => href.includes("#")
-                        ? <a href={to(href)} key={href}>{label}</a>
-                        : <Link href={to(href)} key={href} aria-current={active ? "page" : undefined}>{label}</Link>)}
-                </nav>
-                <div className="site-masthead-tools">
-                    <LanguageSwitch/>
-                    <button className="site-menu-trigger" type="button" ref={menuToggle}
-                        aria-label={t.openMenu} aria-controls="site-menu" aria-expanded={menuOpen}
-                        onClick={() => { menu.current?.showModal(); setMenuOpen(true); }}><MenuIcon/></button>
+                <div className="site-masthead-inner">
+                    <a className="site-wordmark" href={intro ? "#intro" : to("/")} aria-label={`${brand.name} · ${t.brandHome}`}>
+                        <Logo/><span lang={locale} dir={fa ? "rtl" : "ltr"}>{fa ? brand.fa : brand.name}</span>
+                    </a>
+                    <nav className="site-primary-nav" aria-label={t.mainNav}>
+                        {links.map(({label, href, active}) => href.includes("#")
+                            ? <a href={to(href)} key={href} aria-current={active ? "true" : undefined}>{label}</a>
+                            : <Link href={to(href)} key={href} aria-current={active ? "page" : undefined}>{label}</Link>)}
+                    </nav>
+                    <div className="site-masthead-tools">
+                        <Link className="btn site-request" href="/project-brief/" hrefLang="fa">{t.requestShort}</Link>
+                        <LanguageSwitch/>
+                        <button className="site-menu-trigger" type="button" ref={menuToggle}
+                            aria-label={t.openMenu} aria-controls="site-menu" aria-expanded={menuOpen}
+                            onClick={() => { menu.current?.showModal(); setMenuOpen(true); }}><MenuIcon/></button>
+                    </div>
                 </div>
             </header>
             <dialog className="site-menu" id="site-menu" ref={menu} aria-labelledby="site-menu-title"

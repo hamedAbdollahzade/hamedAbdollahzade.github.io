@@ -1,12 +1,14 @@
 "use client";
 
 import {useEffect, useRef} from "react";
-import {PORTRAIT_OUTLINE, PORTRAIT_SIZE, seededRandom} from "./PortfolioArtwork";
 import "./portfolio-entry.css";
 
-const PALETTE = ["#9be3cb", "#c5eadd", "#f0eee7", "#91aed3"];
+const PALETTE = {
+    light: ["#126550", "#397967", "#527f8d", "#1b5363"],
+    dark: ["#9be3cb", "#c5eadd", "#f0eee7", "#91aed3"],
+};
 
-function makeParticles(bounds: DOMRect, title: HTMLElement | null, portrait: HTMLCanvasElement | null) {
+function makeParticles(bounds: DOMRect) {
     const {width, height} = bounds;
     const mask = document.createElement("canvas");
     const spacing = Math.max(4.5, width / 280);
@@ -18,41 +20,19 @@ function makeParticles(bounds: DOMRect, title: HTMLElement | null, portrait: HTM
     context.scale(1 / spacing, 1 / spacing);
     context.textAlign = "center";
     context.textBaseline = "middle";
-    if (title && portrait) {
-        context.save();
-        const scale = portrait.clientWidth / PORTRAIT_SIZE;
-        const stage = portrait.closest(".portfolio-stage")?.getBoundingClientRect();
-        context.translate((stage?.left ?? 0) - bounds.left + portrait.offsetLeft - portrait.clientWidth / 2,
-            (stage?.top ?? 0) - bounds.top + portrait.offsetTop);
-        context.scale(scale, scale);
-        const light = context.createRadialGradient(222, 130, 23, 222, 210, 252);
-        light.addColorStop(0, "#fffe");
-        light.addColorStop(.58, "#fff9");
-        light.addColorStop(1, "#fff2");
-        context.fillStyle = light;
-        context.fill(new Path2D(PORTRAIT_OUTLINE));
-        context.restore();
-
-        const rule = getComputedStyle(title);
-        const text = document.createRange();
-        text.selectNodeContents(title);
-        const textBounds = text.getBoundingClientRect();
-        context.direction = rule.direction === "rtl" ? "rtl" : "ltr";
-        context.font = `${rule.fontStyle} ${rule.fontWeight} ${rule.fontSize} ${rule.fontFamily}`;
-        if ("letterSpacing" in context) context.letterSpacing = rule.letterSpacing === "normal" ? "0px" : rule.letterSpacing;
-        context.fillStyle = "#fff";
-        context.fillText(title.textContent ?? "", textBounds.left + textBounds.width / 2 - bounds.left,
-            textBounds.top + textBounds.height / 2 - bounds.top, textBounds.width);
-    } else {
-        const fontFamily = getComputedStyle(document.body).fontFamily;
-        context.font = `650 ${Math.min(width * .18, height * .2, 164)}px ${fontFamily}`;
-        context.direction = "ltr";
-        context.fillStyle = "#fff";
-        context.fillText("Webino-Dev", width / 2, height * .48, width * .82);
-    }
+    const fontFamily = getComputedStyle(document.body).fontFamily;
+    context.font = `750 ${Math.min(width * .15, height * .18, 126)}px ${fontFamily}`;
+    context.direction = "ltr";
+    context.fillStyle = "#fff";
+    context.fillText("Webino-Dev", width / 2, height * .48, width * .82);
 
     const data = context.getImageData(0, 0, mask.width, mask.height).data;
-    const random = seededRandom(194);
+    const palette = PALETTE[document.documentElement.dataset.theme === "dark" ? "dark" : "light"];
+    let seed = 194;
+    function random() {
+        seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0;
+        return seed / 4294967296;
+    }
     const particles = [];
     for (let row = 0; row < mask.height; row++) {
         for (let column = 0; column < mask.width; column++) {
@@ -68,7 +48,7 @@ function makeParticles(bounds: DOMRect, title: HTMLElement | null, portrait: HTM
                 offsetY: Math.sin(angle) * height * distance,
                 curl: (random() - .5) * 125,
                 delay: random() * .38,
-                colour: PALETTE[Math.floor(random() * PALETTE.length)],
+                colour: palette[Math.floor(random() * palette.length)],
                 brightness: .4 + light * .55,
                 size: .75 + light * .5 + random() * 1.5,
             });
@@ -86,9 +66,6 @@ export default function PortfolioEntry({label}: {label: string}) {
 
         const surface = canvas.current;
         if (!surface) { delete root.dataset.portfolioEntry; return; }
-        const stage = !location.hash || location.hash === "#intro" ? document.querySelector(".portfolio-stage") : null;
-        const title = stage?.querySelector<HTMLElement>(".portfolio-name") ?? null;
-        const portrait = stage?.querySelector<HTMLCanvasElement>(".portfolio-portrait") ?? null;
         const context = surface?.getContext("2d");
 
         const preferences = matchMedia("(prefers-reduced-motion: reduce)");
@@ -113,7 +90,7 @@ export default function PortfolioEntry({label}: {label: string}) {
             surface.width = Math.round(width * ratio);
             surface.height = Math.round(height * ratio);
             context.setTransform(ratio, 0, 0, ratio, 0, 0);
-            particles = makeParticles(bounds, title, portrait);
+            particles = makeParticles(bounds);
         }
 
         function draw(now: number) {
@@ -125,7 +102,7 @@ export default function PortfolioEntry({label}: {label: string}) {
             }
             const elapsed = lastFrame ? Math.min(42, now - lastFrame) : 0;
             lastFrame = now;
-            const limit = (!portrait || portrait.dataset.settled === "true") && fontsReady ? 1 : .79;
+            const limit = fontsReady ? 1 : .79;
             progress = Math.min(limit, progress + elapsed / 780);
             if (now - lastPaint > 25) {
                 lastPaint = now;

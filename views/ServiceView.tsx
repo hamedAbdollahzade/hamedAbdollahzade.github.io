@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import {notFound} from "next/navigation";
 import ServiceArt from "@/components/animations/ServiceArt";
@@ -5,6 +6,7 @@ import {PhoneIcon, ServiceIcon, WhatsAppIcon} from "@/components/Icons";
 import JsonLd from "@/components/JsonLd";
 import OpenChat from "@/components/OpenChat";
 import Shell from "@/components/Shell";
+import {designTemplates} from "@/data/designTemplates";
 import {getBrand, getProjects, getServices} from "@/data/localized";
 import {localePath} from "@/lib/locale";
 import type {Locale} from "@/lib/locale";
@@ -18,6 +20,7 @@ export default function ServiceView({locale, slug}: {locale: Locale; slug: strin
     const s = getServices(locale).find((x) => x.slug === slug);
     if (!s) notFound();
     const url = `${SITE}${localePath(locale, `/services/${slug}/`)}`;
+    const template = designTemplates.find(item => item.service === slug);
 
     return (
         <Shell crumbs={[{label: t.service.crumb, href: localePath(locale, "/#services")}, {label: s.title}]}>
@@ -51,7 +54,12 @@ export default function ServiceView({locale, slug}: {locale: Locale; slug: strin
                         <a className="btn btn--lg btn--wa" href={waLink(t.chat.serviceWa(s.title))} target="_blank" rel="noopener noreferrer"><WhatsAppIcon/>{t.service.whatsapp}</a>
                     </div>
                 </div>
-                <ServiceArt slug={s.slug}/>
+                {template ? (
+                    <figure className="service-template">
+                        <Image src={template.image} alt={template.copy[locale].description} width={1536} height={1024}/>
+                        <figcaption>{template.copy[locale].title}</figcaption>
+                    </figure>
+                ) : <ServiceArt slug={s.slug}/>}
             </div>
             <div className="card page-card">
                 <h2>{t.service.forWhom}</h2>
