@@ -3,14 +3,14 @@ import {PhoneIcon, ServiceIcon, WhatsAppIcon} from "@/components/Icons";
 import JsonLd from "@/components/JsonLd";
 import OpenChat from "@/components/OpenChat";
 import Avatar from "@/components/Avatar";
+import PortfolioStage from "@/components/PortfolioStage";
 import ProjectCard from "@/components/ProjectCard";
 import Shell from "@/components/Shell";
-import StudioOverview from "./StudioOverview";
 import {getBrand, getCourseCopy, getCourses, getDevelopers, getFaq, getProcess, getProjects, getServices} from "@/data/localized";
 import {getPosts} from "@/lib/blog";
 import {localePath} from "@/lib/locale";
 import type {Locale} from "@/lib/locale";
-import {AUTHOR, AUTHOR_EN, AUTHOR_NAMES, AUTHOR_URL, OG_IMAGE, SITE, photoAlt, photoObject, summarize, waLink} from "@/lib/site";
+import {AUTHOR, AUTHOR_EN, AUTHOR_NAMES, AUTHOR_PHOTO, AUTHOR_URL, OG_IMAGE, SITE, photoAlt, photoObject, summarize, waLink} from "@/lib/site";
 import {UI} from "@/lib/ui";
 
 const SAME_AS = ["https://github.com/hamedAbdollahzade", "https://www.linkedin.com/in/hamed-abdollahzade"];
@@ -63,20 +63,28 @@ export default function HomeView({locale}: {locale: Locale}) {
     const courses = getCourses()
         .map((c) => ({...c, ...getCourseCopy(c.title, locale), count: posts.filter((p) => p.category === c.title).length}))
         .filter((c) => c.count > 0);
-    const reading = locale === "fa"
-        ? posts.slice(0, 2).map(post => ({title: post.title, href: to(`/blog/${post.slug}/`), meta: post.dateFa}))
-        : courses.slice(0, 2).map(course => ({title: course.title, href: to(`/blog/#${course.slug}`), meta: `${course.count} ${t.home.lessons}`}));
     const faq = getFaq(locale);
-    const lead = getDevelopers(locale)[0];
+    const developers = getDevelopers(locale);
+    const lead = developers[0];
+    const projects = getProjects(locale);
+    const works = projects.map(({slug, title, preview, img, description, tech}) => ({
+        slug,
+        title: slug === "robot-market"
+            ? locale === "fa" ? "ربات مارکت" : "Robot Market"
+            : title.split(locale === "fa" ? "؛" : /:\s|\s[·—–]\s/)[0],
+        fullTitle: title,
+        image: `/${img}`,
+        tile: `/${preview ?? img}`,
+        description: summarize(description, 235),
+        tech: tech.slice(0, 5),
+    }));
 
     return (
-        <Shell>
+        <Shell intro={<PortfolioStage locale={locale} works={works} portrait={new URL(AUTHOR_PHOTO).pathname}/>}>
             <JsonLd data={graph(locale)}/>
             <JsonLd data={{"@context": "https://schema.org", "@type": "FAQPage", mainEntity: faq.map(([q, a]) => ({"@type": "Question", name: q, acceptedAnswer: {"@type": "Answer", text: a}}))}}/>
 
-            <StudioOverview locale={locale} reading={reading}/>
-
-            <section className="section band band--mint" id="projects" aria-labelledby="projects-title" data-reveal>
+            <section className="section" id="projects" aria-labelledby="projects-title" data-reveal>
                 <div className="block-head">
                     <div>
                         <h2 className="block-title" id="projects-title">{t.home.projectsTitle}</h2>
@@ -84,7 +92,7 @@ export default function HomeView({locale}: {locale: Locale}) {
                     </div>
                 </div>
                 <div className="grid grid--cards">
-                    {getProjects(locale).map((project) => <ProjectCard key={project.slug} project={project} locale={locale}/>)}
+                    {projects.map((project) => <ProjectCard key={project.slug} project={project} locale={locale}/>)}
                 </div>
             </section>
 
@@ -128,7 +136,7 @@ export default function HomeView({locale}: {locale: Locale}) {
                 </div>
             </section>
 
-            <section className="section band band--peach" id="developers" aria-labelledby="devs-title" data-reveal>
+            <section className="section" id="developers" aria-labelledby="devs-title" data-reveal>
                 <div className="block-head">
                     <div>
                         <h2 className="block-title" id="devs-title">{t.home.devsTitle}</h2>
@@ -137,7 +145,7 @@ export default function HomeView({locale}: {locale: Locale}) {
                     <Link className="link-more" href={to("/developers/")}>{t.home.allDevs} {t.arrow}</Link>
                 </div>
                 <div className="grid grid--cards">
-                    {getDevelopers(locale).map((d) => (
+                    {developers.map((d) => (
                         <Link className="dev-card" href={to(`/developers/${d.slug}/`)} key={d.slug}>
                             <div className="dev-top">
                                 <Avatar name={d.name} photo={d.photo} size={72} alt={d.slug === "hamed-abdollahzade" ? photoAlt(locale) : `${d.name}، ${d.role}`}/>
@@ -159,7 +167,7 @@ export default function HomeView({locale}: {locale: Locale}) {
                 </ol>
             </section>
 
-            <section className="section band band--sky" id="faq" aria-labelledby="faq-title" data-reveal>
+            <section className="section" id="faq" aria-labelledby="faq-title" data-reveal>
                 <div className="block-head"><h2 className="block-title" id="faq-title">{t.home.faqTitle}</h2></div>
                 <div className="faq">
                     {faq.map(([q, a]) => <details className="faq-item" key={q}><summary>{q}</summary><p>{a}</p></details>)}

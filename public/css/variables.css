@@ -28,7 +28,7 @@
   --gradient-radial-glow: radial-gradient(circle at center, rgba(99, 102, 241, 0.35), transparent 70%);
 
   /* -------------------- Typography -------------------- */
-  --font-main: "Vazirmatn", "Tahoma", sans-serif;
+  --font-main: var(--font);
 
   --fs-display: clamp(2.5rem, 6vw, 5.5rem);
   --fs-h1: clamp(2rem, 4vw, 3.5rem);

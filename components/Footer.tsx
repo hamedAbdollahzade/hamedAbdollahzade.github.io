@@ -16,7 +16,7 @@ export default function Footer() {
         <footer className="site-footer">
             <div className="footer-cols">
                 <div className="footer-brand">
-                    <Link className="brand" href={to("/")} style={{padding: 0}}><span className="brand-mark"><Logo/></span><span>{brand.name}</span></Link>
+                    <a className="brand" href={to("/#intro")} style={{padding: 0}}><span className="brand-mark"><Logo/></span><span>{brand.name}</span></a>
                     <p>{t.footer.about(brand.city)}</p>
                 </div>
                 <div><h2>{t.footer.services}</h2><ul>

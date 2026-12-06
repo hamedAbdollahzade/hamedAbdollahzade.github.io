@@ -16,7 +16,9 @@ function normalize(text: string) {
     return text.toLowerCase().replace(/[يى]/g, "ی").replace(/ك/g, "ک").replace(/[\u200c\u200d]/g, " ").trim();
 }
 
-export default function SiteSearch({entries, label, empty}: {entries: SearchEntry[]; label: string; empty: string}) {
+export default function SiteSearch({entries, label, empty, onNavigate}: {
+    entries: SearchEntry[]; label: string; empty: string; onNavigate?: () => void;
+}) {
     const router = useRouter();
     const [query, setQuery] = useState("");
     const [focused, setFocused] = useState(false);
@@ -26,7 +28,7 @@ export default function SiteSearch({entries, label, empty}: {entries: SearchEntr
         return terms.every((term) => haystack.includes(term));
     }).slice(0, 7) : [];
     const showResults = focused && terms.length > 0;
-    const reset = () => { setQuery(""); setFocused(false); };
+    const reset = () => { setQuery(""); setFocused(false); onNavigate?.(); };
 
     return (
         <form className="studio-search" role="search" onFocus={() => setFocused(true)}
@@ -42,7 +44,11 @@ export default function SiteSearch({entries, label, empty}: {entries: SearchEntr
             }}
             onSubmit={(event) => {
                 event.preventDefault();
-                if (results[0]) { router.push(results[0].href); reset(); }
+                if (!results[0]) return;
+                const {href} = results[0];
+                reset();
+                if (href.includes("#")) window.location.assign(href);
+                else router.push(href);
             }}>
             <input type="search" aria-label={label} placeholder={label} value={query} autoComplete="off"
                 onChange={(event) => { setQuery(event.target.value); setFocused(true); }}/>
@@ -50,9 +56,12 @@ export default function SiteSearch({entries, label, empty}: {entries: SearchEntr
             {showResults && (
                 <div className="studio-search-results">
                     {results.length ? <ul>
-                        {results.map(({title, href, category}) => <li key={href}>
-                            <Link href={href} onClick={reset}><span><strong>{title}</strong><small>{category}</small></span><ChevronIcon/></Link>
-                        </li>)}
+                        {results.map(({title, href, category}) => {
+                            const content = <><span><strong>{title}</strong><small>{category}</small></span><ChevronIcon/></>;
+                            return <li key={href}>{href.includes("#")
+                                ? <a href={href} onClick={reset}>{content}</a>
+                                : <Link href={href} onClick={reset}>{content}</Link>}</li>;
+                        })}
                     </ul> : <p role="status">{empty}</p>}
                 </div>
             )}
