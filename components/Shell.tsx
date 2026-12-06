@@ -7,7 +7,7 @@ import type {ReactNode} from "react";
 import {getBrand, getDevelopers, getProjects, getServices} from "@/data/localized";
 import {localePath, parsePath} from "@/lib/locale";
 import Footer from "./Footer";
-import {ChevronIcon, CloseIcon, Logo, MenuIcon} from "./Icons";
+import {BookIcon, ChevronIcon, CloseIcon, FolderIcon, HomeIcon, InfoIcon, LayersIcon, MenuIcon, PlusIcon} from "./Icons";
 import LanguageSwitch from "./LanguageSwitch";
 import {useLocale} from "./LocaleProvider";
 import SiteSearch from "./SiteSearch";
@@ -30,10 +30,10 @@ export default function Shell({children, crumbs, intro}: {children: ReactNode; c
     useEffect(() => { menu.current?.close(); }, [pathname]);
 
     const links = [
-        {label: t.nav.services, href: "/#services", active: path.startsWith("/services/")},
-        {label: t.nav.projects, href: "/#projects", active: path.startsWith("/projects/")},
-        {label: t.nav.learn, href: "/blog/", active: path.startsWith("/blog/")},
-        {label: t.nav.about, href: "/about/", active: path === "/about/"},
+        {Icon: LayersIcon, label: t.nav.services, href: "/#services", active: path.startsWith("/services/")},
+        {Icon: FolderIcon, label: t.nav.projects, href: "/#projects", active: path.startsWith("/projects/")},
+        {Icon: BookIcon, label: t.nav.learn, href: "/blog/", active: path.startsWith("/blog/")},
+        {Icon: InfoIcon, label: t.nav.about, href: "/about/", active: path === "/about/"},
         {label: t.contactUs, href: "/#contact", active: false},
     ];
     const extraLinks = [
@@ -51,27 +51,27 @@ export default function Shell({children, crumbs, intro}: {children: ReactNode; c
         menu.current?.close();
     }
 
+    const dockLinks = links.flatMap(({Icon, label, href, active}) => Icon ? [
+        <Link className="site-dock-item" href={to(href)} key={href} aria-label={label}
+            aria-current={active ? "page" : undefined}><Icon/></Link>,
+    ] : []);
+
     return (
         <div className="site-shell main" data-landing={Boolean(intro)}>
-            <header className="site-masthead">
-                <div className="site-masthead-inner">
-                    <a className="site-wordmark" href={intro ? "#intro" : to("/")} aria-label={`${brand.name} · ${t.brandHome}`}>
-                        <Logo/><span lang={locale} dir={fa ? "rtl" : "ltr"}>{fa ? brand.fa : brand.name}</span>
-                    </a>
-                    <nav className="site-primary-nav" aria-label={t.mainNav}>
-                        {links.map(({label, href, active}) => href.includes("#")
-                            ? <a href={to(href)} key={href} aria-current={active ? "true" : undefined}>{label}</a>
-                            : <Link href={to(href)} key={href} aria-current={active ? "page" : undefined}>{label}</Link>)}
-                    </nav>
-                    <div className="site-masthead-tools">
-                        <Link className="btn site-request" href="/project-brief/" hrefLang="fa">{t.requestShort}</Link>
-                        <LanguageSwitch/>
-                        <button className="site-menu-trigger" type="button" ref={menuToggle}
-                            aria-label={t.openMenu} aria-controls="site-menu" aria-expanded={menuOpen}
-                            onClick={() => { menu.current?.showModal(); setMenuOpen(true); }}><MenuIcon/></button>
-                    </div>
-                </div>
+            <header className="site-dock">
+                <nav aria-label={t.mainNav}>
+                    <Link className="site-dock-item" href={intro ? "#intro" : to("/")} aria-label={t.homeLabel}
+                        aria-current={path === "/" ? "page" : undefined}><HomeIcon/></Link>
+                    {dockLinks.slice(0, 2)}
+                    <Link className="site-dock-item site-dock-request" href="/project-brief/" hrefLang="fa"
+                        aria-label={t.requestShort} aria-current={path === "/project-brief/" ? "page" : undefined}><PlusIcon/></Link>
+                    {dockLinks.slice(2)}
+                    <button className="site-dock-item" type="button" ref={menuToggle}
+                        aria-label={t.openMenu} aria-controls="site-menu" aria-expanded={menuOpen}
+                        onClick={() => { menu.current?.showModal(); setMenuOpen(true); }}><MenuIcon/></button>
+                </nav>
             </header>
+            <div className="site-corner-tools"><ThemeToggle/><LanguageSwitch/></div>
             <dialog className="site-menu" id="site-menu" ref={menu} aria-labelledby="site-menu-title"
                 onClick={event => { if (event.target === event.currentTarget) closeMenu(); }}
                 onClose={() => { setMenuOpen(false); menuToggle.current?.focus(); }}>
@@ -89,7 +89,6 @@ export default function Shell({children, crumbs, intro}: {children: ReactNode; c
                         <Link href="/project-brief/" hrefLang="fa" onClick={closeMenu}>{fa ? "درخواست طراحی سایت" : "Web design request (Persian)"}</Link>
                         <a href="/resume/" hrefLang="fa" onClick={closeMenu}>{t.footer.resume}</a>
                     </nav>
-                    <div className="site-menu-tools"><LanguageSwitch/><ThemeToggle/></div>
                 </div>
             </dialog>
             <main className="site-main" id="main-content" tabIndex={-1}>

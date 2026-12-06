@@ -1,36 +1,21 @@
-import Image from "next/image";
-import Link from "next/link";
 import type {Locale} from "@/lib/locale";
-import {UI} from "@/lib/ui";
+import {ChevronIcon} from "./Icons";
 
 export default function LandingHero({locale}: {locale: Locale}) {
     const fa = locale === "fa";
-    const t = UI[locale];
 
     return (
         <section className="landing-hero" id="intro" aria-labelledby="landing-title">
-            <div className="landing-wrap landing-hero-inner">
-                <div className="landing-hero-copy">
-                    <p className="landing-eyebrow">{fa ? "استودیو طراحی و توسعهٔ وب" : "Web design and development studio"}</p>
-                    <h1 id="landing-title">
-                        {fa ? "از ایده تا یک " : "From an idea to a "}
-                        <span>{fa ? "محصول دیجیتال" : "digital product"}</span>
-                    </h1>
-                    <p className="landing-hero-description">
-                        {fa
-                            ? "برای کسب‌وکارتان وب‌سایت، فروشگاه و نرم‌افزار اختصاصی می‌سازیم و تا انتشار و پشتیبانی همراهتان هستیم."
-                            : "We build websites, storefronts and custom software for your business, from design through launch and support."}
-                    </p>
-                    <div className="btn-row">
-                        <Link className="btn landing-primary" href="/project-brief/" hrefLang="fa">{t.requestShort}<span aria-hidden="true">{t.arrow}</span></Link>
-                        <a className="btn btn--ghost landing-secondary" href="#projects">{t.nav.projects}</a>
-                    </div>
-                </div>
-
-                <Image className="landing-hero-art" src="/assets/images/templates/responsive-storefront.webp"
-                    alt={fa ? "پیش‌نمایش یک قالب فروشگاهی روی لپ‌تاپ و موبایل" : "Storefront template preview on a laptop and phone"}
-                    width={1536} height={1024} fetchPriority="high"/>
-            </div>
+            {/* Static export uses pre-sized assets for both narrow and wide screens. */}
+            <img className="landing-hero-photo" src="/assets/images/hamed-motion-1448.webp"
+                srcSet="/assets/images/hamed-motion-768.webp 768w, /assets/images/hamed-motion-1080.webp 1080w, /assets/images/hamed-motion-1448.webp 1448w"
+                sizes="(max-width: 700px) 100svh, 100vw" width={1448} height={1086} fetchPriority="high"
+                alt={fa ? "حامد عبداله‌زاده در استودیو" : "Hamed Abdollahzade in his studio"}/>
+            <h1 id="landing-title" lang="en" dir="ltr">Web &amp; Motion <span>Designer</span></h1>
+            <a className="landing-scroll" href="#services">
+                <span>{fa ? "برای دیدن ادامه اسکرول کنید" : "Scroll to explore"}</span>
+                <span aria-hidden="true"><ChevronIcon/></span>
+            </a>
         </section>
     );
 }

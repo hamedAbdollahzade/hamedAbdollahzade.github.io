@@ -85,7 +85,7 @@ export default function HomeView({locale}: {locale: Locale}) {
             <JsonLd data={graph(locale)}/>
             <JsonLd data={{"@context": "https://schema.org", "@type": "FAQPage", mainEntity: faq.map(([q, a]) => ({"@type": "Question", name: q, acceptedAnswer: {"@type": "Answer", text: a}}))}}/>
 
-            <section className="landing-services landing-bleed" id="services" aria-labelledby="services-title">
+            <section className="landing-services landing-bleed" id="services" aria-labelledby="services-title" data-reveal>
                 <div className="landing-wrap">
                     <div className="landing-section-head landing-section-head--center">
                         <h2 id="services-title">{fa ? "وبینو چه کمکی به کسب‌وکار شما می‌کند؟" : "How can Webino help your business?"}</h2>
@@ -95,7 +95,7 @@ export default function HomeView({locale}: {locale: Locale}) {
                 </div>
             </section>
 
-            <section className="section landing-projects" id="projects" aria-labelledby="projects-title">
+            <section className="section landing-projects" id="projects" aria-labelledby="projects-title" data-reveal>
                 <span className="landing-anchor" id="showcase" aria-hidden="true"/>
                 <div className="landing-section-head">
                     <div>
@@ -109,7 +109,7 @@ export default function HomeView({locale}: {locale: Locale}) {
                 </div>
             </section>
 
-            <section className="section landing-templates" id="templates" aria-labelledby="templates-title">
+            <section className="section landing-templates" id="templates" aria-labelledby="templates-title" data-reveal>
                 <div className="landing-section-head">
                     <div>
                         <h2 id="templates-title">{fa ? "قالب‌های پیشنهادی" : "Design templates"}</h2>
@@ -130,7 +130,7 @@ export default function HomeView({locale}: {locale: Locale}) {
                 </div>
             </section>
 
-            <section className="landing-proof" aria-labelledby="proof-title">
+            <section className="landing-proof" aria-labelledby="proof-title" data-reveal>
                 <div className="landing-section-head landing-section-head--center">
                     <h2 id="proof-title">{fa ? "وبینو در یک نگاه" : "Webino at a glance"}</h2>
                 </div>
@@ -139,7 +139,7 @@ export default function HomeView({locale}: {locale: Locale}) {
                 </ul>
             </section>
 
-            <section className="section landing-process" id="process" aria-labelledby="process-title">
+            <section className="section landing-process" id="process" aria-labelledby="process-title" data-reveal>
                 <div className="landing-section-head">
                     <div>
                         <h2 id="process-title">{fa ? "از اولین گفتگو تا تحویل پروژه" : "From first conversation to launch"}</h2>
@@ -195,7 +195,7 @@ export default function HomeView({locale}: {locale: Locale}) {
                 </div>
             </section>
 
-            <section className="landing-faq landing-bleed" id="faq" aria-labelledby="faq-title">
+            <section className="landing-faq landing-bleed" id="faq" aria-labelledby="faq-title" data-reveal>
                 <div className="landing-wrap">
                     <div className="landing-section-head landing-section-head--center"><h2 id="faq-title">{t.home.faqTitle}</h2></div>
                     <div className="faq">
@@ -204,7 +204,7 @@ export default function HomeView({locale}: {locale: Locale}) {
                 </div>
             </section>
 
-            <section className="cta-card landing-contact" id="contact" aria-labelledby="contact-title">
+            <section className="cta-card landing-contact" id="contact" aria-labelledby="contact-title" data-reveal>
                 <div className="cta-text">
                     <h2 id="contact-title">{t.home.ctaTitle}</h2>
                     <p>{t.home.ctaText}</p>

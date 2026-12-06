@@ -20,7 +20,7 @@ export default function RevealInit() {
             });
         }, {rootMargin: "0px 0px -8% 0px"});
         targets.forEach((el) => {
-            if (el.getBoundingClientRect().top < window.innerHeight) return;
+            if (el.getBoundingClientRect().top < window.innerHeight * .92) return;
             el.classList.add("reveal-ready");
             io.observe(el);
         });

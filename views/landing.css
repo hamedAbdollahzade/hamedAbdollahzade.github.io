@@ -1,12 +1,4 @@
 @font-face {
-    font-family: "Noto Naskh Arabic";
-    font-style: normal;
-    font-display: swap;
-    font-weight: 600;
-    src: url("/fonts/noto-naskh-arabic-arabic-600-normal.woff2") format("woff2");
-}
-
-@font-face {
     font-family: "Instrument Serif";
     font-style: italic;
     font-display: swap;
@@ -15,13 +7,11 @@
 }
 
 .site-shell {
-    --landing-surface: #eef4f3;
-    --landing-grid: #507a7315;
+    --landing-surface: #f6ede3;
 }
 
 :root[data-theme="dark"] .site-shell {
-    --landing-surface: #172524;
-    --landing-grid: #9ce8d31b;
+    --landing-surface: #281b15;
 }
 
 .landing-wrap {
@@ -30,70 +20,97 @@
 }
 
 .landing-bleed {
-    width: 100vw;
+    width: 100cqw;
     max-width: none;
-    margin-inline: calc(50% - 50vw);
+    margin-inline: calc(50% - 50cqw);
 }
 
 .site-shell[data-landing="true"] :is(#intro, .section, .landing-services, .landing-faq, .landing-anchor, .landing-contact) {
-    scroll-margin-block-start: calc(var(--site-header-height) + 1px);
+    scroll-margin-block-start: 16px;
 }
 
 .landing-hero {
     position: relative;
     isolation: isolate;
+    min-height: max(540px, 100svh);
     overflow: clip;
-    border-block-end: 1px solid var(--line);
+    background: #281a15;
+    color: #fff3e6;
 }
 
-.landing-hero::before {
+.landing-hero-photo, .landing-hero::before {
     position: absolute;
-    z-index: -1;
     inset: 0;
-    background:
-        linear-gradient(var(--landing-grid) 1px, transparent 1px),
-        linear-gradient(90deg, var(--landing-grid) 1px, transparent 1px);
-    background-size: 88px 88px;
-    background-position: center top;
-    mask-image: linear-gradient(#000 5%, #0008 46%, transparent 93%);
+    width: 100%;
+    height: 100%;
+}
+.landing-hero-photo { z-index: -2; object-fit: cover; object-position: 54% 46%; }
+.landing-hero::before {
+    z-index: -1;
+    background: linear-gradient(90deg, #1d100ade, #24150c78 33%, transparent 58%),
+        linear-gradient(0deg, #1d100ad9, transparent 26%);
     content: "";
 }
 
-.landing-hero-inner {
-    display: grid;
-    grid-template-columns: minmax(0, .87fr) minmax(0, 1.13fr);
-    gap: clamp(28px, 5vw, 70px);
-    align-items: center;
-    padding-block: clamp(38px, 5vw, 72px);
-}
-
-.landing-hero-copy { display: grid; align-content: center; justify-items: start; gap: clamp(9px, 1.2vw, 16px); }
-.landing-eyebrow { color: var(--brand); font-size: var(--text-sm); font-weight: 750; }
 .landing-hero h1 {
-    font: italic 400 clamp(42px, 4.7vw, 72px)/1 "Instrument Serif", var(--font);
+    position: absolute;
+    left: clamp(24px, 6vw, 110px);
+    top: 32%;
+    max-width: 46%;
+    font: italic 400 clamp(44px, 7vw, 120px)/.93 "Instrument Serif", var(--font);
     letter-spacing: -.025em;
+    text-shadow: 0 2px 6px #210f0acf, 0 0 14px #ffd5a973, 0 0 30px #f6a15b54;
 }
-
-[dir="rtl"] .landing-hero h1 {
-    font: 600 clamp(38px, 4.25vw, 65px)/1.12 "Noto Naskh Arabic", var(--font);
-    letter-spacing: 0;
+.landing-hero h1 span { display: block; color: #f3bc87; }
+.landing-scroll {
+    position: absolute;
+    inset-inline: 0;
+    bottom: calc(91px + env(safe-area-inset-bottom));
+    display: grid;
+    justify-items: center;
+    gap: 5px;
+    width: max-content;
+    margin-inline: auto;
+    color: #fff3e6;
+    text-decoration: none;
+    font-size: .88rem;
+    font-weight: 650;
+    text-shadow: 0 1px 5px #1d100a;
 }
-
-.landing-hero h1 span { display: block; color: var(--brand); }
-.landing-hero-description { max-width: 46ch; color: var(--ink-soft); font-size: var(--text-lead); line-height: 1.9; }
-.landing-hero .btn-row { margin-block-start: 3px; }
+.landing-scroll span:last-child {
+    display: grid;
+    place-items: center;
+    width: 36px;
+    height: 36px;
+    border: 1px solid #fff3e6a8;
+    border-radius: 50%;
+    background: #281a1580;
+}
+.landing-scroll svg { width: 18px; height: 18px; transform: rotate(90deg); }
+.landing-scroll:is(:hover, :focus-visible) span:last-child { background: #8d4528; }
+.landing-scroll:focus-visible { outline-color: #f3bc87; }
+@media (prefers-reduced-motion: no-preference) {
+    .landing-hero h1 { animation: landing-title-glow 3.6s ease-in-out infinite alternate; }
+    @keyframes landing-title-glow {
+        to { text-shadow: 0 2px 6px #210f0acf, 0 0 19px #ffd5a9bd, 0 0 44px #f6a15b8c; }
+    }
+    .landing-scroll svg { animation: landing-down 1.8s ease-in-out infinite; }
+    @keyframes landing-down { 50% { translate: 0 3px; } }
+}
+@media (max-width: 700px) {
+    .landing-hero-photo { object-position: 55% 40%; }
+    .landing-hero::before { background: linear-gradient(0deg, #1d100af5 6%, #20120cb0 33%, transparent 67%); }
+    .landing-hero h1 {
+        inset: auto 18px calc(164px + env(safe-area-inset-bottom));
+        max-width: none;
+        font-size: clamp(47px, 10.5vw, 78px);
+        text-align: center;
+    }
+}
 
 .btn.landing-primary { min-height: var(--control-size); padding-inline: 20px; background: var(--brand); color: var(--on-brand); }
 .btn.landing-primary:hover { background: var(--brand-dark); color: var(--on-brand); }
 .btn.landing-secondary { min-height: var(--control-size); padding-inline: 18px; }
-
-.landing-hero-art {
-    width: 100%;
-    height: auto;
-    border: 1px solid var(--line);
-    border-radius: var(--radius);
-    box-shadow: var(--shadow);
-}
 
 .landing-section-head { display: flex; align-items: end; justify-content: space-between; gap: 12px 22px; flex-wrap: wrap; }
 .landing-section-head--center { text-align: center; flex-direction: column; align-items: center; }
@@ -237,10 +254,6 @@
 }
 
 @media (max-width: 730px) {
-    .landing-hero-inner { grid-template-columns: minmax(0, 1fr); gap: 24px; padding-block: 28px 34px; }
-    .landing-hero-copy { gap: 9px; }
-    .landing-hero h1 { font-size: clamp(37px, 7.65vw, 56px); }
-    [dir="rtl"] .landing-hero h1 { font-size: clamp(35px, 7.5vw, 53px); }
     .service-explorer { grid-template-columns: minmax(0, 1fr); }
     .service-explorer-tabs { gap: 4px; }
     .service-explorer-tab { min-height: 52px; }

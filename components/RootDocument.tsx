@@ -16,13 +16,25 @@ const BOOT_SCRIPT = `(function () {
     } catch (error) {
         html.dataset.theme = "light";
     }
-    var navigation = performance.getEntriesByType("navigation")[0];
-    var reload = navigation && navigation.type === "reload";
-    var home = ["/", "/en", "/en/"].includes(location.pathname);
-    if (!reload && (!home || location.hash || (navigation && navigation.type === "back_forward"))) return;
-    if (!reload && matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (!["/", "/en", "/en/"].includes(location.pathname) || location.hash) return;
+    if (performance.getEntriesByType("navigation")[0]?.type === "back_forward") return;
+
     html.dataset.portfolioEntry = "loading";
-    setTimeout(function () { delete html.dataset.portfolioEntry; }, 2100);
+    var started = performance.now();
+    function finish() { delete html.dataset.portfolioEntry; }
+    var fallback = setTimeout(finish, 12000);
+    window.addEventListener("load", function () {
+        var fonts = document.fonts ? document.fonts.ready : Promise.resolve();
+        Promise.resolve(fonts).finally(function () {
+            clearTimeout(fallback);
+            var minTime = matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 800;
+            setTimeout(finish, Math.max(0, minTime - (performance.now() - started)));
+        });
+    }, {once: true});
+    window.addEventListener("pagehide", finish, {once: true});
+    window.addEventListener("keydown", function (event) {
+        if (event.key === "Escape" || event.key === "Tab") finish();
+    });
 })();`;
 
 const PRELOAD: Record<Locale, string[]> = {
