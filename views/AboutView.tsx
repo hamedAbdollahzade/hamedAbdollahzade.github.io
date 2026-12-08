@@ -1,9 +1,8 @@
 import Link from "next/link";
 import JsonLd from "@/components/JsonLd";
-import OpenChat from "@/components/OpenChat";
 import Pipeline from "@/components/animations/Pipeline";
 import Shell from "@/components/Shell";
-import {localePath} from "@/lib/locale";
+import {PROJECT_REQUEST_PATH, localePath} from "@/lib/locale";
 import type {Locale} from "@/lib/locale";
 import {SITE} from "@/lib/site";
 import {UI} from "@/lib/ui";
@@ -30,7 +29,7 @@ export default function AboutView({locale}: {locale: Locale}) {
                 <h1 className="page-title">{a.title}</h1>
                 <p className="page-lead">{a.lead}</p>
                 <div className="btn-row" style={{marginTop: 18}}>
-                    <OpenChat>{t.requestProject}</OpenChat>
+                    <Link className="btn" href={localePath(locale, PROJECT_REQUEST_PATH)}>{t.requestProject}</Link>
                     <Link className="btn btn--soft" href={localePath(locale, "/developers/")}>{a.meetDevs}</Link>
                 </div>
                 <Pipeline/>

@@ -4,7 +4,8 @@ import {useState, useRef, type FormEvent} from "react";
 import {briefSteps} from "@/data/projectBrief";
 import {waLink} from "@/lib/site";
 
-export default function ProjectBrief() {
+export default function ProjectBrief({embedded = false}: {embedded?: boolean}) {
+    const StepHeading = embedded ? "h3" : "h2";
     const [index, setIndex] = useState(0);
     const [answers, setAnswers] = useState<Record<string, string>>({});
     const [copyStatus, setCopyStatus] = useState("");
@@ -43,10 +44,10 @@ export default function ProjectBrief() {
         }
         move(index + 1);
     }
-    return <div className="brief card">
+    return <div className="brief card" lang="fa" dir="rtl">
         <p>مرحلهٔ {(index + 1).toLocaleString("fa")} از {(briefSteps.length + 1).toLocaleString("fa")}</p>
         <progress aria-label="پیشرفت تکمیل فرم" value={index + 1} max={briefSteps.length + 1}/>
-        <h2 ref={heading} tabIndex={-1}>{review ? "مرور پیام" : step.title}</h2>
+        <StepHeading ref={heading} tabIndex={-1}>{review ? "مرور پیام" : step.title}</StepHeading>
         {review ? <>
             <p>در واتساپ متن پیام آماده است. برای سایر پیام‌رسان‌ها، متن را کپی کنید و در گفت‌وگو بچسبانید و ارسال کنید.</p>
             <textarea aria-label="متن پیام پروژه" readOnly rows={12} value={message}/>

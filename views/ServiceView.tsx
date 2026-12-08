@@ -8,7 +8,7 @@ import OpenChat from "@/components/OpenChat";
 import Shell from "@/components/Shell";
 import {designTemplates} from "@/data/designTemplates";
 import {getBrand, getProjects, getServices} from "@/data/localized";
-import {localePath} from "@/lib/locale";
+import {PROJECT_REQUEST_PATH, localePath} from "@/lib/locale";
 import type {Locale} from "@/lib/locale";
 import {SITE, waLink} from "@/lib/site";
 import {UI} from "@/lib/ui";
@@ -49,7 +49,7 @@ export default function ServiceView({locale, slug}: {locale: Locale; slug: strin
                         </div>
                     </div>
                     <div className="btn-row" style={{marginTop: 18}}>
-                        <OpenChat className="btn btn--lg" topic={s.title}>{t.service.request}</OpenChat>
+                        <Link className="btn btn--lg" href={localePath(locale, PROJECT_REQUEST_PATH)}>{t.service.request}</Link>
                         <a className="btn btn--lg btn--ghost" href={`tel:${brand.phone}`}><PhoneIcon/>{t.service.freeConsult}</a>
                         <a className="btn btn--lg btn--wa" href={waLink(t.chat.serviceWa(s.title))} target="_blank" rel="noopener noreferrer"><WhatsAppIcon/>{t.service.whatsapp}</a>
                     </div>

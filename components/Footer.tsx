@@ -19,7 +19,7 @@ export default function Footer() {
                     <a className="brand" href={to("/#intro")} style={{padding: 0}}><span className="brand-mark"><Logo/></span><span>{brand.name}</span></a>
                     <p>{t.footer.about(brand.city)}</p>
                 </div>
-                <div><h2>{t.footer.services}</h2><ul>
+                <div id="services"><h2>{t.footer.services}</h2><ul>
                     {getServices(locale).map((s) => <li key={s.slug}><Link href={to(`/services/${s.slug}/`)}>{s.title}</Link></li>)}
                 </ul></div>
                 <div><h2>{t.footer.projects}</h2><ul>

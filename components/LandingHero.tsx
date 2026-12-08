@@ -12,7 +12,7 @@ export default function LandingHero({locale}: {locale: Locale}) {
                 sizes="(max-width: 700px) 100svh, 100vw" width={1448} height={1086} fetchPriority="high"
                 alt={fa ? "حامد عبداله‌زاده در استودیو" : "Hamed Abdollahzade in his studio"}/>
             <h1 id="landing-title" lang="en" dir="ltr">Web &amp; Motion <span>Designer</span></h1>
-            <a className="landing-scroll" href="#services">
+            <a className="landing-scroll" href="#projects">
                 <span>{fa ? "برای دیدن ادامه اسکرول کنید" : "Scroll to explore"}</span>
                 <span aria-hidden="true"><ChevronIcon/></span>
             </a>

@@ -1,12 +1,12 @@
+import Link from "next/link";
 import {notFound} from "next/navigation";
 import CodeWindow from "@/components/animations/CodeWindow";
 import JsonLd from "@/components/JsonLd";
-import OpenChat from "@/components/OpenChat";
 import Avatar from "@/components/Avatar";
 import ProjectCard from "@/components/ProjectCard";
 import Shell from "@/components/Shell";
 import {getDevelopers, getProjects} from "@/data/localized";
-import {localePath} from "@/lib/locale";
+import {PROJECT_REQUEST_PATH, localePath} from "@/lib/locale";
 import type {Locale} from "@/lib/locale";
 import {AUTHOR_NAMES, SITE, photoAlt, photoObject} from "@/lib/site";
 import {UI} from "@/lib/ui";
@@ -55,7 +55,7 @@ export default function DeveloperView({locale, slug}: {locale: Locale; slug: str
                     <div className="dev-role">{d.role}</div>
                     <ul className="tags" style={{justifyContent: "center"}}>{d.skills.map((s) => <li key={s}>{s}</li>)}</ul>
                     <div className="btn-row" style={{justifyContent: "center"}}>
-                        <OpenChat>{t.developers.collaborate}</OpenChat>
+                        <Link className="btn" href={localePath(locale, PROJECT_REQUEST_PATH)}>{t.developers.collaborate}</Link>
                         {isAuthor && <a className="btn btn--soft" href="/resume/">{t.developers.resume}</a>}
                     </div>
                     <div className="btn-row" style={{justifyContent: "center"}}>

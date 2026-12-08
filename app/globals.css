@@ -690,7 +690,7 @@ body { background: var(--bg); color: var(--ink); }
 .brief-error, .chat-error { color: var(--danger); font-size: var(--text-sm); }
 .brief [aria-invalid="true"], .chat-input[aria-invalid="true"] { border-color: var(--danger); }
 .brief { padding: clamp(18px, 4vw, 40px); }
-.brief h2 { scroll-margin-top: calc(var(--topbar-h) + 20px); }
+.brief :is(h2,h3) { scroll-margin-top: calc(var(--topbar-h) + 20px); }
 .brief progress { width: 100%; height: 6px; accent-color: var(--brand); }
 .brief input:not([type=radio],[type=checkbox]), .brief textarea {
     width: 100%; min-width: 0; min-height: var(--control-size); padding: var(--space-2) var(--space-3); border-radius: var(--radius-sm); border: 1px solid var(--line-strong);
@@ -741,7 +741,7 @@ body { background: var(--bg); color: var(--ink); }
     ::-webkit-scrollbar-thumb { background: var(--scroll-thumb); border-radius: 999px; }
 }
 
-:is(.btn, .icon-btn, .filter, .chat-chip, .site-menu-trigger, .service-explorer-tab) {
+:is(.btn, .icon-btn, .filter, .chat-chip, .site-menu-trigger) {
     border: 1px solid var(--glass-edge);
     box-shadow: var(--glass-shadow);
 }
@@ -754,13 +754,13 @@ body { background: var(--bg); color: var(--ink); }
     backdrop-filter: blur(10px);
 }
 @media (prefers-reduced-motion: no-preference) {
-    :is(.btn, .icon-btn, .filter, .chat-chip, .site-menu-trigger, .site-menu-links a, .site-dock-item, .service-explorer-tab, .chat-fab) {
+    :is(.btn, .icon-btn, .filter, .chat-chip, .site-menu-trigger, .site-menu-links a, .site-dock-item, .chat-fab) {
         transition: scale .23s cubic-bezier(.21,.85,.35,1.36), translate .23s ease, background-color .2s ease, box-shadow .2s ease;
     }
-    :is(.btn, .icon-btn, .filter, .chat-chip, .site-menu-trigger, .site-menu-links a, .site-dock-item, .service-explorer-tab):hover {
+    :is(.btn, .icon-btn, .filter, .chat-chip, .site-menu-trigger, .site-menu-links a, .site-dock-item):hover {
         translate: 0 -2px;
     }
-    :is(.btn, .icon-btn, .filter, .chat-chip, .site-menu-trigger, .site-menu-links a, .site-dock-item, .service-explorer-tab, .chat-fab):active {
+    :is(.btn, .icon-btn, .filter, .chat-chip, .site-menu-trigger, .site-menu-links a, .site-dock-item, .chat-fab):active {
         scale: .94;
         translate: none;
     }

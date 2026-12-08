@@ -6,12 +6,13 @@ import OpenChat from "@/components/OpenChat";
 import Avatar from "@/components/Avatar";
 import LandingHero from "@/components/LandingHero";
 import ProjectCard from "@/components/ProjectCard";
-import ServiceExplorer from "@/components/ServiceExplorer";
+import ProjectShowcase from "@/components/ProjectShowcase";
+import ProjectRequestSection from "@/components/ProjectRequestSection";
+import SectionGuide from "@/components/SectionGuide";
 import Shell from "@/components/Shell";
-import {designTemplates} from "@/data/designTemplates";
 import {getBrand, getCourseCopy, getCourses, getDevelopers, getFaq, getProcess, getProjects, getServices} from "@/data/localized";
 import {getPosts} from "@/lib/blog";
-import {localePath} from "@/lib/locale";
+import {PROJECT_REQUEST_PATH, localePath} from "@/lib/locale";
 import type {Locale} from "@/lib/locale";
 import {AUTHOR, AUTHOR_EN, AUTHOR_NAMES, AUTHOR_URL, OG_IMAGE, SITE, photoAlt, photoObject, summarize, waLink} from "@/lib/site";
 import {UI} from "@/lib/ui";
@@ -70,9 +71,8 @@ export default function HomeView({locale}: {locale: Locale}) {
         .filter((c) => c.count > 0);
     const faq = getFaq(locale);
     const developers = getDevelopers(locale);
-    const lead = developers[0];
     const projects = getProjects(locale);
-    const services = getServices(locale).slice().sort((a, b) => Number(b.slug === "website-design") - Number(a.slug === "website-design"));
+    const services = getServices(locale);
     const process = getProcess(locale);
     const number = new Intl.NumberFormat(locale);
     const stats = [
@@ -85,16 +85,6 @@ export default function HomeView({locale}: {locale: Locale}) {
             <JsonLd data={graph(locale)}/>
             <JsonLd data={{"@context": "https://schema.org", "@type": "FAQPage", mainEntity: faq.map(([q, a]) => ({"@type": "Question", name: q, acceptedAnswer: {"@type": "Answer", text: a}}))}}/>
 
-            <section className="landing-services landing-bleed" id="services" aria-labelledby="services-title" data-reveal>
-                <div className="landing-wrap">
-                    <div className="landing-section-head landing-section-head--center">
-                        <h2 id="services-title">{fa ? "وبینو چه کمکی به کسب‌وکار شما می‌کند؟" : "How can Webino help your business?"}</h2>
-                        <p>{fa ? "خدمتی را انتخاب کنید تا جزئیات و یک نمونهٔ مرتبط را ببینید." : "Choose a service to see what we offer and explore a related project."}</p>
-                    </div>
-                    <ServiceExplorer services={services.map(({slug, title, short, deliver}) => ({slug, title, short, deliver}))} locale={locale}/>
-                </div>
-            </section>
-
             <section className="section landing-projects" id="projects" aria-labelledby="projects-title" data-reveal>
                 <span className="landing-anchor" id="showcase" aria-hidden="true"/>
                 <div className="landing-section-head">
@@ -102,33 +92,13 @@ export default function HomeView({locale}: {locale: Locale}) {
                         <h2 id="projects-title">{t.home.projectsTitle}</h2>
                         <p>{t.home.projectsDesc}</p>
                     </div>
-                    <a className="btn btn--ghost landing-secondary" href="#templates">{fa ? "قالب‌های پیشنهادی" : "Design templates"} <span aria-hidden="true">{t.arrow}</span></a>
                 </div>
-                <div className="grid grid--cards">
+                <ProjectShowcase locale={locale}>
                     {projects.map((project) => <ProjectCard key={project.slug} project={project} locale={locale}/>)}
-                </div>
+                </ProjectShowcase>
             </section>
 
-            <section className="section landing-templates" id="templates" aria-labelledby="templates-title" data-reveal>
-                <div className="landing-section-head">
-                    <div>
-                        <h2 id="templates-title">{fa ? "قالب‌های پیشنهادی" : "Design templates"}</h2>
-                        <p>{fa ? "پیش‌نمایش دو طرح برای شروع طراحی سایت یا پنل شما." : "Two design previews to start planning your site or dashboard."}</p>
-                    </div>
-                </div>
-                <div className="grid landing-template-grid">
-                    {designTemplates.map(({service, image, copy}) => (
-                        <Link className="landing-template" href={to(`/services/${service}/`)} key={service}>
-                            <Image src={image} alt="" width={1536} height={1024}/>
-                            <div>
-                                <h3>{copy[locale].title}</h3>
-                                <p>{copy[locale].description}</p>
-                                <span className="landing-text-link">{fa ? "جزئیات طراحی" : "Design service"} <span aria-hidden="true">{t.arrow}</span></span>
-                            </div>
-                        </Link>
-                    ))}
-                </div>
-            </section>
+            <ProjectRequestSection locale={locale}/>
 
             <section className="landing-proof" aria-labelledby="proof-title" data-reveal>
                 <div className="landing-section-head landing-section-head--center">
@@ -143,10 +113,10 @@ export default function HomeView({locale}: {locale: Locale}) {
                 <div className="landing-section-head">
                     <div>
                         <h2 id="process-title">{fa ? "از اولین گفتگو تا تحویل پروژه" : "From first conversation to launch"}</h2>
-                        <p>{fa ? "پیش از شروع، مسیر کار، زمان‌بندی و هزینه را با هم روشن می‌کنیم." : "Before work begins, we agree on the scope, schedule and cost together."}</p>
                     </div>
-                    <Link className="btn landing-primary" href="/project-brief/" hrefLang="fa">{t.requestShort}</Link>
+                    <Link className="btn landing-primary" href={to(PROJECT_REQUEST_PATH)}>{t.requestShort}</Link>
                 </div>
+                <SectionGuide section="process" locale={locale}/>
                 <ol className="steps">
                     {process.map(([title, text], i) => (
                         <li className="step" id={`process-step-${i + 1}`} key={title}><span className="step-num" aria-hidden="true">{number.format(i + 1)}</span><div><h3>{title}</h3><p>{text}</p></div></li>
@@ -209,18 +179,13 @@ export default function HomeView({locale}: {locale: Locale}) {
                     <h2 id="contact-title">{t.home.ctaTitle}</h2>
                     <p>{t.home.ctaText}</p>
                     <div className="btn-row">
-                        <Link className="btn landing-primary" href="/project-brief/" hrefLang="fa">{t.requestShort}<span aria-hidden="true">{t.arrow}</span></Link>
+                        <Link className="btn landing-primary" href={to(PROJECT_REQUEST_PATH)}>{t.requestShort}<span aria-hidden="true">{t.arrow}</span></Link>
                         <OpenChat className="btn btn--ghost">{t.home.startChat}</OpenChat>
                         <a className="btn btn--ghost" href={waLink(t.chat.defaultWa)} target="_blank" rel="noopener noreferrer"><WhatsAppIcon/>{t.footer.whatsapp}</a>
                         <a className="btn btn--lg btn--ghost" href={`tel:${brand.phone}`}><PhoneIcon/>{t.home.callPhone}</a>
                     </div>
                 </div>
-                {lead && (
-                    <div className="cta-bubble" aria-hidden="true">
-                        <Avatar name={lead.name} photo={lead.photo} size={56}/>
-                        <div><strong>{lead.name}</strong><span>{t.chat.tipTitle}</span><small>{t.chat.status}</small></div>
-                    </div>
-                )}
+                <SectionGuide section="contact" locale={locale}/>
             </section>
         </Shell>
     );
