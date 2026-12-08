@@ -1,0 +1,59 @@
+.project-showcase { display: grid; gap: 16px; }
+.project-showcase-toolbar, .project-showcase-options, .project-showcase-navigation { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.project-showcase-toolbar { justify-content: space-between; }
+.project-showcase-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    min-width: 44px;
+    min-height: 44px;
+    padding: 5px 11px;
+    border: 1px solid var(--line-strong);
+    border-radius: 12px;
+    background: var(--glass-surface);
+    color: var(--ink);
+    box-shadow: var(--glass-shadow);
+    cursor: pointer;
+}
+.project-showcase-button[aria-pressed="true"], .project-showcase-button:hover { border-color: var(--brand); background: var(--brand-soft); }
+.project-showcase-button svg { width: 18px; height: 18px; }
+[dir="ltr"] .project-showcase-button[data-previous] svg,
+[dir="rtl"] .project-showcase-button[data-next] svg { transform: rotate(180deg); }
+.project-showcase-navigation span { min-inline-size: 4.5em; text-align: center; font-size: .85rem; }
+.grid > .project-showcase-card { display: contents; }
+
+.project-showcase-stage {
+    display: grid;
+    justify-items: center;
+    overflow: hidden;
+    perspective: 980px;
+    padding: clamp(18px, 3vw, 36px) 0;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: radial-gradient(ellipse at 50% 32%, var(--brand-soft), transparent 70%), var(--bg-2);
+}
+.project-showcase-stage > .project-showcase-card {
+    display: flex;
+    grid-area: 1 / 1;
+    width: min(81%, 420px);
+    min-width: 0;
+    z-index: var(--card-layer);
+    filter: brightness(calc(1 - var(--card-distance) * .10));
+    transform: translate3d(calc(var(--card-offset) * 55%), 0, calc(var(--card-distance) * -122px))
+        rotateY(calc(var(--card-offset) * -23deg));
+}
+.project-showcase-stage > [data-distant="true"] { opacity: 0; visibility: hidden; }
+.project-showcase-stage .project-card { width: 100%; }
+#projects .project-showcase-stage [data-current="true"] .project-card { box-shadow: var(--shadow-lg); }
+@media (prefers-reduced-motion: no-preference) {
+    .project-showcase-stage > .project-showcase-card {
+        transition: transform .72s cubic-bezier(.22,.7,.25,1), opacity .4s ease, filter .4s ease, visibility .4s;
+    }
+}
+@media (max-width: 480px) {
+    .project-showcase-stage > .project-showcase-card {
+        transform: translate3d(calc(var(--card-offset) * 58%), 0, calc(var(--card-distance) * -105px))
+            rotateY(calc(var(--card-offset) * -27deg));
+    }
+}

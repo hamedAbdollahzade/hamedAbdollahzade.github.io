@@ -16,6 +16,9 @@ export function localePath(locale: Locale, path: string): string {
     return `/en${path}`;
 }
 
+export const PROJECT_REQUEST_ID = "project-request";
+export const PROJECT_REQUEST_PATH = `/#${PROJECT_REQUEST_ID}`;
+
 /** Splits a pathname into its locale and the locale-free path ("/en/about/" -> en, "/about/"). */
 export function parsePath(pathname: string): {locale: Locale; path: string} {
     if (pathname === "/en" || pathname.startsWith("/en/")) {

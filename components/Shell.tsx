@@ -5,7 +5,7 @@ import {usePathname} from "next/navigation";
 import {Fragment, useEffect, useRef, useState} from "react";
 import type {ReactNode} from "react";
 import {getBrand, getDevelopers, getProjects, getServices} from "@/data/localized";
-import {localePath, parsePath} from "@/lib/locale";
+import {PROJECT_REQUEST_PATH, localePath, parsePath} from "@/lib/locale";
 import Footer from "./Footer";
 import {BookIcon, ChevronIcon, CloseIcon, FolderIcon, HomeIcon, InfoIcon, LayersIcon, MenuIcon, PlusIcon} from "./Icons";
 import LanguageSwitch from "./LanguageSwitch";
@@ -37,13 +37,13 @@ export default function Shell({children, crumbs, intro}: {children: ReactNode; c
         {label: t.contactUs, href: "/#contact", active: false},
     ];
     const extraLinks = [
-        {label: fa ? "قالب‌های پیشنهادی" : "Design templates", href: "/#templates", active: false},
         {label: t.nav.developers, href: "/developers/", active: path.startsWith("/developers/")},
     ];
     const searchEntries = [
         ...getProjects(locale).map(project => ({title: project.title, href: to(`/projects/${project.slug}/`), category: t.project.kind, keywords: [project.slug, ...project.tech].join(" ")})),
         ...getServices(locale).map(service => ({title: service.title, href: to(`/services/${service.slug}/`), category: t.nav.services, keywords: [service.slug, ...service.tech].join(" ")})),
         ...getDevelopers(locale).map(developer => ({title: developer.name, href: to(`/developers/${developer.slug}/`), category: t.nav.developers, keywords: developer.nameEn})),
+        {title: t.requestProject, href: to(PROJECT_REQUEST_PATH), category: brand.name},
         ...links.concat(extraLinks).map(item => ({title: item.label, href: to(item.href), category: brand.name})),
     ];
 
@@ -63,8 +63,8 @@ export default function Shell({children, crumbs, intro}: {children: ReactNode; c
                     <Link className="site-dock-item" href={intro ? "#intro" : to("/")} aria-label={t.homeLabel}
                         aria-current={path === "/" ? "page" : undefined}><HomeIcon/></Link>
                     {dockLinks.slice(0, 2)}
-                    <Link className="site-dock-item site-dock-request" href="/project-brief/" hrefLang="fa"
-                        aria-label={t.requestShort} aria-current={path === "/project-brief/" ? "page" : undefined}><PlusIcon/></Link>
+                    <Link className="site-dock-item site-dock-request" href={to(PROJECT_REQUEST_PATH)}
+                        aria-label={t.requestShort}><PlusIcon/></Link>
                     {dockLinks.slice(2)}
                     <button className="site-dock-item" type="button" ref={menuToggle}
                         aria-label={t.openMenu} aria-controls="site-menu" aria-expanded={menuOpen}
@@ -86,7 +86,7 @@ export default function Shell({children, crumbs, intro}: {children: ReactNode; c
                         {links.concat(extraLinks).map(({label, href, active}) => href.includes("#")
                             ? <a href={to(href)} key={href} onClick={closeMenu}>{label}</a>
                             : <Link href={to(href)} key={href} aria-current={active ? "page" : undefined} onClick={closeMenu}>{label}</Link>)}
-                        <Link href="/project-brief/" hrefLang="fa" onClick={closeMenu}>{fa ? "درخواست طراحی سایت" : "Web design request (Persian)"}</Link>
+                        <Link href={to(PROJECT_REQUEST_PATH)} onClick={closeMenu}>{t.requestProject}</Link>
                         <a href="/resume/" hrefLang="fa" onClick={closeMenu}>{t.footer.resume}</a>
                     </nav>
                 </div>

@@ -2,10 +2,9 @@ import Image from "next/image";
 import Link from "next/link";
 import {notFound} from "next/navigation";
 import JsonLd from "@/components/JsonLd";
-import OpenChat from "@/components/OpenChat";
 import Shell from "@/components/Shell";
 import {getProjects} from "@/data/localized";
-import {localePath} from "@/lib/locale";
+import {PROJECT_REQUEST_PATH, localePath} from "@/lib/locale";
 import type {Locale} from "@/lib/locale";
 import {SITE} from "@/lib/site";
 import {UI} from "@/lib/ui";
@@ -124,7 +123,7 @@ export default function ProjectView({locale, slug}: {locale: Locale; slug: strin
                 <ul className="list">{p.learned.map((l) => <li key={l}>{l}</li>)}</ul>
                 <div className="btn-row" style={{marginTop: 24}}>
                     {p.links.map((l) => <a className="btn" key={l.url} href={l.url} target="_blank" rel="noopener noreferrer">{l.label}</a>)}
-                    <OpenChat className="btn btn--green">{t.project.similar}</OpenChat>
+                    <Link className="btn btn--green" href={localePath(locale, PROJECT_REQUEST_PATH)}>{t.project.similar}</Link>
                 </div>
             </div>
             <nav className="sibling-nav" aria-label={t.project.others}>
