@@ -29,12 +29,23 @@ export const PROJECTS_EN: Record<string, ProjectCopy> = {
     title: "Classic One · Beauty and personal care storefront",
     description: "A Persian demo storefront for beauty and personal care products, with a redesigned homepage, compact mobile navigation, and live product search. Visitors can filter the catalog by category, open individual product pages, and add items to a demo cart.",
     learned: [
-      "Pre-rendered the catalog and loaded product data in the browser with Axios",
+      "Pre-rendered the catalog and loaded product data in the browser",
       "Managed cart and catalog state with Redux and built responsive storefront views",
     ],
-    linkLabels: [],
-    imageCaptions: ["Classic One campaign homepage", "Product catalog and category filters"],
+    linkLabels: ["Visit Classic One"],
+    imageCaptions: ["Classic One homepage on desktop", "Product catalog and category filters"],
     galleryCaptions: ["Classic One homepage and navigation on mobile", "Classic One catalog on mobile"],
+  },
+  "zhincollection": {
+    title: "Zhin Collection · Cotton and linen clothing storefront",
+    description: "A Persian, right-to-left storefront for Zhin Collection’s cotton and linen clothing. Shoppers can filter by category, color, size, and availability, browse product pages, and try the cart and demo checkout.",
+    learned: [
+      "Designed a responsive catalog with category, size, color, and availability filters",
+      "Managed catalog and cart state with Redux Toolkit and built the Persian interface with Next.js",
+    ],
+    linkLabels: ["Visit Zhin Collection"],
+    imageCaptions: ["Zhin Collection homepage on desktop", "Desktop clothing catalog and product filters"],
+    galleryCaptions: ["Zhin Collection homepage on mobile", "Zhin Collection clothing catalog on mobile"],
   },
   "aura-shop": {
     title: "Aura Shop: a store for a keratin ventilation device",

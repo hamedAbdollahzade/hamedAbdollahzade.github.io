@@ -75,20 +75,42 @@ export const PROJECTS: Project[] = [
     title: "کلاسیک‌وان؛ فروشگاه آرایشی و مراقبت شخصی",
     description: "فروشگاه نمایشی فارسی برای محصولات آرایشی و مراقبت شخصی، با صفحهٔ اصلی بازطراحی‌شده، منوی جمع‌وجور موبایل و جست‌وجوی زندهٔ محصولات. بازدیدکننده می‌تواند کاتالوگ را براساس دسته فیلتر کند، جزئیات هر محصول را ببیند و آن را به سبد خرید آزمایشی اضافه کند.",
     learned: [
-      "نمایش کاتالوگ در خروجی ایستا و بارگیری داده‌ها در مرورگر با Axios",
+      "نمایش کاتالوگ در خروجی ایستا و بارگیری داده‌ها در مرورگر",
       "مدیریت وضعیت سبد و کاتالوگ با Redux و طراحی واکنش‌گرای فروشگاه",
     ],
-    tech: ["Next.js", "React", "Redux", "Axios", "Ant Design", "Tailwind CSS"],
-    links: [],
+    tech: ["Next.js", "React", "Redux", "Tailwind CSS"],
+    links: [{label: "مشاهدهٔ کلاسیک‌وان", url: "http://classic1store.ir"}],
     img: "assets/images/classic1store/home.webp",
     preview: "assets/images/previews/classic1store.webp",
     images: [
-      {src: "assets/images/classic1store/home.webp", caption: "معرفی کمپین کلاسیک‌وان در صفحهٔ اصلی", width: 1440, height: 960},
+      {src: "assets/images/classic1store/home.webp", caption: "صفحهٔ اصلی کلاسیک‌وان در دسکتاپ", width: 1440, height: 960},
       {src: "assets/images/classic1store/catalog.webp", caption: "کاتالوگ و فیلتر دسته‌بندی محصولات", width: 1440, height: 960},
     ],
     gallery: [
       {src: "assets/images/classic1store/mobile-home.webp", caption: "صفحهٔ اصلی و نوار ناوبری کلاسیک‌وان در موبایل", width: 390, height: 844},
       {src: "assets/images/classic1store/mobile.webp", caption: "کاتالوگ کلاسیک‌وان در موبایل", width: 390, height: 844},
+    ],
+  },
+  {
+    id: 12,
+    slug: "zhincollection",
+    title: "ژین کالکشن؛ فروشگاه پوشاک نخی و کتان",
+    description: "فروشگاه فارسی و راست‌چین ژین کالکشن برای معرفی و مرور پوشاک نخی و کتان. کاربر می‌تواند محصولات را براساس دسته‌بندی، رنگ، سایز و وضعیت موجودی فیلتر کند، جزئیات هر محصول را ببیند و مسیر سبد خرید و ثبت سفارش آزمایشی را دنبال کند.",
+    learned: [
+      "طراحی کاتالوگ واکنش‌گرا با فیلترهای دسته‌بندی، سایز، رنگ و موجودی",
+      "مدیریت وضعیت کاتالوگ و سبد خرید با Redux Toolkit و پیاده‌سازی رابط فارسی با Next.js",
+    ],
+    tech: ["Next.js", "React", "Redux Toolkit", "Ant Design", "Tailwind CSS"],
+    links: [{label: "مشاهدهٔ ژین کالکشن", url: "https://zhincollection.ir/"}],
+    img: "assets/images/zhincollection/home.webp",
+    preview: "assets/images/previews/zhincollection.webp",
+    images: [
+      {src: "assets/images/zhincollection/home.webp", caption: "صفحهٔ اصلی ژین کالکشن در دسکتاپ", width: 1440, height: 960},
+      {src: "assets/images/zhincollection/catalog.webp", caption: "کاتالوگ پوشاک و فیلترهای محصولات در دسکتاپ", width: 1440, height: 960},
+    ],
+    gallery: [
+      {src: "assets/images/zhincollection/mobile-home.webp", caption: "صفحهٔ اصلی ژین کالکشن در موبایل", width: 390, height: 844},
+      {src: "assets/images/zhincollection/mobile.webp", caption: "کاتالوگ پوشاک ژین کالکشن در موبایل", width: 390, height: 844},
     ],
   },
   {
