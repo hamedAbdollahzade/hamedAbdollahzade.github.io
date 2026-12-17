@@ -1,4 +1,4 @@
-import type {Locale} from "@/lib/locale";
+import {PROJECT_REQUEST_ID, type Locale} from "@/lib/locale";
 import {ChevronIcon} from "./Icons";
 
 export default function LandingHero({locale}: {locale: Locale}) {
@@ -6,16 +6,19 @@ export default function LandingHero({locale}: {locale: Locale}) {
 
     return (
         <section className="landing-hero" id="intro" aria-labelledby="landing-title">
-            {/* Static export uses pre-sized assets for both narrow and wide screens. */}
-            <img className="landing-hero-photo" src="/assets/images/hamed-motion-1448.webp"
-                srcSet="/assets/images/hamed-motion-768.webp 768w, /assets/images/hamed-motion-1080.webp 1080w, /assets/images/hamed-motion-1448.webp 1448w"
-                sizes="(max-width: 700px) 100svh, 100vw" width={1448} height={1086} fetchPriority="high"
-                alt={fa ? "حامد عبداله‌زاده در استودیو" : "Hamed Abdollahzade in his studio"}/>
-            <h1 id="landing-title" lang="en" dir="ltr">Web &amp; Motion <span>Designer</span></h1>
-            <a className="landing-scroll" href="#projects">
-                <span>{fa ? "برای دیدن ادامه اسکرول کنید" : "Scroll to explore"}</span>
-                <span aria-hidden="true"><ChevronIcon/></span>
-            </a>
+            <div className="landing-hero-art">
+                <img className="landing-hero-photo" src="/assets/images/webino-red-hero-1672.webp"
+                    srcSet="/assets/images/webino-red-hero-768.webp 768w, /assets/images/webino-red-hero-1200.webp 1200w, /assets/images/webino-red-hero-1672.webp 1672w"
+                    sizes="(max-width: 700px) 120vw, 100vw" width={1672} height={941} fetchPriority="high"
+                    alt={fa ? "حامد عبداله‌زاده در استودیوی وبینو با نورپردازی قرمز" : "Hamed Abdollahzade in Webino’s red-lit studio"}/>
+            </div>
+            <div className="landing-hero-copy">
+                <h1 id="landing-title">{fa ? "طراح و توسعه‌دهندهٔ وب" : "Web & Motion Designer"}</h1>
+                <div className="landing-hero-actions">
+                    <a className="landing-hero-start" href={`#${PROJECT_REQUEST_ID}`}>{fa ? "شروع پروژه" : "Start a project"}</a>
+                    <a className="landing-scroll" href="#projects" aria-label={fa ? "دیدن نمونه‌کارها" : "Explore projects"}><ChevronIcon/></a>
+                </div>
+            </div>
         </section>
     );
 }
