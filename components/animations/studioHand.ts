@@ -1,8 +1,9 @@
+import {signature} from "./signature";
 import * as T from "three";
 import {GLTFLoader} from "three/addons/loaders/GLTFLoader.js";
 
 // Right-hand subset of https://github.com/kevintngo/handcraft (MIT).
-export async function mount(signal: AbortSignal) {
+export async function mount(signal: AbortSignal, cover: HTMLElement) {
     const start = document.querySelector<HTMLElement>(".cover-button");
     const contact = document.querySelector<HTMLElement>(".studio-card");
     if (!start || !contact || signal.aborted) return;
@@ -31,7 +32,7 @@ export async function mount(signal: AbortSignal) {
     key.position.set(-1,3,2);
     const rim = new T.DirectionalLight(0xff3908,15);
     rim.position.set(1,-2,.25);
-    const pen = new T.Mesh(new T.CylinderGeometry(.003,.004,.17,16),new T.MeshStandardMaterial({color:0xe9dddd}));
+    const pen = new T.Mesh(new T.CylinderGeometry(.003,.004,.17,16),new T.MeshStandardMaterial({color:0xff480c}));
     pen.rotation.z = .47;
     pen.position.set(-.0385,.076,0);
     scene.add(hand,key,rim,pen,new T.AmbientLight(0xffffff,.8));
@@ -51,14 +52,15 @@ export async function mount(signal: AbortSignal) {
 
     const mark = document.createElement("div");
     mark.className = "studio-mark";
-    mark.innerHTML = '<svg viewBox="0 0 64 64" fill="none" stroke="#ff3908" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M22 20 12 32l10 12"/><path d="M36 16 28 48"/><path d="M42 20l10 12-10 12"/></svg>';
-    const paths = Array.from(mark.querySelectorAll("path"));
-    paths.forEach(p=>p.style.strokeDasharray=String(p.getTotalLength()));
+    const writing = signature(mark);
+    const finish = writing.duration + 800;
     canvas.className = "studio-hand";
     for (const element of [mark,canvas]) element.setAttribute("aria-hidden","true");
     document.body.append(mark,canvas);
     const began = performance.now();
-    let intro = scrollY < 10 && !location.hash && began < 5000;
+    let intro = !cover.hidden && scrollY < 10 && !location.hash;
+    mark.hidden = !intro;
+    window.addEventListener("keydown", () => { intro=false; wake(); }, {signal});
     let pointer = 0, tapped = -Infinity, changed = -Infinity, frame = 0;
     let last: Element | null = null;
     let previous = "";
@@ -84,8 +86,9 @@ export async function mount(signal: AbortSignal) {
     function draw(now:number) {
         frame=0;
         const age = Math.max(0, now-began);
-        if(age>1850) intro=false;
+        if(age>=finish) intro=false;
         mark.hidden=!intro;
+        canvas.classList.toggle("writing", intro);
         pen.visible=intro;
         canvas.style.transform="";
         const card = document.querySelector('.project-showcase-stage [data-current="true"]');
@@ -100,16 +103,15 @@ export async function mount(signal: AbortSignal) {
         let x=rect.left+6, y=rect.top+rect.height*.62;
         let name="Card", progress=.52, opacity=1;
         if(intro) {
-            const step=Math.min(2.999,age/460);
-            const path=paths[Math.floor(step)];
-            paths.forEach((p,i)=>p.style.strokeDashoffset=String(p.getTotalLength()*T.MathUtils.clamp(1+i-step,0,1)));
-            const pt=path.getPointAtLength(path.getTotalLength()*(step%1));
-            const box=mark.firstElementChild!.getBoundingClientRect();
-            x=box.left+pt.x*box.width/64;
-            y=box.top+pt.y*box.height/64;
+            const point = writing.trace(age);
+            const lift = T.MathUtils.clamp((age-writing.duration)/420,0,1);
+            x=point.x + 95*lift;
+            y=point.y + 35*lift;
             name="Stylus";
-            opacity=Math.min(1,(1850-age)/450);
-            mark.style.opacity=String(opacity);
+            progress=.43+.11*age/finish;
+            canvas.style.transform="translate(-50%, -50%) scaleX(-1)";
+            opacity=1-lift;
+            mark.style.opacity=String(Math.min(1,(finish-age)/340));
             wake();
         } else if(active===start) {
             const hover=start!.matches(":hover,:focus-visible");
@@ -141,7 +143,7 @@ export async function mount(signal: AbortSignal) {
         const anchor=tip.localToWorld(new T.Vector3(.019,0,0));
         if(name==="Card" || intro) anchor.lerp(thumb.localToWorld(new T.Vector3(.016,0,0)),.5);
         hand.position.copy(anchor).negate();
-        if(intro) hand.position.addScaledVector(pen.position,.66);
+        if(intro) hand.position.addScaledVector(pen.position,1.14);
         renderer.render(scene,camera);
     }
     wake();

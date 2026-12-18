@@ -329,18 +329,40 @@
     transform: translate(-50%, -50%);
     mask-image: radial-gradient(circle, black 44%, transparent 68%);
 }
-.studio-mark {
+.studio-mark, .studio-curtain {
+    position: fixed;
     inset: 0;
-    background: radial-gradient(circle, #44200d, #090805 70%);
+    z-index: 10000;
+    background: #fcebd7;
+    color: #090805;
+    animation: studio-exit 4s forwards;
 }
+.studio-curtain {pointer-events: none;}
+.studio-curtain::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: var(--webino-orange);
+    animation: studio-pulse .65s ease infinite alternate;
+}
+@keyframes studio-pulse {to {transform: scale(.55); opacity: .4;}}
+@media (prefers-reduced-motion: reduce) {
+    .studio-curtain, .studio-mark {display: none;}
+}
+html:has(:target) .studio-curtain {display: none;}
+.studio-hand.writing {z-index: 10001; width: clamp(410px, 80vw, 980px);}
 .studio-mark svg {
     position: absolute;
-    width: min(45vw, 240px);
+    width: min(74vw, 640px, 105vh);
     left: 50%;
     top: 50%;
     transform: translate(-50%, -50%);
-    filter: drop-shadow(0 0 14px #ff3908);
 }
+.studio-mark path:last-child {stroke: var(--webino-orange); stroke-width: 17;}
 .studio-card {
     display: grid;
     gap: 5px;
@@ -362,7 +384,7 @@
     .studio-card:is(:hover,:focus-within) {transform: perspective(800px) rotateY(-7deg) scale(1.03);}
     .project-showcase-stage [data-current=true]:active .project-card {scale: 1.03;}
 }
-.studio-mark {animation: studio-exit 2.2s forwards;}
+
 @keyframes studio-exit {0%, 99% {visibility: visible;} to {visibility: hidden;}}
 .studio-hand[hidden], .studio-mark[hidden] {display: none;}
 
