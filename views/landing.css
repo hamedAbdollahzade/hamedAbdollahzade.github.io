@@ -392,14 +392,24 @@ html:has(:target) .studio-curtain {display: none;}
 .creative-cover img {display: block; width: 100%; height: auto;}
 .creative-title {position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%);}
 .creative-cover a {position: absolute; display: grid; place-items: center; border-radius: 100px; color: transparent;}
-.creative-cover a:focus-visible {outline: 3px solid #090805; outline-offset: 3px;}
 .creative-cover nav a {top: 2%; height: 7%; min-height: 28px;}
 .cover-services {left: 91%; width: 7%;}
 .cover-projects {left: 81%; width: 9%;}
 .cover-contact {left: 73%; width: 7%;}
 .cover-button {left: 3.1%; top: 71.4%; width: 21.7%; height: 10.1%;}
 .creative-cover .cover-start {left: 3.1%; top: 84%; width: 21.7%; height: 8%; background: #090805; color: #fff3e3; font-weight: 800; font-size: 1.5vw;}
-.creative-cover a:hover {box-shadow: 0 0 0 2px #090805;}
+@media (min-width:761px) {
+    .creative-cover {width:min(94%, calc((100svh - 104px) * 1.7768), 1480px); margin:12px auto 80px; container-type:inline-size; border-radius:24px; overflow:hidden;}
+    .creative-cover .cover-start {font-size:1.55cqw;}
+}
+.creative-cover a {transition: background-color .2s, box-shadow .2s, translate .2s;}
+.creative-cover nav a:hover {background-color:#ff390815;}
+.creative-cover .cover-button:hover {box-shadow:0 8px 20px #ec420c40; background-color:#ff6b251a;}
+.creative-cover .cover-start:hover {background:#30241d; box-shadow:0 7px 18px #52210030;}
+@media (prefers-reduced-motion:no-preference) {
+    .creative-cover .cover-start:hover {translate:0 -2px;}
+}
+.creative-cover a:focus-visible {outline:3px solid #bb370a; outline-offset:3px;}
 .creative-cover a {white-space: nowrap;}
 @media (max-width: 760px) {
     .creative-cover {display: grid; grid-template-columns: 1fr 1fr; gap: 12px; padding-bottom: 24px;}
@@ -411,8 +421,8 @@ html:has(:target) .studio-curtain {display: none;}
 }
 .site-shell:has(.creative-cover) .site-corner-tools {top: max(12px, env(safe-area-inset-top)); left: 50%; right: auto; transform: translateX(-50%);}
 @media (min-width: 761px) {
-    [dir="ltr"] .creative-cover nav a {background: #fcebd7; color: #090805; font-size: 1.45vw;}
-    [dir="ltr"] .creative-cover .cover-button {background: var(--webino-orange); color: #090805; font-size: 1.8vw; font-weight: 800;}
+    [dir="ltr"] .creative-cover nav a {background: #fcebd7; color: #090805; font-size: 1.45cqw;}
+    [dir="ltr"] .creative-cover .cover-button {background: var(--webino-orange); color: #090805; font-size: 1.8cqw; font-weight: 800;}
 }
 @media (max-width: 760px) {
     .creative-cover {padding-top: 60px;}

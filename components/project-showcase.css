@@ -57,3 +57,6 @@
             rotateY(calc(var(--card-offset) * -27deg));
     }
 }
+.project-showcase-stage {cursor:grab; user-select:none;}
+.project-showcase-stage:active {cursor:grabbing;}
+.project-showcase-stage [data-current="false"] {pointer-events:none;}

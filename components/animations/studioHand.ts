@@ -63,15 +63,16 @@ export async function mount(signal: AbortSignal, cover: HTMLElement) {
     window.addEventListener("keydown", () => { intro=false; wake(); }, {signal});
     let pointer = 0, tapped = -Infinity, changed = -Infinity, frame = 0;
     let last: Element | null = null;
+    let swipeDirection = -1;
     let previous = "";
     const wake = () => { if (!frame) frame = requestAnimationFrame(draw); };
     window.addEventListener("pointermove", e=>{
         pointer = e.clientX / innerWidth - .5;
         wake();
     },{signal});
-    window.addEventListener("pointerdown", ()=>{
+    window.addEventListener("pointerdown", event=>{
         intro=false;
-        tapped=performance.now();
+        if (start.contains(event.target as Node)) tapped=performance.now();
         wake();
     },{signal});
     window.addEventListener("scroll", ()=>{intro=false;wake();},{signal,passive:true});
@@ -92,10 +93,17 @@ export async function mount(signal: AbortSignal, cover: HTMLElement) {
         pen.visible=intro;
         canvas.style.transform="";
         const card = document.querySelector('.project-showcase-stage [data-current="true"]');
-        if(last!==card) {last=card;changed=now;}
+        if(last!==card) {
+            if(last && card) {
+                swipeDirection = Math.sign(Number((last as HTMLElement).style.getPropertyValue("--card-offset"))) || -1;
+                changed=now;
+            }
+            last=card;
+        }
         const active = [start!,card,contact!].find(el=>{
             const rect=el?.getBoundingClientRect();
-            return rect && rect.bottom>0 && rect.top<innerHeight;
+            return rect && rect.bottom>0 && rect.top<innerHeight &&
+                (el!==start || scrollY<280) && (el!==card || (rect.top+rect.height*.62 < innerHeight && rect.bottom>120));
         });
         canvas.hidden=!active && !intro;
         if(canvas.hidden) {previous="";return;}
@@ -119,7 +127,7 @@ export async function mount(signal: AbortSignal, cover: HTMLElement) {
             canvas.style.transform = "translate(-50%, -50%) scaleX(" + (rtl ? -1 : 1) + ")";
             if (rtl) x=rect.right-6;
             name=now-tapped<480 ? "Tap":"Point";
-            if(name==="Tap"){progress=(now-tapped)/480;wake();}
+            if(name==="Tap"){progress=Math.max(0,now-tapped)/480;wake();}
             x+=hover ? 0 : (rtl ? 35 : -35)+pointer*40;
             y+=hover ? 0 : 22;
             opacity=T.MathUtils.clamp(1-scrollY/300,0,1);
@@ -127,10 +135,14 @@ export async function mount(signal: AbortSignal, cover: HTMLElement) {
             if(now-changed<720){
                 name="Swipe";
                 progress=(now-changed)/720;
-                x-=Math.sin(progress*Math.PI)*65;
+                x+=swipeDirection*Math.sin(progress*Math.PI)*65;
                 wake();
             } else if(!card!.matches(":hover,:focus-within")) x-=35;
         } else y=rect.bottom-28;
+        if (!intro && active === card) {
+            const edge = showcase!.getBoundingClientRect().bottom;
+            canvas.style.clipPath = `inset(0 0 max(0px, calc(50% - ${edge-y}px)) 0)`;
+        } else canvas.style.clipPath="";
         canvas.style.left=x+"px";
         canvas.style.top=y+"px";
         canvas.style.opacity=String(opacity);

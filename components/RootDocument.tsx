@@ -3,11 +3,10 @@ import {DIR} from "@/lib/locale";
 import type {Locale} from "@/lib/locale";
 import ChatWidget from "./ChatWidget";
 import {LocaleProvider} from "./LocaleProvider";
-import PortfolioEntry from "./PortfolioEntry";
 import RevealInit from "./RevealInit";
 import {UI} from "@/lib/ui";
 
-/* Apply the saved theme and prepare the loading screen before the first paint. */
+/* Apply the saved theme before the first paint. */
 const BOOT_SCRIPT = `(function () {
     var html = document.documentElement;
     html.classList.add("js");
@@ -16,25 +15,6 @@ const BOOT_SCRIPT = `(function () {
     } catch (error) {
         html.dataset.theme = "light";
     }
-    if (!["/", "/en", "/en/"].includes(location.pathname) || location.hash) return;
-    if (performance.getEntriesByType("navigation")[0]?.type === "back_forward") return;
-
-    html.dataset.portfolioEntry = "loading";
-    var started = performance.now();
-    function finish() { delete html.dataset.portfolioEntry; }
-    var fallback = setTimeout(finish, 12000);
-    window.addEventListener("load", function () {
-        var fonts = document.fonts ? document.fonts.ready : Promise.resolve();
-        Promise.resolve(fonts).finally(function () {
-            clearTimeout(fallback);
-            var minTime = matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 800;
-            setTimeout(finish, Math.max(0, minTime - (performance.now() - started)));
-        });
-    }, {once: true});
-    window.addEventListener("pagehide", finish, {once: true});
-    window.addEventListener("keydown", function (event) {
-        if (event.key === "Escape" || event.key === "Tab") finish();
-    });
 })();`;
 
 const PRELOAD: Record<Locale, string[]> = {
@@ -55,7 +35,6 @@ export default function RootDocument({locale, children}: {locale: Locale; childr
         <LocaleProvider locale={locale}>
             <a className="skip-link" href="#main-content">{UI[locale].skipToContent}</a>
             {children}
-            <PortfolioEntry label={locale === "fa" ? "در حال آماده‌سازی صفحه" : "Preparing the page"}/>
             <ChatWidget/>
             <RevealInit/>
         </LocaleProvider>

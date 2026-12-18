@@ -16,6 +16,8 @@ export default function ProjectShowcase({locale, children}: {locale: Locale; chi
     const [hovering, setHovering] = useState(false);
     const [visible, setVisible] = useState(false);
     const stage = useRef<HTMLDivElement>(null);
+    const drag = useRef<number | null>(null);
+    const dragged = useRef(false);
     const lastWheel = useRef(-Infinity);
     const touch = useRef([0, 0]);
     const autoPlay = !paused && !reducedMotion;
@@ -75,6 +77,34 @@ export default function ProjectShowcase({locale, children}: {locale: Locale; chi
                 </div>
             )}
             <div ref={stage} className={carousel ? "project-showcase-stage" : "grid grid--cards"}
+                onDragStart={e => { if (carousel) e.preventDefault(); }}
+                onPointerDown={e => {
+                    dragged.current = false;
+                    if (!carousel || e.pointerType !== "mouse" || e.button !== 0) return;
+                    drag.current = e.clientX;
+                    (e.target as Element).setPointerCapture(e.pointerId);
+                }}
+                onPointerCancel={() => { drag.current = null; }}
+                onPointerUp={e => {
+                    if (!carousel || drag.current === null) return;
+                    const dx = drag.current - e.clientX;
+                    drag.current = null;
+                    if (Math.abs(dx) < 32) return;
+                    dragged.current = true;
+                    move(Math.sign(dx) * direction);
+                }}
+                onClickCapture={e => {
+                    if (!carousel || !e.detail) return;
+                    if (dragged.current) {
+                        e.preventDefault();
+                        e.stopPropagation();
+                        dragged.current = false;
+                        return;
+                    }
+                    if ((e.target as Element).closest("a")) return;
+                    const box = e.currentTarget.getBoundingClientRect();
+                    move((e.clientX < box.left + box.width/2 ? -1 : 1) * direction);
+                }}
                 onWheel={event => {
                     const delta = event.shiftKey ? event.deltaY : event.deltaX;
                     if (!carousel || Math.abs(delta) < 12 || event.timeStamp - lastWheel.current < 650) return;

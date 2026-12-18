@@ -1,3 +1,4 @@
+import CodeLab from "@/components/CodeLab";
 import StudioHand from "@/components/StudioHand";
 import Image from "next/image";
 import Link from "next/link";
@@ -99,6 +100,8 @@ export default function HomeView({locale}: {locale: Locale}) {
                     {projects.map((project) => <ProjectCard key={project.slug} project={project} locale={locale}/>)}
                 </ProjectShowcase>
             </section>
+
+            <CodeLab fa={fa}/>
 
             <ProjectRequestSection locale={locale}/>
 
