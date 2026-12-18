@@ -1,3 +1,4 @@
+import ClickSound from "./ClickSound";
 import type {ReactNode} from "react";
 import {DIR} from "@/lib/locale";
 import type {Locale} from "@/lib/locale";
@@ -37,6 +38,7 @@ export default function RootDocument({locale, children}: {locale: Locale; childr
             {children}
             <ChatWidget/>
             <RevealInit/>
+            <ClickSound/>
         </LocaleProvider>
         </body>
         </html>
