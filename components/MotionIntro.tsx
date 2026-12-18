@@ -4,7 +4,7 @@ import "./motionIntro.css";
 import {useEffect, useRef} from "react";
 import {useReducedMotion} from "./animations/useReducedMotion";
 
-export default function StudioHand() {
+export default function MotionIntro() {
     const reduced = useReducedMotion();
     const curtain = useRef<HTMLDivElement>(null);
     useEffect(() => {
@@ -19,17 +19,8 @@ export default function StudioHand() {
         if (location.hash || scrollY > 0) dismiss();
         for (const event of ["pointerdown", "keydown", "scroll"])
             window.addEventListener(event, dismiss, {once:true, signal});
-        const motion = new URLSearchParams(location.search).get("intro") !== "hand";
-        if (motion) cover.classList.add("motion-intro");
-        const timer = window.setTimeout(dismiss, motion ? 4200 : 3500);
-        import("./animations/studioHand").then(module => module.mount(signal, !motion && !cover.hidden))
-            .catch(error => console.warn("Handcraft unavailable", error))
-            .finally(() => {
-                if (!motion && !signal.aborted) {
-                    clearTimeout(timer);
-                    dismiss();
-                }
-            });
+        cover.classList.add("motion-intro");
+        const timer = window.setTimeout(dismiss, 4200);
         return () => {
             clearTimeout(timer);
             controller.abort();

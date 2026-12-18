@@ -1,6 +1,6 @@
 import OfficeMap from "@/components/OfficeMap";
 import CodeLab from "@/components/CodeLab";
-import StudioHand from "@/components/StudioHand";
+import MotionIntro from "@/components/MotionIntro";
 import Image from "next/image";
 import Link from "next/link";
 import {PhoneIcon, WhatsAppIcon} from "@/components/Icons";
@@ -85,7 +85,7 @@ export default function HomeView({locale}: {locale: Locale}) {
     ] as const;
     return (
         <Shell intro={<LandingHero locale={locale}/>}>
-            <StudioHand/>
+            <MotionIntro/>
             <JsonLd data={graph(locale)}/>
             <JsonLd data={{"@context": "https://schema.org", "@type": "FAQPage", mainEntity: faq.map(([q, a]) => ({"@type": "Question", name: q, acceptedAnswer: {"@type": "Answer", text: a}}))}}/>
 
