@@ -395,3 +395,16 @@
 @media (max-width: 760px) {
     .creative-cover {padding-top: 60px;}
 }
+@media (max-width: 760px) {
+    /* Keep the printed targets tappable alongside the larger mobile links. */
+    .creative-cover a:not(.cover-start)::before {
+        content: "";
+        position: absolute;
+        top: calc(60px + 1vw);
+        height: 7vw;
+    }
+    .cover-services::before {left: 90%; width: 10%;}
+    .cover-projects::before {left: 80%; width: 10%;}
+    .cover-contact::before {left: 71%; width: 9%;}
+    .creative-cover .cover-button::before {left: 3%; top: calc(60px + 40vw); width: 22%; height: 6vw;}
+}

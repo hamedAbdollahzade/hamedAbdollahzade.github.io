@@ -3,7 +3,7 @@ import {GLTFLoader} from "three/addons/loaders/GLTFLoader.js";
 
 // Right-hand subset of https://github.com/kevintngo/handcraft (MIT).
 export async function mount(signal: AbortSignal) {
-    const start = document.querySelector<HTMLElement>(".landing-hero-start, .cover-button");
+    const start = document.querySelector<HTMLElement>(".cover-button");
     const contact = document.querySelector<HTMLElement>(".studio-card");
     if (!start || !contact || signal.aborted) return;
     const canvas = document.createElement("canvas");
