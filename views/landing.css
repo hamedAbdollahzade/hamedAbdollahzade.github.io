@@ -335,7 +335,7 @@
     z-index: 10000;
     background: #fcebd7;
     color: #090805;
-    animation: studio-exit 4s forwards;
+    animation: studio-exit 6s forwards;
 }
 .studio-curtain {pointer-events: none;}
 .studio-curtain::after {
@@ -357,12 +357,12 @@ html:has(:target) .studio-curtain {display: none;}
 .studio-hand.writing {z-index: 10001; width: clamp(410px, 80vw, 980px);}
 .studio-mark svg {
     position: absolute;
-    width: min(74vw, 640px, 105vh);
+    width: min(90vw, 790px, 145vh);
     left: 50%;
     top: 50%;
     transform: translate(-50%, -50%);
 }
-.studio-mark path:last-child {stroke: var(--webino-orange); stroke-width: 17;}
+.studio-mark path:last-child {stroke: var(--webino-orange); stroke-width: 14;}
 .studio-card {
     display: grid;
     gap: 5px;
