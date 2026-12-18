@@ -16,6 +16,8 @@ export default function ProjectShowcase({locale, children}: {locale: Locale; chi
     const [hovering, setHovering] = useState(false);
     const [visible, setVisible] = useState(false);
     const stage = useRef<HTMLDivElement>(null);
+    const lastWheel = useRef(-Infinity);
+    const touch = useRef([0, 0]);
     const autoPlay = !paused && !reducedMotion;
     const [active, setActive] = useState(0);
     const number = new Intl.NumberFormat(locale);
@@ -73,6 +75,23 @@ export default function ProjectShowcase({locale, children}: {locale: Locale; chi
                 </div>
             )}
             <div ref={stage} className={carousel ? "project-showcase-stage" : "grid grid--cards"}
+                onWheel={event => {
+                    const delta = event.shiftKey ? event.deltaY : event.deltaX;
+                    if (!carousel || Math.abs(delta) < 12 || event.timeStamp - lastWheel.current < 650) return;
+                    lastWheel.current = event.timeStamp;
+                    move(Math.sign(delta) * direction);
+                }}
+                onTouchStart={event => {
+                    const point = event.touches[0];
+                    touch.current = [point.clientX, point.clientY];
+                }}
+                onTouchEnd={event => {
+                    if (!carousel || event.touches.length) return;
+                    const point = event.changedTouches[0];
+                    const dx = touch.current[0] - point.clientX;
+                    if (Math.abs(dx) > Math.max(50, Math.abs(touch.current[1] - point.clientY) * 2))
+                        move(Math.sign(dx) * direction);
+                }}
                 onPointerEnter={event => { if (event.pointerType === "mouse") setHovering(true); }}
                 onPointerLeave={() => setHovering(false)}
                 onFocusCapture={() => { if (carousel) setPaused(true); }}>

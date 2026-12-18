@@ -1,3 +1,4 @@
+import StudioHand from "@/components/StudioHand";
 import Image from "next/image";
 import Link from "next/link";
 import {PhoneIcon, WhatsAppIcon} from "@/components/Icons";
@@ -82,6 +83,7 @@ export default function HomeView({locale}: {locale: Locale}) {
     ] as const;
     return (
         <Shell intro={<LandingHero locale={locale}/>}>
+            <StudioHand/>
             <JsonLd data={graph(locale)}/>
             <JsonLd data={{"@context": "https://schema.org", "@type": "FAQPage", mainEntity: faq.map(([q, a]) => ({"@type": "Question", name: q, acceptedAnswer: {"@type": "Answer", text: a}}))}}/>
 
@@ -178,6 +180,12 @@ export default function HomeView({locale}: {locale: Locale}) {
                 <div className="cta-text">
                     <h2 id="contact-title">{t.home.ctaTitle}</h2>
                     <p>{t.home.ctaText}</p>
+                    <div className="studio-card" dir="ltr">
+                        <strong>Webino<span>.</span> Dev</strong>
+                        <a href={`mailto:${brand.email}`}>{brand.email}</a>
+                        <a href={`tel:${brand.phone}`}>{brand.phone}</a>
+                        <a href={SAME_AS[1]}>LinkedIn ↗</a>
+                    </div>
                     <div className="btn-row">
                         <Link className="btn landing-primary" href={to(PROJECT_REQUEST_PATH)}>{t.requestShort}<span aria-hidden="true">{t.arrow}</span></Link>
                         <OpenChat className="btn btn--ghost">{t.home.startChat}</OpenChat>
