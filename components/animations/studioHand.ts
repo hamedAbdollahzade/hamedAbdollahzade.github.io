@@ -3,7 +3,7 @@ import {GLTFLoader} from "three/addons/loaders/GLTFLoader.js";
 
 // Right-hand subset of https://github.com/kevintngo/handcraft (MIT).
 export async function mount(signal: AbortSignal) {
-    const start = document.querySelector<HTMLElement>(".landing-hero-start");
+    const start = document.querySelector<HTMLElement>(".landing-hero-start, .cover-button");
     const contact = document.querySelector<HTMLElement>(".studio-card");
     if (!start || !contact || signal.aborted) return;
     const canvas = document.createElement("canvas");
@@ -29,7 +29,7 @@ export async function mount(signal: AbortSignal) {
     });
     const key = new T.DirectionalLight(0xffeeee,4);
     key.position.set(-1,3,2);
-    const rim = new T.DirectionalLight(0xff1222,15);
+    const rim = new T.DirectionalLight(0xff3908,15);
     rim.position.set(1,-2,.25);
     const pen = new T.Mesh(new T.CylinderGeometry(.003,.004,.17,16),new T.MeshStandardMaterial({color:0xe9dddd}));
     pen.rotation.z = .47;
@@ -51,7 +51,7 @@ export async function mount(signal: AbortSignal) {
 
     const mark = document.createElement("div");
     mark.className = "studio-mark";
-    mark.innerHTML = '<svg viewBox="0 0 64 64" fill="none" stroke="#ff3949" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M22 20 12 32l10 12"/><path d="M36 16 28 48"/><path d="M42 20l10 12-10 12"/></svg>';
+    mark.innerHTML = '<svg viewBox="0 0 64 64" fill="none" stroke="#ff3908" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M22 20 12 32l10 12"/><path d="M36 16 28 48"/><path d="M42 20l10 12-10 12"/></svg>';
     const paths = Array.from(mark.querySelectorAll("path"));
     paths.forEach(p=>p.style.strokeDasharray=String(p.getTotalLength()));
     canvas.className = "studio-hand";
