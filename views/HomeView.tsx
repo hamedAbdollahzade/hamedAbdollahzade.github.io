@@ -1,3 +1,4 @@
+import OfficeMap from "@/components/OfficeMap";
 import CodeLab from "@/components/CodeLab";
 import StudioHand from "@/components/StudioHand";
 import Image from "next/image";
@@ -197,6 +198,7 @@ export default function HomeView({locale}: {locale: Locale}) {
                     </div>
                 </div>
                 <SectionGuide section="contact" locale={locale}/>
+                <OfficeMap fa={fa}/>
             </section>
         </Shell>
     );
