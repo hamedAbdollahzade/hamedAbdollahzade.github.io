@@ -3,7 +3,7 @@ import * as T from "three";
 import {GLTFLoader} from "three/addons/loaders/GLTFLoader.js";
 
 // Right-hand subset of https://github.com/kevintngo/handcraft (MIT).
-export async function mount(signal: AbortSignal, cover: HTMLElement) {
+export async function mount(signal: AbortSignal, showSignature: boolean) {
     const start = document.querySelector<HTMLElement>(".cover-button");
     const contact = document.querySelector<HTMLElement>(".studio-card");
     if (!start || !contact || signal.aborted) return;
@@ -58,7 +58,7 @@ export async function mount(signal: AbortSignal, cover: HTMLElement) {
     for (const element of [mark,canvas]) element.setAttribute("aria-hidden","true");
     document.body.append(mark,canvas);
     const began = performance.now();
-    let intro = !cover.hidden && scrollY < 10 && !location.hash;
+    let intro = showSignature && scrollY < 10 && !location.hash;
     mark.hidden = !intro;
     window.addEventListener("keydown", () => { intro=false; wake(); }, {signal});
     let pointer = 0, tapped = -Infinity, changed = -Infinity, frame = 0;

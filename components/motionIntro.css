@@ -1,0 +1,46 @@
+.studio-curtain:not(.motion-intro) svg, .studio-curtain.motion-intro::after { display:none }
+.studio-curtain.motion-intro { animation: intro-scene 4.2s forwards }
+.motion-intro svg {
+    position:absolute;
+    inset:0;
+    margin:auto;
+    width:min(90vw,640px,165vh);
+    font: bold 15px Arial,sans-serif;
+    overflow:visible;
+}
+.motion-intro text {fill:currentColor}
+.motion-intro .disciplines {animation: titles-out .25s 1.27s both}
+.motion-intro .disciplines text {animation: intro-rise .28s .14s both}
+.motion-intro .disciplines text:nth-child(2) {animation-delay:.5s}
+.motion-intro .disciplines text:nth-child(3) {animation-delay:.88s}
+.motion-intro .byline {animation:intro-rise .45s 3s both;letter-spacing:1px}
+.motion-intro path {stroke-dasharray:1; animation:ink-logo .39s ease-out both}
+.motion-intro .spark {animation:dot-flight 3.18s forwards}
+@keyframes intro-scene {
+    0%,8%,84%,100% {background:#fcebd7;color:#090805}
+    16%,24%,45%,75% {background:#0b0b0b;color:#fcebd7}
+    31%,36% {background:#fc390a;color:#090805}
+    91% {opacity:1}
+    100% {opacity:0;visibility:hidden}
+}
+@keyframes ink-logo {from {stroke-dashoffset:1} to {stroke-dashoffset:0}}
+@keyframes intro-rise {from {opacity:0;transform:translateY(9px)}}
+@keyframes titles-out {to {opacity:0;transform:translateY(-8px)}}
+@keyframes dot-flight {
+    0% {transform:translate(6px,18px);fill:#090805}
+    6% {transform:translate(65px,49px) scale(1.2,.8)}
+    12% {transform:translate(127px,8px);fill:#ff4514}
+    18% {transform:translate(200px,49px) scale(1.2,.8)}
+    24% {transform:translate(271px,8px)}
+    30% {transform:translate(335px,49px);fill:#fff4e5}
+    39% {transform:translate(190px,4px)}
+    48% {transform:translate(21px,45px);fill:#ff4514}
+    56% {transform:translate(104px,28px)}
+    63% {transform:translate(165px,40px)}
+    71% {transform:translate(225px,25px)}
+    78% {transform:translate(285px,36px)}
+    86% {transform:translate(332px,22px)}
+    94% {transform:translate(376px,90px) scale(1.2,.8)}
+    97% {transform:translate(376px,77px)}
+    100% {transform:translate(376px,90px);fill:#ff390b}
+}
