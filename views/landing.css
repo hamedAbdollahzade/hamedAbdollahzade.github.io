@@ -418,3 +418,16 @@ html:has(:target) .studio-curtain {display: none;}
     .creative-cover .cover-button {top:57%;}
     .creative-cover .cover-start {top:68%;}
 }
+
+.creative-title svg {overflow:visible;}
+.hero-pendant {transform:translate(270px,-6px); pointer-events:none;}
+@media (max-width:760px) {
+    .hero-pendant {transform:translate(225px,-8px);}
+}
+@media (prefers-reduced-motion:no-preference) {
+    .pendant-light {animation:pendant-power 5s ease-in-out infinite;}
+}
+@keyframes pendant-power {
+    0%, 52%, 100% {opacity:1;}
+    68%, 82% {opacity:0;}
+}
