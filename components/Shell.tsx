@@ -49,13 +49,24 @@ export default function Shell({children, crumbs, intro}: {children: ReactNode; c
         menu.current?.close();
     }
 
+    const [atCover, setAtCover] = useState(Boolean(intro));
+    useEffect(() => {
+        const cover = document.querySelector(".creative-cover .cover-brand");
+        if (!cover) return;
+        const observer = new IntersectionObserver(([entry]) => {
+            setAtCover(entry.isIntersecting);
+        });
+        observer.observe(cover);
+        return () => observer.disconnect();
+    }, [intro]);
+
     const dockLinks = links.flatMap(({Icon, label, href, active}) => Icon ? [
         <Link className="site-dock-item" href={to(href)} key={href} aria-label={label}
             aria-current={active ? "page" : undefined}><Icon/></Link>,
     ] : []);
 
     return (
-        <div className="site-shell main" data-landing={Boolean(intro)}>
+        <div className="site-shell main" data-landing={Boolean(intro)} data-cover={atCover ? "" : undefined}>
             <header className="site-dock">
                 <nav aria-label={t.mainNav}>
                     <Link className="site-dock-item" href={intro ? "#intro" : to("/")} aria-label={t.homeLabel}

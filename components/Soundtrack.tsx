@@ -35,6 +35,12 @@ export default function Soundtrack() {
         const bins = new Uint8Array(analyser.frequencyBinCount);
         const style = document.body.style;
         const motion = matchMedia("(prefers-reduced-motion: reduce)");
+        let spectrum: Element | null = null;
+        let bars: HTMLElement[] = [];
+        function resetBars() {
+            bars.forEach(bar => bar.style.removeProperty("transform"));
+        }
+        motion.addEventListener("change", resetBars);
         let last = 0;
         let frame = 0;
         function draw(time: number) {
@@ -43,6 +49,18 @@ export default function Soundtrack() {
             last = time;
             analyser.getByteFrequencyData(bins);
             const peak = (hz: number) => Math.round(hz * analyser.fftSize / analyser.context.sampleRate);
+            if (!spectrum?.isConnected) {
+                spectrum = document.querySelector(".cover-spectrum");
+                bars = Array.from(spectrum?.querySelectorAll("i") ?? []);
+            }
+            // Mirror logarithmic frequency bands around the portrait.
+            if (spectrum && spectrum.getBoundingClientRect().bottom > 0) {
+                bars.forEach((bar, i) => {
+                    const distance = Math.abs(2 * i / (bars.length - 1) - 1);
+                    const energy = bins[peak(55 * 90 ** (1 - distance))] / 255;
+                    bar.style.transform = `scaleY(${.32 + energy * 1.5})`;
+                });
+            }
             const bass = Math.max(...bins.subarray(peak(40), peak(140))) / 255;
             const melody = Math.max(...bins.subarray(peak(400), peak(1600))) / 255;
             style.setProperty("--beat", String(bass ** 4));
@@ -51,6 +69,8 @@ export default function Soundtrack() {
         frame = requestAnimationFrame(draw);
         return () => {
             cancelAnimationFrame(frame);
+            motion.removeEventListener("change", resetBars);
+            resetBars();
             style.removeProperty("--beat");
             style.removeProperty("--tone");
         };
