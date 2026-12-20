@@ -28,11 +28,13 @@ export default function LandingHero({locale}: {locale: Locale}) {
                         </radialGradient>
                         <filter id="beam-soft"><feGaussianBlur stdDeviation="9"/></filter>
                     </defs>
-                    <g id="cover-letters">
-                        <text x="0" y="145" textLength="570" lengthAdjust="spacingAndGlyphs">Creative</text>
-                        <text x="0" y="282" textLength="570" lengthAdjust="spacingAndGlyphs">Developer</text>
-                    </g>
-                    <use href="#cover-letters" className="pendant-light" fill="url(#letter-light)" aria-hidden="true"/>
+                    {[false, true].map(lit => (
+                        <g key={String(lit)} className={lit ? "pendant-light" : "cover-ink"}
+                           fill={lit ? "url(#letter-light)" : "currentColor"} aria-hidden={lit}>
+                            <text x="0" y="145" textLength="570" lengthAdjust="spacingAndGlyphs">Creative</text>
+                            <text x="0" y="282" textLength="570" lengthAdjust="spacingAndGlyphs">Developer</text>
+                        </g>
+                    ))}
                     <g className="hero-pendant" aria-hidden="true">
                         <path d="M0 -150V-43" stroke="#181411" strokeWidth="3"/>
                         <rect x="-10" y="-49" width="20" height="19" rx="4" fill="url(#pendant-metal)"/>
@@ -45,7 +47,7 @@ export default function LandingHero({locale}: {locale: Locale}) {
                             <circle cy="-3" r="10" fill="#fffce1"/>
                         </g>
                     </g>
-                    <path stroke="#ff3908" strokeWidth="16" d="M593 6v34 M561 28l32 12 32-12 M571 68l22-28 22 28" />
+                    <path transform="translate(17 -14)" stroke="#ff3908" strokeWidth="16" d="M593 6v34 M561 28l32 12 32-12 M571 68l22-28 22 28" />
                 </svg>
             </h1>
             <img src="/assets/images/hamed-sofa.webp" width={1536} height={1024} fetchPriority="high"
