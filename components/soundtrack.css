@@ -1,0 +1,20 @@
+body:has(.music-glow) .icon-btn.soundtrack { color: #ffb776; }
+@media (prefers-reduced-motion: no-preference) {
+    body:has(.music-glow)::after, body:has(.music-glow) .creative-cover::before {
+        content: "";
+        position: fixed;
+        inset: 0;
+        z-index: 2;
+        pointer-events: none;
+        background:
+            radial-gradient(ellipse at 0% 75%, hsl(var(--tone, 25) 96% 60%), transparent 48%),
+            radial-gradient(ellipse at 100% 20%, hsl(calc(var(--tone, 25) + 115) 90% 62%), transparent 46%);
+        opacity: calc(.045 + var(--beat, 0) * .15);
+        transition: opacity .14s linear;
+    }
+    body:has(.music-glow) .creative-cover::before {
+        position: absolute;
+        z-index: -1;
+        opacity: calc(.15 + var(--beat, 0) * .42);
+    }
+}

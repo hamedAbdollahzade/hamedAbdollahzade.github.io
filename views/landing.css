@@ -406,7 +406,7 @@ html:has(:target) .studio-curtain {display: none;}
 .creative-cover .cover-button:hover {background:#d73000; box-shadow:0 8px 20px #ec420c40;}
 .creative-cover .cover-start:hover {background:#30241d; box-shadow:0 7px 18px #52210030;}
 .creative-cover a:focus-visible {outline:3px solid #bb370a; outline-offset:3px;}
-.site-shell:has(.creative-cover) .site-corner-tools {top:max(12px, env(safe-area-inset-top)); left:50%; right:auto; transform:translateX(-50%);}
+body:has(.creative-cover) .site-corner-tools {top:max(12px, env(safe-area-inset-top)); left:50%; right:auto; transform:translateX(-50%);}
 @media (max-width:760px) {
     .creative-cover {width:min(96%,520px); margin-top:64px; aspect-ratio:1/1.42; background:#fcebd7;}
     .cover-brand {font-size:6cqw; top:5%;}

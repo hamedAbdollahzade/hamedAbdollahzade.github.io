@@ -8,10 +8,8 @@ import {getBrand, getDevelopers, getProjects, getServices} from "@/data/localize
 import {PROJECT_REQUEST_PATH, localePath, parsePath} from "@/lib/locale";
 import Footer from "./Footer";
 import {BookIcon, ChevronIcon, CloseIcon, FolderIcon, HomeIcon, InfoIcon, LayersIcon, MenuIcon, PlusIcon} from "./Icons";
-import LanguageSwitch from "./LanguageSwitch";
 import {useLocale} from "./LocaleProvider";
 import SiteSearch from "./SiteSearch";
-import ThemeToggle from "./ThemeToggle";
 import "./site-shell.css";
 
 export interface Crumb {label: string; href?: string}
@@ -71,7 +69,6 @@ export default function Shell({children, crumbs, intro}: {children: ReactNode; c
                         onClick={() => { menu.current?.showModal(); setMenuOpen(true); }}><MenuIcon/></button>
                 </nav>
             </header>
-            <div className="site-corner-tools"><ThemeToggle/><LanguageSwitch/></div>
             <dialog className="site-menu" id="site-menu" ref={menu} aria-labelledby="site-menu-title"
                 onClick={event => { if (event.target === event.currentTarget) closeMenu(); }}
                 onClose={() => { setMenuOpen(false); menuToggle.current?.focus(); }}>

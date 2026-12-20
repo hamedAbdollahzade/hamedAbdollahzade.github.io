@@ -1,3 +1,6 @@
+import Soundtrack from "./Soundtrack";
+import ThemeToggle from "./ThemeToggle";
+import LanguageSwitch from "./LanguageSwitch";
 import ClickSound from "./ClickSound";
 import type {ReactNode} from "react";
 import {DIR} from "@/lib/locale";
@@ -39,6 +42,7 @@ export default function RootDocument({locale, children}: {locale: Locale; childr
             <ChatWidget/>
             <RevealInit/>
             <ClickSound/>
+            <div className="site-corner-tools"><ThemeToggle/><LanguageSwitch/><Soundtrack/></div>
         </LocaleProvider>
         </body>
         </html>
