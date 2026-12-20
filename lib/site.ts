@@ -4,7 +4,7 @@ import {OG_LOCALE, localePath} from "./locale";
 import type {Locale} from "./locale";
 
 export const SITE = "https://webino-dev.ir";
-export const OG_IMAGE = `${SITE}/assets/images/og-image.jpg`;
+export const OG_IMAGE = `${SITE}/assets/images/og-midnight.jpg`;
 export const AUTHOR = "حامد عبداله زاده";
 export const AUTHOR_EN = "Hamed Abdollahzade";
 /** Spellings people search for; used in keywords and structured data. */
