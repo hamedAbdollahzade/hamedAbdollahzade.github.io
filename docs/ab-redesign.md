@@ -7,7 +7,7 @@ A review branch, not a production deployment. The existing bilingual Next.js sta
 - Short dismissible boot scene; first visit per tab, omitted for deep links/reduced motion.
 - Original lightweight WebP art as an always-available fallback. Desktop loads a Three.js scene with a textured actor, 3D parallax, weighted head/palm surface deformation, ambient particles, eye/palm glows, and pointer/hover/focus responses. The actor is **render-based 2.5D**, not a skeletal, fully rigged 3D character yet. Mobile, limited WebGL, paused or reduced-motion modes remain usable, with motion minimized.
 - Service anchors are restored; a featured Zhin Collection project uses the existing desktop/mobile project screenshots and mock device frames. Existing projects and localized service routes remain.
-- The hero palm is an actual accessible link to the request section. Existing theme toggle, language switch, chat, soundtrack and navigation remain.
+- The hero palm is an actual accessible link to the request section. Language switch, chat, soundtrack and navigation remain; phase 4 fixes the site to one dark palette.
 
 ## Verification
 `npm ci`, `npm run typecheck`, `npm run build`. Review `/`, `/en/`, mobile layout, intro, desktop WebGL, cursor response, pause, reduced-motion fallback, services, featured project navigation and project request anchor.
@@ -24,3 +24,9 @@ A professionally rigged GLB, based on the approved closed-mask design, can repla
 ## Phase 3 — persistent viewport
 - A single fixed AB stage is mounted beside the homepage shell and survives every native scroll step, from hero through services, projects, request, process, learning, team, FAQ, contact and footer. Only the foreground content and scroll-driven state change. No second actor/canvas is mounted for service chapters.
 - Desktop content stays in an independently scrolling left column; mobile uses a top pinned, lightweight robot background while foreground cards scroll through the lower viewport. Pointer and scroll tracking, progress label, glass replay, soundtrack and pause controls remain available. No scroll locking or forced navigation.
+
+## Phase 4: layout refinement
+
+- One midnight/cyan palette on both locales and every route; old light-mode preferences no longer affect the site or HTML resume. The PDF remains print-friendly.
+- Desktop uses an opaque square right-hand navigation rail, with a broader content column, flat sections and a single permanent responsive AB scene. The full hero retains its large actor while subsequent chapters leave room for wide project cards and forms. Mobile keeps the reachable compact bottom dock.
+- Project grid is the default; optional 3D carousel remains.

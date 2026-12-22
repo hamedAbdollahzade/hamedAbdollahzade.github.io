@@ -20,7 +20,7 @@ export const viewport: Viewport = {
     width: "device-width",
     initialScale: 1,
     viewportFit: "cover",
-    themeColor: "#100b0d",
+    themeColor: "#06111a",
 };
 
 export default function PersianRootLayout({children}: {children: ReactNode}) {

@@ -1,5 +1,4 @@
 import Soundtrack from "./Soundtrack";
-import ThemeToggle from "./ThemeToggle";
 import LanguageSwitch from "./LanguageSwitch";
 import ClickSound from "./ClickSound";
 import type {ReactNode} from "react";
@@ -10,15 +9,11 @@ import {LocaleProvider} from "./LocaleProvider";
 import RevealInit from "./RevealInit";
 import {UI} from "@/lib/ui";
 
-/* Apply the saved theme before the first paint. */
+/* Webino has one fixed, dark brand palette. */
 const BOOT_SCRIPT = `(function () {
     var html = document.documentElement;
     html.classList.add("js");
-    try {
-        html.dataset.theme = localStorage.getItem("webino-theme") === "light" ? "light" : "dark";
-    } catch (error) {
-        html.dataset.theme = "dark";
-    }
+    html.dataset.theme = "dark";
 })();`;
 
 const PRELOAD: Record<Locale, string[]> = {
@@ -42,7 +37,7 @@ export default function RootDocument({locale, children}: {locale: Locale; childr
             <ChatWidget/>
             <RevealInit/>
             <ClickSound/>
-            <div className="site-corner-tools"><ThemeToggle/><LanguageSwitch/><Soundtrack/></div>
+            <div className="site-corner-tools"><LanguageSwitch/><Soundtrack/></div>
         </LocaleProvider>
         </body>
         </html>

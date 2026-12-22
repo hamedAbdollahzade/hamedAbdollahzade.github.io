@@ -334,37 +334,7 @@ a.contact-card:hover { background: var(--card-3); }
     .reveal-ready:not(.is-in):not(:focus-within) { opacity: 0; translate: 0 22px; }
 }
 
-:root[data-theme="light"] {
-    color-scheme: light;
-    --bg: #f4f4f5;
-    --bg-2: #ececee;
-    --card: #ffffff;
-    --card-2: #f4f4f5;
-    --card-3: #e7e7ea;
-    --card-4: #d9d9de;
-    --line: rgba(10, 10, 11, .1);
-    --line-strong: rgba(10, 10, 11, .2);
-    --ink: #0a0a0b;
-    --ink-soft: #3f3f46;
-    --muted: #52525b;
-    --muted-2: #71717a;
-    --primary: #0a0a0b;
-    --primary-dark: #27272a;
-    --on-primary: #ffffff;
-    --soft: rgba(10, 10, 11, .06);
-    --soft-hover: rgba(10, 10, 11, .1);
-    --strong: #0a0a0b;
-    --on-strong: #ffffff;
-    --panel: #ffffff;
-    --g-cta: radial-gradient(ellipse 80% 120% at 50% 0%, #ffffff 0%, #f1f1f3 60%, #e4e4e8 100%);
-    --g-chat: linear-gradient(160deg, #f1f1f3 0%, #ffffff 70%);
-    --g-media: linear-gradient(135deg, #ececee, #dedee3);
-    --g-gallery: linear-gradient(160deg, #f1f1f3, #e4e4e8);
-    --shadow: 0 1px 2px rgba(10, 10, 11, .05), 0 12px 32px rgba(10, 10, 11, .07);
-}
-:root[data-theme="light"] .chat-panel, :root[data-theme="light"] .chat-fab { box-shadow: 0 16px 50px rgba(10, 10, 11, .22), 0 0 0 1px var(--line-strong); }
-:root[data-theme="light"] .chat-input { background: var(--card-2); }
-:root[data-theme="light"] .msg--bot { background: var(--card-3); }
+
 
 /* ---------- Header buttons: language and theme ---------- */
 .icon-btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-width: 42px; height: 42px; padding: 0; border: 1px solid var(--line); border-radius: 14px; background: var(--soft); color: var(--strong); cursor: pointer; text-decoration: none; font-size: 14px; font-weight: 700; transition: background .2s; }
@@ -470,79 +440,28 @@ a.contact-card:hover { background: var(--card-3); }
 
 
 
-/* ---------- Site palette and shared components ---------- */
-:root, :root[data-theme="light"] {
-    --webino-orange: #ff3908;
-    color-scheme: light;
-    --bg: #fcebd7;
-    --bg-2: #f6e0c8;
-    --card: #ffffff;
-    --card-2: #ffffff;
-    --card-3: #fff2e3;
-    --card-4: #e5ceba;
-    --line: rgba(22, 22, 29, .08);
-    --line-strong: rgba(22, 22, 29, .16);
-    --ink: #090805;
-    --ink-soft: #302d29;
-    --muted: #57514b;
-    --muted-2: #605850;
-    --brand: #b52c04;
-    --brand-dark: #902100;
-    --on-brand: #fff;
-    --brand-soft: rgba(181, 44, 4, .1);
-    --mint: #b52c04;
-    --mint-soft: #ffdfc9;
-    --lav-soft: #fae3cd;
-    --peach-soft: #f1efeb;
-    --sky-soft: #fae3cd;
-    --accent: var(--brand);
-    --accent-soft: var(--brand-soft);
-    --primary: #b52c04; --primary-dark: #902100; --on-primary: #ffffff;
-    --strong: #181818; --on-strong: #ffffff;
-    --soft: rgba(0, 0, 0, .12); --soft-hover: rgba(0, 0, 0, .2);
-    --panel: #ffffff;
-    --footer-bg: #f6e0c8;
-    --g-chat: linear-gradient(160deg, #f6e0c8 0%, #ffffff 70%);
-    --shadow: 0 1px 2px rgba(22, 22, 29, .04), 0 8px 20px rgba(0, 0, 0, .045);
-    --shadow-lg: 0 2px 4px rgba(22, 22, 29, .04), 0 18px 38px rgba(0, 0, 0, .13);
-    --radius: 22px;
-    --radius-sm: 12px;
-    --radius-card: 18px;
-    --topbar-h: 70px;
-}
-:root[data-theme="dark"] {
+/* ---------- Webino: permanent midnight / cyan brand palette ---------- */
+:root, :root[data-theme="dark"] {
     color-scheme: dark;
-    --bg: #100f0d;
-    --bg-2: #181715;
-    --card: #201e1b;
-    --card-2: #292623;
-    --card-3: #34302c;
-    --card-4: #423e38;
-    --line: rgba(255, 255, 255, .08);
-    --line-strong: rgba(255, 255, 255, .16);
-    --ink: #fff2e5;
-    --ink-soft: #ead7c9;
-    --muted: #cbb1a0;
-    --muted-2: #bfa391;
-    --brand: #ff8859;
-    --brand-dark: #ffb28c;
-    --on-brand: #100f0d;
-    --primary: #f0eee7;
-    --primary-dark: #ff8859;
-    --on-primary: #181715;
-    --brand-soft: rgba(255, 136, 89, .16);
-    --mint: #ff8859;
-    --mint-soft: rgba(255, 136, 89, .12);
-    --lav-soft: rgba(255, 136, 89, .12);
-    --peach-soft: rgba(255, 170, 90, .1);
-    --sky-soft: rgba(255, 136, 89, .1);
-    --strong: #ffffff; --on-strong: #191919;
-    --soft: rgba(255, 255, 255, .06); --soft-hover: rgba(255, 255, 255, .1);
-    --panel: #201e1b;
-    --footer-bg: #100f0d;
-    --g-chat: linear-gradient(160deg, #34302c 0%, #201e1b 70%);
-    --shadow: 0 1px 0 rgba(255, 255, 255, .03) inset, 0 10px 30px rgba(0, 0, 0, .3);
-    --shadow-lg: 0 20px 50px rgba(0, 0, 0, .45);
+    --webino-orange: #78eef5;
+    --bg: #06111a; --bg-2: #09141e; --card: #0d202b;
+    --card-2: #142c39; --card-3: #173441; --card-4: #294653;
+    --line: #80d2e32a; --line-strong: #80d2e34a;
+    --ink: #ecf7fb; --ink-soft: #d3e5ed; --muted: #a3bfc9; --muted-2: #8badb8;
+    --brand: #78eef5; --brand-dark: #a8f9ff; --on-brand: #05151b; --brand-soft: #6deafa19;
+    --mint: #78eef5; --mint-soft: #6deafa19; --lav-soft: #6deafa19;
+    --peach-soft: #89d3ff18; --sky-soft: #6deafa19;
+    --accent: var(--brand); --accent-soft: var(--brand-soft);
+    --primary: #78eef5; --primary-dark: #a8f9ff; --on-primary: #05151b;
+    --strong: #ecf7fb; --on-strong: #06111a;
+    --soft: #9cdeef12; --soft-hover: #9cdeef20;
+    --panel: #0d202b; --footer-bg: #09141e;
+    --g-chat: linear-gradient(160deg, #173441, #0d202b 70%);
+    --g-cta: radial-gradient(ellipse at 68% 32%,#173441,#0d202b 58%,#06111a);
+    --g-media: linear-gradient(135deg,#142c39,#173441); --g-gallery: linear-gradient(160deg,#142c39,#0d202b);
+    --shadow: 0 1px 0 #ffffff08 inset, 0 10px 30px #0005;
+    --shadow-lg: 0 20px 50px #0007;
+    --radius: 22px; --radius-sm: 12px; --radius-card: 18px; --topbar-h: 70px;
 }
 
 body { background: var(--bg); color: var(--ink); }
@@ -732,9 +651,9 @@ body { background: var(--bg); color: var(--ink); }
     --scroll-thumb: #4a332a;
 }
 :root[data-theme="dark"] {
-    --glass-edge: #fff1df29;
-    --glass-shadow: inset 0 1px 0 #fff1df12, 0 5px 16px #0003;
-    --scroll-thumb: #796055;
+    --glass-edge: #80d2e343;
+    --glass-shadow: inset 0 1px 0 #80d2e318, 0 5px 16px #0003;
+    --scroll-thumb: #385e6f;
 }
 * { scrollbar-width: thin; scrollbar-color: var(--scroll-thumb) transparent; }
 @supports not (scrollbar-width: thin) {
@@ -766,3 +685,7 @@ body { background: var(--bg); color: var(--ink); }
         translate: none;
     }
 }
+
+/* Decorative fixed scenes must not create horizontal page scrolling. */
+html, body {max-width:100%;overflow-x:clip;}
+.site-shell {max-width:100%;overflow-x:clip;}

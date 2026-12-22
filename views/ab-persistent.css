@@ -75,9 +75,64 @@
 .site-shell[data-ab-experience=true] .landing-request-layout{grid-template-columns:minmax(0,1fr);gap:22px}
 .site-shell[data-ab-experience=true] .request-motion{min-height:0;aspect-ratio:1.55;border-color:#70dce748;background:radial-gradient(ellipse at 68% 34%,#164b57,#102a37 52%,#091925 82%)}
 .site-shell[data-ab-experience=true] .section-guide-copy{background:#102b3add;border-color:#6bcbd838}
-:root[data-theme=light] .site-shell[data-ab-experience=true] .site-main>.content{--card:#f5fbfc;--card-2:#edf7f9;--card-3:#daeef2;--panel:#f8fcfd;--ink:#0c2632;--ink-soft:#263e49;--muted:#325762;--muted-2:#486773;--line:#0b283032;--line-strong:#0b28304a;--brand:#067b88;--brand-dark:#065b67;--on-brand:#fff;--landing-surface:#edf6f7}
-:root[data-theme=light] .site-shell[data-ab-experience=true] .site-main>.content :is(.ab-scroll-story,.landing-projects,.landing-contact,.landing-faq,.landing-proof,.landing-request){color:#eaf8fc}
-:root[data-theme=light] .site-shell[data-ab-experience=true] .site-main>.content .ab-scroll-story{--brand:#78eef5;--ink:#ecf7fb;--muted:#a3bfc9}
-:root[data-theme=light] .site-shell[data-ab-experience=true] .site-main>.content .landing-projects .landing-section-head{color:#eaf8fc}:root[data-theme=light] .site-shell[data-ab-experience=true] .site-main>.content .landing-projects .landing-section-head p{color:#aac9d4}
-:root[data-theme=light] .site-shell[data-ab-experience=true] .site-main>.content .landing-contact,:root[data-theme=light] .site-shell[data-ab-experience=true] .site-main>.content .landing-proof,:root[data-theme=light] .site-shell[data-ab-experience=true] .site-main>.content .landing-faq,:root[data-theme=light] .site-shell[data-ab-experience=true] .site-main>.content .landing-request{color:var(--ink)}
 @media (max-width:800px){.site-shell[data-ab-experience=true] .ab-persistent-stage,.site-shell[data-ab-experience=true] .ab-persistent-stage[data-hero=true]{top:clamp(170px,30svh,280px)}.site-shell[data-ab-experience=true] .landing-request .request-motion{aspect-ratio:1.55}}
+
+/* The second act gives real project content room to breathe. The same AB scene
+   smoothly shifts right, remaining in the viewport for every section. */
+@media (min-width:1001px) {
+ .site-shell[data-ab-experience=true] {--ab-content-width:min(68vw,1160px);--ab-content-margin:clamp(28px,4.2vw,80px)}
+ .site-shell[data-ab-experience=true] .site-main>.content,.site-shell[data-ab-experience=true] .site-footer {width:var(--ab-content-width);margin-left:var(--ab-content-margin);margin-right:auto;}
+ .site-shell[data-ab-experience=true] .site-main>.content {gap:clamp(52px,7vw,100px);}
+ .site-shell[data-ab-experience=true] .ab-persistent-stage {width:clamp(520px,54vw,1000px);right:clamp(-130px,-8vw,-54px);max-width:calc(100vw - 90px);transition:width .65s cubic-bezier(.22,.7,.25,1),right .65s cubic-bezier(.22,.7,.25,1),filter .25s;}
+ .site-shell[data-ab-experience=true] .ab-persistent-stage[data-hero=true] {width:clamp(670px,77vw,1280px);right:clamp(-100px,-5vw,-18px);}
+ .site-shell[data-ab-experience=true] .ab-persistent-stage:not([data-hero=true]) .ab-viewport-chapter {right:29%;top:5%;}
+ .site-shell[data-ab-experience=true] .ab-persistent-stage:not([data-hero=true]) .ab-motion-toggle {right:24%;}
+ .site-shell[data-ab-experience=true] .ab-persistent-stage:not([data-hero=true]) .ab-palm {left:72%;}
+ .site-shell[data-ab-experience=true]::after {display:none;}
+ .site-shell[data-ab-experience=true] .site-main>.content>section:not(.ab-scroll-story) {min-height:0;padding-block:clamp(30px,5vh,66px);}
+ .site-shell[data-ab-experience=true] .ab-story-card {max-width:760px;background:linear-gradient(125deg,#102b3af7,#071925f7);box-shadow:none;backdrop-filter:none;}
+ .site-shell[data-ab-experience=true] .ab-story-card p {max-width:66ch;}
+ .site-shell[data-ab-experience=true] .ab-featured-project {grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(18px,3vw,42px);}
+ .site-shell[data-ab-experience=true] .ab-featured-copy h3 {font-size:clamp(2rem,4vw,3.8rem);}
+ .site-shell[data-ab-experience=true] .ab-device-visual {margin:0;}
+ .site-shell[data-ab-experience=true] .landing-projects .grid--cards,.site-shell[data-ab-experience=true] .grid--cards {grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));}
+ .site-shell[data-ab-experience=true] .landing-bleed {background:transparent;border:0;border-radius:0;padding-inline:0;}
+ .site-shell[data-ab-experience=true] .landing-bleed>.landing-wrap {width:100%;margin-inline:0;max-width:none;}
+ .site-shell[data-ab-experience=true] .landing-contact.cta-card {grid-template-columns:minmax(0,1fr);background:transparent;border:0;border-radius:0;box-shadow:none;padding-inline:0;}
+ .site-shell[data-ab-experience=true] .landing-contact .studio-card {margin-inline:0;}
+ .site-shell[data-ab-experience=true] .landing-proof {border:0;background:#0d202b;}
+ .site-shell[data-ab-experience=true] .site-footer {background:transparent;border:0;}
+ .site-shell[data-ab-experience=true] .landing-request-layout {grid-template-columns:minmax(0,1fr);gap:0;}
+ .site-shell[data-ab-experience=true] .landing-request .request-motion {display:none;}
+ .site-shell[data-ab-experience=true] .landing-request .brief {max-width:100%;padding:clamp(18px,3vw,32px);}
+ .site-shell[data-ab-experience=true] .section-guide-copy {background:transparent;box-shadow:none;border:0;padding-inline:0;}
+}
+@media (min-width:801px) and (max-width:1000px) {
+ .site-shell[data-ab-experience=true] .site-main>.content,.site-shell[data-ab-experience=true] .site-footer {width:calc(100% - 48px);margin-inline:auto;}
+ .site-shell[data-ab-experience=true] .ab-persistent-stage {width:min(72vw,620px);right:50%;top:31svh;translate:50% -50%;z-index:4;mask-image:linear-gradient(#000 84%,transparent 100%);}
+ .site-shell[data-ab-experience=true] .creative-cover.ab-hero {padding-top:46svh;min-height:100svh;}
+ .site-shell[data-ab-experience=true] .ab-grid {min-height:0;}.site-shell[data-ab-experience=true] .ab-copy {width:100%;}
+ .site-shell[data-ab-experience=true] .site-main>.content>section:not(.ab-scroll-story),.site-shell[data-ab-experience=true] .ab-story-header {padding-top:38svh;}
+ .site-shell[data-ab-experience=true] .ab-story-chapter {min-height:78svh;align-items:flex-end;}
+}
+@media (prefers-reduced-motion:reduce) {.site-shell[data-ab-experience=true] .ab-persistent-stage {transition:none!important;}}
+
+@media (min-width:1001px) {
+ .site-shell[data-ab-experience=true] .creative-cover.ab-hero nav {display:none;}
+ .site-shell[data-ab-experience=true] .site-dock,.site-shell[data-ab-experience=true][data-cover] .site-dock {inset:50% 20px auto auto;transform:translateY(-50%);}
+ .site-shell[data-ab-experience=true] .site-dock nav,.site-shell[data-ab-experience=true][data-cover] .site-dock nav {background:none;border:0;box-shadow:none;padding:0;backdrop-filter:none;}
+ .site-shell[data-ab-experience=true][data-cover] .site-dock a {display:grid;}
+ .site-shell[data-ab-experience=true] .site-dock .site-dock-item {width:clamp(38px,6.65vh,52px);height:clamp(38px,6.65vh,52px);}
+ body:has(.site-shell[data-ab-experience=true]) .site-corner-tools,body:has(.site-shell[data-ab-experience=true][data-cover]) .site-corner-tools {top:18px;left:auto;right:20px;}
+ body:has(.site-shell[data-ab-experience=true][data-cover]) .site-corner-tools .icon-btn {background:#102633;border:1px solid #335968;backdrop-filter:none;color:#ecf7fb;}
+ body:has(.site-shell[data-ab-experience=true][data-cover]) .site-corner-tools .soundtrack {position:static;width:44px;color:#78eef5;justify-content:center;}
+ body:has(.site-shell[data-ab-experience=true][data-cover]) .soundtrack::after {display:none;}
+ body:has(.site-shell[data-ab-experience=true]) .chat-fab,body:has(.site-shell[data-ab-experience=true][data-cover]) .chat-fab {left:auto;right:20px;bottom:20px;border-radius:8px;}
+}
+
+@media (min-width:1001px) {
+ .site-shell[data-ab-experience=true] .ab-persistent-stage:not([data-hero=true]) .ab-tracking {left:34%;bottom:8%;}
+}
+@media (min-width:801px) and (max-width:1000px) {
+ .site-shell[data-ab-experience=true] .site-main>.content>* {scroll-margin-top:38svh;}
+}

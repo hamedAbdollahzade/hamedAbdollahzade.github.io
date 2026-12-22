@@ -19,12 +19,12 @@
     align-items: center;
     gap: clamp(2px, 1vw, 9px);
     padding: 5px;
-    border: 1px solid #e8bc9252;
+    border: 1px solid #80d2e343;
     border-radius: 22px;
-    background: #090805b8;
+    background: #091925e8;
     backdrop-filter: blur(18px) saturate(150%);
-    color: #fff1df;
-    box-shadow: 0 10px 32px #1c100c55;
+    color: #ecf7fb;
+    box-shadow: 0 10px 32px #0006;
     pointer-events: auto;
 }
 
@@ -43,10 +43,10 @@
 }
 .site-dock-item { position: relative; }
 .site-dock-item svg, .site-menu svg { width: 21px; height: 21px; }
-.site-dock-item:is(:hover, :focus-visible, [aria-current]) { background: #fff1df20; }
-.site-dock-item:focus-visible { outline-color: #ff8859; }
-.site-dock-request { background: #ff6739; color: #090805; }
-.site-dock-request:is(:hover, :focus-visible, [aria-current]) { background: #ff986d; }
+.site-dock-item:is(:hover, :focus-visible, [aria-current]) { background: #ecf7fb20; }
+.site-dock-item:focus-visible { outline-color: #78eef5; }
+.site-dock-request { background: #78eef5; color: #06111a; }
+.site-dock-request:is(:hover, :focus-visible, [aria-current]) { background: #a8f9ff; }
 .site-dock-item::after {
     position: absolute;
     inset-block-end: calc(100% + 13px);
@@ -54,8 +54,8 @@
     transform: translateX(-50%);
     padding: 5px 10px;
     border-radius: 8px;
-    background: #090805;
-    color: #fff1df;
+    background: #06111a;
+    color: #ecf7fb;
     font-size: .75rem;
     white-space: nowrap;
     pointer-events: none;
@@ -77,13 +77,13 @@
     min-height: 44px;
     padding: 0;
     border-radius: 14px;
-    border-color: #e8bc9252;
-    background: #090805b8;
-    color: #fff1df;
+    border-color: #80d2e343;
+    background: #091925e8;
+    color: #ecf7fb;
     backdrop-filter: blur(18px) saturate(150%);
 }
-.site-corner-tools .icon-btn:hover { background: #352b25e6; }
-.site-corner-tools .icon-btn:focus-visible { outline-color: #ff8859; }
+.site-corner-tools .icon-btn:hover { background: #173441; }
+.site-corner-tools .icon-btn:focus-visible { outline-color: #78eef5; }
 .site-corner-tools .icon-btn--text span { display: none; }
 .site-shell:not([data-landing="true"]) .content { padding-block-start: max(72px, calc(60px + env(safe-area-inset-top))); }
 .site-menu-trigger:hover { background: var(--brand-soft); }
@@ -195,3 +195,19 @@
 .studio-search-results p { padding: 9px 12px; }
 
 html:has(.site-menu[open]) { overflow: hidden; }
+
+
+/* Desktop navigation belongs beside AB, not in a floating dock over the content. */
+@media (min-width:1001px) {
+    .site-shell {padding-block-end: 30px;}
+    .site-dock {inset: 50% 20px auto auto; width: auto; transform: translateY(-50%);}
+    .site-dock nav {flex-direction:column; gap:9px; padding:0; border:0; background:none; box-shadow:none; backdrop-filter:none; border-radius:0;}
+    .site-dock .site-dock-item {width:52px;height:52px;border-radius:8px;background:#102633;border:1px solid #335968;box-shadow:none;color:#d9f6fc;}
+    .site-dock .site-dock-item:is(:hover,:focus-visible,[aria-current]) {background:#214350;border-color:#78eef5;color:#ecf7fb;}
+    .site-dock .site-dock-request {background:#78eef5;border-color:#78eef5;color:#05151b;}
+    .site-dock .site-dock-request:is(:hover,:focus-visible,[aria-current]) {background:#a8f9ff;color:#05151b;}
+    .site-dock-item::after {inset:50% calc(100% + 10px) auto auto;transform:translateY(-50%);background:#102633;border:1px solid #335968;}
+    .site-corner-tools {top:18px;left:auto;right:20px;}
+    .site-corner-tools .icon-btn {border-radius:8px;background:#102633;backdrop-filter:none;border-color:#335968;}
+    .site-shell:not([data-ab-experience]) .content {width:min(calc(100% - 120px),var(--site-width));margin-left:auto;margin-right:max(88px,calc((100% - var(--site-width))/2));}
+}

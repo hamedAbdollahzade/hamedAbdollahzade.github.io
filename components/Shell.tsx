@@ -7,7 +7,7 @@ import type {ReactNode} from "react";
 import {getBrand, getDevelopers, getProjects, getServices} from "@/data/localized";
 import {PROJECT_REQUEST_PATH, localePath, parsePath} from "@/lib/locale";
 import Footer from "./Footer";
-import {BookIcon, ChevronIcon, CloseIcon, FolderIcon, HomeIcon, InfoIcon, LayersIcon, MenuIcon, PlusIcon} from "./Icons";
+import {BookIcon, ChevronIcon, CloseIcon, FolderIcon, HomeIcon, InfoIcon, LayersIcon, MailIcon, MenuIcon, PlusIcon} from "./Icons";
 import {useLocale} from "./LocaleProvider";
 import SiteSearch from "./SiteSearch";
 import "./site-shell.css";
@@ -27,12 +27,12 @@ export default function Shell({children, crumbs, intro, background}: {children: 
 
     useEffect(() => { menu.current?.close(); }, [pathname]);
 
-    const links = [
+    const links: {Icon?: typeof HomeIcon; label: string; href: string; active: boolean}[] = [
         {Icon: LayersIcon, label: t.nav.services, href: "/#services", active: path.startsWith("/services/")},
         {Icon: FolderIcon, label: t.nav.projects, href: "/#projects", active: path.startsWith("/projects/")},
         {Icon: BookIcon, label: t.nav.learn, href: "/blog/", active: path.startsWith("/blog/")},
         {Icon: InfoIcon, label: t.nav.about, href: "/about/", active: path === "/about/"},
-        {label: t.contactUs, href: "/#contact", active: false},
+        {Icon: MailIcon, label: t.contactUs, href: "/#contact", active: false},
     ];
     const extraLinks = [
         {label: t.nav.developers, href: "/developers/", active: path.startsWith("/developers/")},

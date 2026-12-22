@@ -9,7 +9,7 @@ import "./project-showcase.css";
 export default function ProjectShowcase({locale, children}: {locale: Locale; children: ReactNode}) {
     const fa = locale === "fa";
     const cards = Children.toArray(children);
-    const [showThreeDimensional, setShowThreeDimensional] = useState(true);
+    const [showThreeDimensional, setShowThreeDimensional] = useState(false);
     const carousel = showThreeDimensional && cards.length > 1;
     const reducedMotion = useReducedMotion();
     const [paused, setPaused] = useState(false);
