@@ -1,13 +1,18 @@
 <!DOCTYPE html>
-<html lang="fa" dir="rtl" data-theme="light">
+<html lang="fa" dir="rtl" data-theme="dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>رزومه حامد عبداله زاده (Hamed Abdollahzade) | توسعه‌دهنده فول‌استک</title>
   <meta name="description" content="رزومه حامد عبداله زاده؛ توسعه‌دهنده فول‌استک با تجربه React، Next.js، Node.js، NestJS، TypeScript، پنل‌های CRM/ERP، رابط دستگاه‌های وندینگ (ESP32)، PWA و فروشگاه‌های آنلاین با Three.js." />
   <link rel="canonical" href="https://webino-dev.ir/resume.html" />
-  <meta name="theme-color" content="#ffffff" />
+  <meta name="theme-color" content="#100b0d" />
   <link rel="icon" href="/assets/icons/webino.png" type="image/png" />
+  <script>
+    try {
+      if (localStorage.getItem("webino-theme") === "light") document.documentElement.dataset.theme = "light";
+    } catch {}
+  </script>
 
   <link rel="preload" href="/fonts/vazirmatn-arabic-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="stylesheet" href="/fonts/site-fonts.css" />
@@ -15,7 +20,7 @@
 
   <style>
     /* Light, high-contrast theme for reading and printing */
-    html[data-theme="light"] {
+    html {
       --color-bg: #ffffff;
       --color-surface: #ffffff;
       --color-card: #f6f7fb;
@@ -27,6 +32,21 @@
     }
     html[data-theme="light"] body { background: #ffffff; }
     html[data-theme="light"] .resume { box-shadow: 0 10px 40px rgba(31, 41, 100, 0.08); }
+
+    @media screen {
+      html[data-theme="dark"] {
+        --color-bg: #100b0d;
+        --color-surface: #1c1115;
+        --color-card: #2d1a20;
+        --color-text: #fff3f5;
+        --color-muted: #cbb2b8;
+        --color-accent: #ff717c;
+        --color-border: #ffeaf029;
+        --gradient-primary: linear-gradient(135deg, #c7122c, #960d23);
+      }
+      html[data-theme="dark"] body { background: var(--color-bg); }
+      html[data-theme="dark"] .resume { box-shadow: 0 10px 40px #0005; }
+    }
 
     * {
       box-sizing: border-box;

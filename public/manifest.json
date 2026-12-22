@@ -8,8 +8,8 @@
   "orientation": "portrait-primary",
   "lang": "fa",
   "dir": "rtl",
-  "background_color": "#0a0a0b",
-  "theme_color": "#0a0a0b",
+  "background_color": "#100b0d",
+  "theme_color": "#100b0d",
   "icons": [
     {
       "src": "/assets/icons/webino.png",

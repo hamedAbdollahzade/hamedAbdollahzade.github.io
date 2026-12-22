@@ -15,9 +15,9 @@ const BOOT_SCRIPT = `(function () {
     var html = document.documentElement;
     html.classList.add("js");
     try {
-        html.dataset.theme = localStorage.getItem("webino-theme") === "dark" ? "dark" : "light";
+        html.dataset.theme = localStorage.getItem("webino-theme") === "light" ? "light" : "dark";
     } catch (error) {
-        html.dataset.theme = "light";
+        html.dataset.theme = "dark";
     }
 })();`;
 
@@ -29,7 +29,7 @@ const PRELOAD: Record<Locale, string[]> = {
 /** The <html> document shared by both languages' root layouts. */
 export default function RootDocument({locale, children}: {locale: Locale; children: ReactNode}) {
     return (
-        <html lang={locale} dir={DIR[locale]} data-theme="light" suppressHydrationWarning>
+        <html lang={locale} dir={DIR[locale]} data-theme="dark" suppressHydrationWarning>
         <head>
             {PRELOAD[locale].map((f) => <link key={f} rel="preload" href={`/fonts/${f}`} as="font" type="font/woff2" crossOrigin=""/>)}
             <link rel="stylesheet" href="/fonts/site-fonts.css"/>
