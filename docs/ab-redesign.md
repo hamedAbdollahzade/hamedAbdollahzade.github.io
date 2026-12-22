@@ -41,3 +41,7 @@ A professionally rigged GLB, based on the approved closed-mask design, can repla
 ## Phase 6: mobile scroll
 
 - Phone widths keep AB in the hero; the robot scrolls away with the first section. A compact, accessible AB avatar appears in the upper corner after leaving the hero, and returns to the top when tapped. The big pinned desktop actor is unchanged. Mobile sections no longer reserve vertical space for a pinned robot.
+
+## Phase 7: mobile dock
+
+- Five equal navigation slots on mobile. Home and services, centered project request, projects and menu; secondary links remain in the hamburger dialog. Desktop navigation is unchanged.

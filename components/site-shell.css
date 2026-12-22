@@ -211,3 +211,18 @@ html:has(.site-menu[open]) { overflow: hidden; }
     .site-corner-tools .icon-btn {border-radius:8px;background:#102633;backdrop-filter:none;border-color:#335968;}
     .site-shell:not([data-ab-experience]) .content {width:min(calc(100% - 120px),var(--site-width));margin-left:auto;margin-right:max(88px,calc((100% - var(--site-width))/2));}
 }
+
+/* Mobile dock: five equally spaced slots, project request always in the exact center.
+   The remaining destinations stay accessible in the existing hamburger dialog. */
+@media (max-width:800px) {
+    .site-shell:not([data-cover]) .site-dock nav {display:grid;grid-template-columns:repeat(5,minmax(0,1fr));align-items:center;justify-items:center;gap:0;box-sizing:border-box;width:min(340px,calc(100vw - 24px));padding:5px;border-radius:20px;}
+    .site-shell:not([data-cover]) .site-dock [data-dock-kind="secondary"] {display:none;}
+    .site-shell:not([data-cover]) .site-dock [data-dock-kind="home"] {order:1;}
+    .site-shell:not([data-cover]) .site-dock [data-dock-kind="services"] {order:2;}
+    .site-shell:not([data-cover]) .site-dock [data-dock-kind="request"] {order:3;}
+    .site-shell:not([data-cover]) .site-dock [data-dock-kind="projects"] {order:4;}
+    .site-shell:not([data-cover]) .site-dock [data-dock-kind="menu"] {order:5;}
+    .site-shell:not([data-cover]) .site-dock .site-dock-item {width:44px;height:44px;border-radius:12px;}
+    .site-shell:not([data-cover]) .site-dock .site-dock-request {width:50px;height:50px;border-radius:14px;}
+    .site-shell:not([data-cover]) .site-dock .site-dock-request svg {width:25px;height:25px;}
+}

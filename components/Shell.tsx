@@ -61,7 +61,7 @@ export default function Shell({children, crumbs, intro, background}: {children: 
     }, [intro]);
 
     const dockLinks = links.flatMap(({Icon, label, href, active}) => Icon ? [
-        <Link className="site-dock-item" href={to(href)} key={href} aria-label={label}
+        <Link className="site-dock-item" data-dock-kind={href === "/#services" ? "services" : href === "/#projects" ? "projects" : "secondary"} href={to(href)} key={href} aria-label={label}
             aria-current={active ? "page" : undefined}><Icon/></Link>,
     ] : []);
 
@@ -70,13 +70,13 @@ export default function Shell({children, crumbs, intro, background}: {children: 
             {background && <><div className="ab-fixed-atmosphere" aria-hidden="true"/>{background}</>}
             <header className="site-dock">
                 <nav aria-label={t.mainNav}>
-                    <Link className="site-dock-item" href={intro ? "#intro" : to("/")} aria-label={t.homeLabel}
+                    <Link className="site-dock-item" data-dock-kind="home" href={intro ? "#intro" : to("/")} aria-label={t.homeLabel}
                         aria-current={path === "/" ? "page" : undefined}><HomeIcon/></Link>
                     {dockLinks.slice(0, 2)}
-                    <Link className="site-dock-item site-dock-request" href={to(PROJECT_REQUEST_PATH)}
+                    <Link className="site-dock-item site-dock-request" data-dock-kind="request" href={to(PROJECT_REQUEST_PATH)}
                         aria-label={t.requestShort}><PlusIcon/></Link>
                     {dockLinks.slice(2)}
-                    <button className="site-dock-item" type="button" ref={menuToggle}
+                    <button className="site-dock-item" data-dock-kind="menu" type="button" ref={menuToggle}
                         aria-label={t.openMenu} aria-controls="site-menu" aria-expanded={menuOpen}
                         onClick={() => { menu.current?.showModal(); setMenuOpen(true); }}><MenuIcon/></button>
                 </nav>
