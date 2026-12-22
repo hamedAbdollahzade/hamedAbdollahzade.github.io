@@ -6,6 +6,7 @@ import Link from "next/link";
 import JsonLd from "@/components/JsonLd";
 import Avatar from "@/components/Avatar";
 import LandingHero from "@/components/LandingHero";
+import Playground from "@/components/playground/Playground";
 import AbScrollStory from "@/components/AbScrollStory";
 import AbRobotStage from "@/components/AbRobotStage";
 import "./ab-persistent.css";
@@ -89,6 +90,8 @@ export default function HomeView({locale}: {locale: Locale}) {
             <JsonLd data={{"@context": "https://schema.org", "@type": "FAQPage", mainEntity: faq.map(([q, a]) => ({"@type": "Question", name: q, acceptedAnswer: {"@type": "Answer", text: a}}))}}/>
 
             <AbScrollStory locale={locale} services={services.map(({slug,title,short})=>({slug,title,short}))}/>
+
+            <Playground locale={locale}/>
 
             <section className="section landing-projects" id="projects" aria-labelledby="projects-title" data-reveal>
                 <span className="landing-anchor" id="showcase" aria-hidden="true"/>

@@ -1,0 +1,12 @@
+.lab-features { min-width: 0; border: 0; padding: 0; margin: 0; }
+.lab-features legend { font-weight: 800; margin-bottom: 8px; }
+.lab-features p { font-size: .9rem; color: var(--muted); margin-bottom: 12px; }
+.lab-features > div { display: flex; flex-wrap: wrap; gap: 8px; }
+.lab-features button {
+    display: inline-flex; align-items: center; gap: 7px; background: var(--card-2);
+    color: var(--ink); border: 1px solid var(--line-strong); border-radius: 12px;
+    min-height: 44px; padding: 7px 12px; font: inherit; font-size: .83rem; cursor: pointer;
+}
+.lab-features button span { color: var(--brand); font-size: 1rem; }
+.lab-features button:is(:hover,[aria-pressed=true]) { border-color: var(--brand); color: var(--brand); background: var(--brand-soft); }
+.brief details:has(.lab-features) summary { cursor:pointer; padding-block:8px; font-weight:700; }

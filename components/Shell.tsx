@@ -35,6 +35,7 @@ export default function Shell({children, crumbs, intro, background}: {children: 
         {Icon: MailIcon, label: t.contactUs, href: "/#contact", active: false},
     ];
     const extraLinks = [
+        {label: fa ? "دموی تعاملی" : "Interactive demo", href: "/#playground", active: false},
         {label: t.nav.developers, href: "/developers/", active: path.startsWith("/developers/")},
     ];
     const searchEntries = [

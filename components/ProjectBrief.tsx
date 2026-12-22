@@ -1,10 +1,12 @@
 "use client";
 
 import {useState, useRef, type FormEvent} from "react";
+import {FeaturePicker, useFeatures} from "./playground/Features";
 import {briefSteps} from "@/data/projectBrief";
 import {waLink} from "@/lib/site";
 
 export default function ProjectBrief({embedded = false}: {embedded?: boolean}) {
+    const selected = useFeatures();
     const StepHeading = embedded ? "h3" : "h2";
     const [index, setIndex] = useState(0);
     const [answers, setAnswers] = useState<Record<string, string>>({});
@@ -27,7 +29,9 @@ export default function ProjectBrief({embedded = false}: {embedded?: boolean}) {
         setIndex(next);
         requestAnimationFrame(() => { heading.current?.focus({preventScroll: true}); heading.current?.scrollIntoView({block: "start"}); });
     };
-    const message = ["فرم اطلاعات پروژه طراحی وب‌سایت", ...briefSteps.flatMap(group => {
+    const message = ["فرم اطلاعات پروژه طراحی وب‌سایت",
+        ...(selected.length ? ["", "امکانات انتخابی", ...selected.map(item => "• " + item.fa)] : []),
+        ...briefSteps.flatMap(group => {
         const lines = group.fields.flatMap(({label}) => {
             const value = answers[label]?.trim();
             return value ? [`${label}: ${value}`] : [];
@@ -48,6 +52,9 @@ export default function ProjectBrief({embedded = false}: {embedded?: boolean}) {
         <p>مرحلهٔ {(index + 1).toLocaleString("fa")} از {(briefSteps.length + 1).toLocaleString("fa")}</p>
         <progress aria-label="پیشرفت تکمیل فرم" value={index + 1} max={briefSteps.length + 1}/>
         <StepHeading ref={heading} tabIndex={-1}>{review ? "مرور پیام" : step.title}</StepHeading>
+        {!review && <details open={selected.length > 0} key={`features-${index}`}><summary>امکانات پروژه ({selected.length.toLocaleString("fa")})</summary>
+            <FeaturePicker locale="fa" compact/>
+        </details>}
         {review ? <>
             <p>در واتساپ متن پیام آماده است. برای سایر پیام‌رسان‌ها، متن را کپی کنید و در گفت‌وگو بچسبانید و ارسال کنید.</p>
             <textarea aria-label="متن پیام پروژه" readOnly rows={12} value={message}/>
