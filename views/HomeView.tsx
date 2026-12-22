@@ -89,6 +89,12 @@ export default function HomeView({locale}: {locale: Locale}) {
             <JsonLd data={graph(locale)}/>
             <JsonLd data={{"@context": "https://schema.org", "@type": "FAQPage", mainEntity: faq.map(([q, a]) => ({"@type": "Question", name: q, acceptedAnswer: {"@type": "Answer", text: a}}))}}/>
 
+            <section className="section ab-services" id="services" aria-labelledby="ab-services-title" data-reveal>
+                <div className="ab-section-eyebrow" dir="ltr">01 / THE STUDIO <span>●</span></div>
+                <div className="landing-section-head"><div><h2 id="ab-services-title">{fa ? "از ایده تا تجربهٔ دیجیتال" : "From an idea to an experience"}</h2><p>{fa ? "تخصص‌های وبینو برای ساخت محصولات دیجیتال کاربردی و متمایز." : "Webino’s services for useful, distinctive digital products."}</p></div></div>
+                <div className="ab-services-grid">{services.map((service,i)=><Link className="ab-service-card" href={to(`/services/${service.slug}/`)} key={service.slug}><span className="ab-service-index" dir="ltr">0{number.format(i+1)} / <span>↗</span></span><h3>{service.title}</h3><p>{service.short}</p><span className="ab-service-more">{fa?"جزئیات خدمات":"Explore service"} {t.arrow}</span></Link>)}</div>
+            </section>
+
             <section className="section landing-projects" id="projects" aria-labelledby="projects-title" data-reveal>
                 <span className="landing-anchor" id="showcase" aria-hidden="true"/>
                 <div className="landing-section-head">
@@ -97,6 +103,10 @@ export default function HomeView({locale}: {locale: Locale}) {
                         <p>{t.home.projectsDesc}</p>
                     </div>
                 </div>
+                <Link className="ab-featured-project" href={to("/projects/zhincollection/")} aria-label={fa?"مشاهدهٔ نمونه‌کار ژین کالکشن":"View Zhin Collection project"}>
+                    <div className="ab-featured-copy"><div className="ab-section-eyebrow" dir="ltr">02 / SELECTED WORK</div><h3 dir="ltr">ZHIN<br/>COLLECTION<span>.</span></h3><p>{fa?"تجربهٔ فروشگاهی هماهنگ در دسکتاپ و موبایل":"A cohesive storefront across desktop and mobile."}</p><span>{fa?"مشاهدهٔ پروژه":"View case study"} ↗</span></div>
+                    <div className="ab-device-visual" aria-hidden="true"><div className="ab-device-desktop"><Image src="/assets/images/zhincollection/home.webp" alt="" width={1440} height={960}/><i/></div><div className="ab-device-phone"><Image src="/assets/images/zhincollection/mobile-home.webp" alt="" width={390} height={844}/></div></div>
+                </Link>
                 <ProjectShowcase locale={locale}>
                     {projects.map((project) => <ProjectCard key={project.slug} project={project} locale={locale}/>)}
                 </ProjectShowcase>

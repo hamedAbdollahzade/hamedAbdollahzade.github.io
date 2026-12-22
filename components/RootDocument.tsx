@@ -15,7 +15,8 @@ const BOOT_SCRIPT = `(function () {
     var html = document.documentElement;
     html.classList.add("js");
     try {
-        html.dataset.theme = localStorage.getItem("webino-theme") === "dark" ? "dark" : "light";
+        var saved = localStorage.getItem("webino-theme");
+        html.dataset.theme = saved === "dark" || saved === "light" ? saved : ((location.pathname === "/" || location.pathname === "/en/") ? "dark" : "light");
     } catch (error) {
         html.dataset.theme = "light";
     }

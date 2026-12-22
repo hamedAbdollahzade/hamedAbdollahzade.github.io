@@ -1,11 +1,6 @@
 import Image from "next/image";
 import type {Locale} from "@/lib/locale";
 
-const poses = {
-    present: {width: 294, height: 560},
-    laptop: {width: 241, height: 560},
-};
-
 const guides = {
     process: {
         pose: "laptop",
@@ -25,11 +20,11 @@ export default function SectionGuide({section, locale}: {section: keyof typeof g
     return (
         <figure className="section-guide" data-pose={pose}>
             <figcaption className="section-guide-copy">
-                <strong>{locale === "fa" ? "حامد" : "Hamed"}</strong>
+                <strong>{locale === "fa" ? "حامد AB" : "Hamed AB"}</strong>
                 <p>{message}</p>
             </figcaption>
-            <Image className="section-guide-character" src={`/assets/images/hamed-comic-${pose}.webp`}
-                alt="" {...poses[pose]}/>
+            <Image className="section-guide-character" src="/assets/images/ab/ab-hero.webp"
+                alt="" width={1536} height={1024}/>
         </figure>
     );
 }
