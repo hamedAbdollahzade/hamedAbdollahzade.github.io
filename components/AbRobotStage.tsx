@@ -69,7 +69,7 @@ export default function AbRobotStage({locale}:{locale:Locale}) {
     },[playImpact]);
     useEffect(()=>{manualPause.current=paused;motion.current.paused=paused||reduced;const shell=root.current?.closest(".site-shell");shell?.toggleAttribute("data-ab-paused",paused||reduced);if(paused||reduced){motion.current.x=motion.current.y=0;root.current?.style.setProperty("--look-x","0");root.current?.style.setProperty("--look-y","0");root.current?.removeAttribute("data-impact");setImpact(0);setMode("idle");}runtime.current?.wake();},[paused,reduced]);
     function engage(value:boolean){motion.current.engaged=value;runtime.current?.wake();root.current?.toggleAttribute("data-engaged",value);}
-    return <div ref={root} className="ab-stage ab-persistent-stage" data-paused={paused||reduced?"true":undefined} data-chapter={chapter.index+1} data-hero={chapter.hero?"true":undefined}>
+    return <><div ref={root} className="ab-stage ab-persistent-stage" data-paused={paused||reduced?"true":undefined} data-chapter={chapter.index+1} data-hero={chapter.hero?"true":undefined}>
         <div className="ab-stage-orbit" aria-hidden="true"/><div className="ab-ambient-light" aria-hidden="true"/>
         <div className="ab-art" aria-hidden="true">
             <img className="ab-art-fallback" src={ART} width={1536} height={1024} fetchPriority="high" alt=""/>
@@ -83,5 +83,5 @@ export default function AbRobotStage({locale}:{locale:Locale}) {
         <div className="ab-tracking" aria-hidden="true" data-tracking={mode!=="idle"?"true":undefined}><i/>{impact&&chapter.hero?"GLASS CONTACT":mode==="pointer"?"POINTER TRACKING":mode==="scroll"?"SCROLL TRACKING":"AB / STANDBY"}</div>
         <div className="ab-viewport-chapter" aria-hidden="true"><span>{String(chapter.index+1).padStart(2,"0")} / {String(chapter.count).padStart(2,"0")}</span><b>{chapter.label}</b></div>
         {!reduced&&<button className="ab-motion-toggle" type="button" aria-pressed={paused} onClick={()=>setPaused(v=>!v)}>{paused?(fa?"فعال‌کردن حرکت":"Play motion"):(fa?"توقف حرکت":"Pause motion")}</button>}
-    </div>;
+    </div><a className="ab-mobile-badge" href="#intro" aria-label={fa?"بازگشت به ابتدای سایت و ربات AB":"Back to the top and AB"} title={fa?"بازگشت به ابتدا":"Back to top"}><span aria-hidden="true"/></a></>;
 }

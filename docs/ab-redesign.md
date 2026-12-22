@@ -37,3 +37,7 @@ A professionally rigged GLB, based on the approved closed-mask design, can repla
 - `/project-request/` and `/en/project-request/` are standalone shareable form routes. The legacy `/project-brief/` URL still works; old home anchors redirect. Form submission remains user-controlled via their chosen messenger.
 - Contact has four square actions, a taller map with navigation options, and unified footer. Process cards and code playground adapt to small widths.
 - AB uses matching original, closed-fist windup and forward-strike keyframes. Glass cracks appear at the actual strike point across the viewport; it is decorative, reversible, and respects reduced-motion.
+
+## Phase 6: mobile scroll
+
+- Phone widths keep AB in the hero; the robot scrolls away with the first section. A compact, accessible AB avatar appears in the upper corner after leaving the hero, and returns to the top when tapped. The big pinned desktop actor is unchanged. Mobile sections no longer reserve vertical space for a pinned robot.

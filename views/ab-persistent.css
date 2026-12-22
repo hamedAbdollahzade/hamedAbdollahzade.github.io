@@ -147,3 +147,24 @@
 @media(max-width:800px){.site-shell[data-ab-experience=true] .ab-services-compact .ab-story-header{padding-top:clamp(180px,30svh,260px);}.site-shell[data-ab-experience=true] .ab-services-compact{padding-bottom:18px;}.ab-service-tile{min-height:174px;gap:6px;}.ab-service-icon{width:34px;height:34px;}.ab-service-icon svg{width:19px;height:19px;}.ab-service-links a{font-size:.72rem;gap:4px;}.site-shell[data-ab-experience=true] .landing-process .steps{grid-template-columns:minmax(0,1fr);}.site-shell[data-ab-experience=true] .contact-section{padding-inline:0!important;}.site-shell[data-ab-experience=true] .site-footer{padding-inline:0!important;}}
 @media (min-width:801px) and (max-width:1000px){.site-shell[data-ab-experience=true] .ab-services-compact .ab-story-header{padding-top:38svh;}}
 .ab-services-compact:lang(fa) .ab-services-tiles{direction:rtl;text-align:right;}
+
+/* Phone layout: AB belongs to the opening scene, not the content sections.
+   After leaving that scene, a small tap-to-top AB icon preserves the identity. */
+.ab-mobile-badge{display:none;}
+@media (max-width:800px){
+ .site-shell[data-ab-experience=true] .ab-persistent-stage,.site-shell[data-ab-experience=true] .ab-persistent-stage[data-hero=true]{position:absolute;top:clamp(170px,30svh,280px);}
+ .site-shell[data-ab-experience=true] .site-main>.content{gap:clamp(28px,6vw,46px);padding-top:16px;padding-bottom:38px;}
+ .site-shell[data-ab-experience=true] .site-main>.content>*{scroll-margin-top:68px;}
+ .site-shell[data-ab-experience=true] .site-main>.content>section:not(.ab-scroll-story){min-height:0;padding-top:clamp(16px,4vw,24px);}
+ .site-shell[data-ab-experience=true] .ab-services-compact .ab-story-header{padding-top:0;}
+ .site-shell[data-ab-experience=true] .site-main>.content>.landing-contact{background:none;padding-bottom:16px;}
+ .site-shell[data-ab-experience=true] .site-main>.content>.landing-proof,.site-shell[data-ab-experience=true] .site-main>.content>.landing-faq{background:#0d202b;}
+ .site-shell[data-ab-experience=true] .site-footer{padding-top:20px;margin-top:12px;background:none;}
+ .site-shell[data-ab-experience=true]::after{display:none;}
+ .ab-mobile-badge{position:fixed;display:grid;place-items:center;top:calc(12px + env(safe-area-inset-top));right:calc(12px + env(safe-area-inset-right));width:45px;height:45px;z-index:82;border-radius:12px;background:#0d202b;border:1px solid #335968;box-shadow:0 6px 20px #0005;text-decoration:none;overflow:hidden;opacity:0;visibility:hidden;pointer-events:none;transform:translateY(-5px) scale(.93);transition:opacity .22s,transform .22s,visibility .22s;}
+ .ab-mobile-badge span{display:block;width:100%;height:100%;background-image:url('/assets/images/ab/ab-hero.webp');background-repeat:no-repeat;background-size:310% auto;background-position:49% 11%;}
+ .site-shell[data-ab-section]:not([data-ab-section=intro]) .ab-mobile-badge{opacity:1;visibility:visible;pointer-events:auto;transform:none;}
+ .ab-mobile-badge:focus-visible {outline:2px solid #78eef5;outline-offset:3px;}
+ body:has(.ab-boot[data-active=true]) .ab-mobile-badge{visibility:hidden!important;pointer-events:none!important;}
+}
+@media(prefers-reduced-motion:reduce){.ab-mobile-badge{transition:none!important;}}
