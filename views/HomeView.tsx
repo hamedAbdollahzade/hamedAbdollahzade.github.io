@@ -1,11 +1,9 @@
-import OfficeMap from "@/components/OfficeMap";
+import ContactSection from "@/components/ContactSection";
 import CodeLab from "@/components/CodeLab";
 import MotionIntro from "@/components/MotionIntro";
 import Image from "next/image";
 import Link from "next/link";
-import {PhoneIcon, WhatsAppIcon} from "@/components/Icons";
 import JsonLd from "@/components/JsonLd";
-import OpenChat from "@/components/OpenChat";
 import Avatar from "@/components/Avatar";
 import LandingHero from "@/components/LandingHero";
 import AbScrollStory from "@/components/AbScrollStory";
@@ -13,14 +11,12 @@ import AbRobotStage from "@/components/AbRobotStage";
 import "./ab-persistent.css";
 import ProjectCard from "@/components/ProjectCard";
 import ProjectShowcase from "@/components/ProjectShowcase";
-import ProjectRequestSection from "@/components/ProjectRequestSection";
-import SectionGuide from "@/components/SectionGuide";
 import Shell from "@/components/Shell";
 import {getBrand, getCourseCopy, getCourses, getDevelopers, getFaq, getProcess, getProjects, getServices} from "@/data/localized";
 import {getPosts} from "@/lib/blog";
 import {PROJECT_REQUEST_PATH, localePath} from "@/lib/locale";
 import type {Locale} from "@/lib/locale";
-import {AUTHOR, AUTHOR_EN, AUTHOR_NAMES, AUTHOR_URL, OG_IMAGE, SITE, photoAlt, photoObject, summarize, waLink} from "@/lib/site";
+import {AUTHOR, AUTHOR_EN, AUTHOR_NAMES, AUTHOR_URL, OG_IMAGE, SITE, photoAlt, photoObject, summarize} from "@/lib/site";
 import {UI} from "@/lib/ui";
 import "./landing.css";
 
@@ -113,8 +109,6 @@ export default function HomeView({locale}: {locale: Locale}) {
 
             <CodeLab fa={fa}/>
 
-            <ProjectRequestSection locale={locale}/>
-
             <section className="landing-proof" aria-labelledby="proof-title" data-reveal>
                 <div className="landing-section-head landing-section-head--center">
                     <h2 id="proof-title">{fa ? "وبینو در یک نگاه" : "Webino at a glance"}</h2>
@@ -131,7 +125,6 @@ export default function HomeView({locale}: {locale: Locale}) {
                     </div>
                     <Link className="btn landing-primary" href={to(PROJECT_REQUEST_PATH)}>{t.requestShort}</Link>
                 </div>
-                <SectionGuide section="process" locale={locale}/>
                 <ol className="steps">
                     {process.map(([title, text], i) => (
                         <li className="step" id={`process-step-${i + 1}`} key={title}><span className="step-num" aria-hidden="true">{number.format(i + 1)}</span><div><h3>{title}</h3><p>{text}</p></div></li>
@@ -189,26 +182,7 @@ export default function HomeView({locale}: {locale: Locale}) {
                 </div>
             </section>
 
-            <section className="cta-card landing-contact" id="contact" aria-labelledby="contact-title" data-reveal>
-                <div className="cta-text">
-                    <h2 id="contact-title">{t.home.ctaTitle}</h2>
-                    <p>{t.home.ctaText}</p>
-                    <div className="studio-card" dir="ltr">
-                        <strong>Webino<span>.</span> Dev</strong>
-                        <a href={`mailto:${brand.email}`}>{brand.email}</a>
-                        <a href={`tel:${brand.phone}`}>{brand.phone}</a>
-                        <a href={SAME_AS[1]}>LinkedIn ↗</a>
-                    </div>
-                    <div className="btn-row">
-                        <Link className="btn landing-primary" href={to(PROJECT_REQUEST_PATH)}>{t.requestShort}<span aria-hidden="true">{t.arrow}</span></Link>
-                        <OpenChat className="btn btn--ghost">{t.home.startChat}</OpenChat>
-                        <a className="btn btn--ghost" href={waLink(t.chat.defaultWa)} target="_blank" rel="noopener noreferrer"><WhatsAppIcon/>{t.footer.whatsapp}</a>
-                        <a className="btn btn--lg btn--ghost" href={`tel:${brand.phone}`}><PhoneIcon/>{t.home.callPhone}</a>
-                    </div>
-                </div>
-                <SectionGuide section="contact" locale={locale}/>
-                <OfficeMap fa={fa}/>
-            </section>
+            <ContactSection locale={locale}/>
         </Shell>
     );
 }

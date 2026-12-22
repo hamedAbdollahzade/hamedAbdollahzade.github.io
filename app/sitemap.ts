@@ -25,6 +25,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
         bilingual("/", 1, now, [AUTHOR_PHOTO, OG_IMAGE]),
         ...SERVICES.map((s) => bilingual(`/services/${s.slug}/`, 0.9, now)),
         bilingual("/about/", 0.8, now),
+        bilingual("/project-request/", 0.8, now),
         bilingual("/developers/", 0.8, now),
         ...DEVELOPERS.map((d) => bilingual(`/developers/${d.slug}/`, 0.7, now, d.photo ? [`${SITE}/${d.photo}`] : undefined)),
         bilingual("/blog/", 0.8, now),
@@ -37,7 +38,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     return [
         ...pages,
         ...englishPages,
-        {url: `${SITE}/project-brief/`, lastModified: now, priority: 0.7},
         ...getPosts().map((p) => ({url: `${SITE}/blog/${p.slug}/`, lastModified: new Date(p.date), priority: 0.7})),
         {url: `${SITE}/resume.html`, lastModified: now, priority: 0.6},
     ];

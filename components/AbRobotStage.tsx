@@ -1,12 +1,16 @@
 "use client";
 
 import {useCallback,useEffect,useRef,useState} from "react";
+import {createPortal} from "react-dom";
 import type {Locale} from "@/lib/locale";
 import type {AbMotion,mountAbScene} from "./animations/abScene";
 import AbGlassImpact from "./AbGlassImpact";
 
 const ART="/assets/images/ab/ab-hero.webp";
-const SECTION_LABELS:Record<string,string>={intro:"BOOT / INTRO",projects:"SELECTED WORK","code-lab":"CODE LAB","project-request":"START A PROJECT",process:"THE PROCESS",learn:"LEARN",developers:"THE TEAM",faq:"FAQ",contact:"CONTACT"};
+const WINDUP="/assets/images/ab/ab-fist-windup.webp";
+const STRIKE="/assets/images/ab/ab-fist-strike.webp";
+const PUNCH_MS=3250;
+const SECTION_LABELS:Record<string,string>={intro:"BOOT / INTRO",services:"SERVICES",projects:"SELECTED WORK","code-lab":"CODE LAB","project-request":"START A PROJECT",process:"THE PROCESS",learn:"LEARN",developers:"THE TEAM",faq:"FAQ",contact:"CONTACT"};
 type Chapter={index:number;label:string;hero:boolean;count:number};
 export default function AbRobotStage({locale}:{locale:Locale}) {
     const fa=locale==="fa";
@@ -16,6 +20,8 @@ export default function AbRobotStage({locale}:{locale:Locale}) {
     const [paused,setPaused]=useState(false),[reduced,setReduced]=useState(false),[impact,setImpact]=useState(0),[mode,setMode]=useState<"idle"|"pointer"|"scroll">("idle");
     const [chapter,setChapter]=useState<Chapter>({index:0,label:"BOOT / INTRO",hero:true,count:1});
     const manualPause=useRef(false),impactTimer=useRef(0),trackTimer=useRef(0);
+    const [impactPoint,setImpactPoint]=useState({x:.8,y:.53});
+    const impactSequence=useRef(0);
     const playImpact=useCallback(()=>{
         if(matchMedia("(prefers-reduced-motion: reduce)").matches||manualPause.current)return;
         motion.current.impactAt=performance.now();runtime.current?.wake();setImpact(n=>n+1);root.current?.setAttribute("data-impact","true");
@@ -25,7 +31,7 @@ export default function AbRobotStage({locale}:{locale:Locale}) {
         const el=root.current,host=canvas.current,shell=el?.closest<HTMLElement>(".site-shell");if(!el||!host||!shell)return;
         const media=matchMedia("(prefers-reduced-motion: reduce)"),desktop=matchMedia("(pointer:fine) and (min-width: 860px)");
         const story=shell.querySelector<HTMLElement>(".ab-scroll-story");if(story)story.dataset.enhanced="true";
-        const chapters=Array.from(shell.querySelectorAll<HTMLElement>(".ab-hero, [data-ab-chapter], .site-main .content > section:not(#services), .site-main .content > .landing-proof, .site-footer"));
+        const chapters=Array.from(shell.querySelectorAll<HTMLElement>(".ab-hero, [data-ab-chapter], .site-main .content > section, .site-main .content > .landing-proof, .site-footer"));
         const uniq=[...new Set(chapters)];
         let cancelled=false,loading=false,loadTimer=0,frame=0,lastScroll=window.scrollY,active=-1;
         const clamp=(n:number)=>Math.max(0,Math.min(1,n));
@@ -69,8 +75,9 @@ export default function AbRobotStage({locale}:{locale:Locale}) {
             <img className="ab-art-fallback" src={ART} width={1536} height={1024} fetchPriority="high" alt=""/>
             <div className="ab-webgl" ref={canvas}/>
         </div>
-        <div key={impact} className="ab-glass-layer">{chapter.hero&&impact!==0&&<AbGlassImpact/>}</div>
-        {!reduced&&chapter.hero&&<button className="ab-palm" type="button" aria-label={fa?"اجرای ضربه دست AB به شیشه":"Replay AB’s glass impact"} disabled={paused} onClick={playImpact} onPointerEnter={()=>engage(true)} onPointerLeave={()=>engage(false)} onFocus={()=>engage(true)} onBlur={()=>engage(false)}>
+        <div key={impact} className="ab-punch-layer" aria-hidden="true"><img className="ab-punch-windup" src={WINDUP} width={1536} height={1024} alt=""/><img className="ab-punch-strike" src={STRIKE} width={1536} height={1024} alt=""/></div>
+        {chapter.hero&&impact!==0&&typeof document!=="undefined"&&createPortal(<div key={impact} className="ab-glass-screen"><AbGlassImpact point={impactPoint}/></div>,document.body)}
+        {!reduced&&chapter.hero&&<button className="ab-palm" type="button" aria-label={fa?"اجرای ضربه دست AB به شیشه":"Replay AB’s glass impact"} disabled={paused||impact!==0} onClick={playImpact} onPointerEnter={()=>engage(true)} onPointerLeave={()=>engage(false)} onFocus={()=>engage(true)} onBlur={()=>engage(false)}>
             <span className="ab-palm-dot" aria-hidden="true"/><span className="ab-palm-label">{fa?"لمس شیشه":"TOUCH GLASS"}</span>
         </button>}
         <div className="ab-tracking" aria-hidden="true" data-tracking={mode!=="idle"?"true":undefined}><i/>{impact&&chapter.hero?"GLASS CONTACT":mode==="pointer"?"POINTER TRACKING":mode==="scroll"?"SCROLL TRACKING":"AB / STANDBY"}</div>

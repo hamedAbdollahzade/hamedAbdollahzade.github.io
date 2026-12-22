@@ -1,6 +1,7 @@
 "use client";
 
 import {useRef, useState} from "react";
+import {CompassIcon} from "./Icons";
 import "./office-map.css";
 
 // OpenStreetMap way 89147426, Kian Center 1.
@@ -24,18 +25,8 @@ export default function OfficeMap({fa}: {fa:boolean}) {
         [fa ? "سایر برنامه‌های اندروید" : "Other Android apps", `geo:${coords}?q=${coords}(Kian%20Center%201)`],
     ];
     return <section className="office" id="location" aria-labelledby="office-title">
-        <div className="office-view">
-            <iframe src={map} loading="lazy" title={address} tabIndex={-1} aria-hidden="true"/>
-            <button type="button" className="office-open" aria-haspopup="dialog"
-                onClick={()=>dialog.current?.showModal()}><span>{directions} ↗</span></button>
-            <a className="office-credit" href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">© OpenStreetMap contributors</a>
-        </div>
-        <div className="office-info">
-            <h2 id="office-title">{title}</h2>
-            <address>{address}</address>
-            <button className="btn landing-primary" type="button" aria-haspopup="dialog"
-                onClick={()=>dialog.current?.showModal()}>{directions} ↗</button>
-        </div>
+        <div className="office-info"><div><h2 id="office-title">{title}</h2><address>{address}</address></div><button className="office-directions" type="button" aria-haspopup="dialog" onClick={()=>dialog.current?.showModal()}><CompassIcon/>{directions}<span aria-hidden="true">↗</span></button></div>
+        <div className="office-view"><iframe src={map} loading="lazy" title={address} tabIndex={-1} aria-hidden="true"/><a className="office-credit" href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">© OpenStreetMap contributors</a></div>
         <dialog ref={dialog} className="office-dialog" aria-labelledby="office-choose"
             onClose={()=>setCopied(false)} onClick={e=>{if(e.target===e.currentTarget) dialog.current?.close();}}>
             <div>

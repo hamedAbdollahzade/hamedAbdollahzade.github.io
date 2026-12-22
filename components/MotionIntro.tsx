@@ -20,16 +20,10 @@ export default function MotionIntro(){
         return()=>{window.clearTimeout(timer);controller.abort();media.removeEventListener("change",motionChanged);delete el.dataset.active;};
     },[]);
     return <div ref={ref} className="ab-boot" aria-hidden="true">
-        <div className="ab-boot-glass"/>
-        <div className="ab-boot-closeup" aria-hidden="true">
-            <div className="ab-boot-photo-frame">
-                <img src="/assets/images/ab/ab-hero.webp" width={1536} height={1024} alt="" fetchPriority="high"/>
-                <svg className="ab-boot-eyelids" viewBox="0 0 1536 1024" preserveAspectRatio="none" role="presentation">
-                    <defs><filter id="ab-lid-soft" x="-45%" y="-50%" width="190%" height="200%"><feGaussianBlur stdDeviation="5"/></filter></defs>
-                    <g className="ab-boot-eye-lid" filter="url(#ab-lid-soft)"><ellipse cx="659" cy="324" rx="48" ry="23" fill="#070e14"/><ellipse cx="839" cy="323" rx="48" ry="23" fill="#070e14"/></g>
-                </svg>
-            </div>
-        </div>
-        <div className="ab-boot-unit"><span className="ab-boot-code">AB / 01 <i/> ONLINE</span><strong>webino<span>.</span></strong><small>HAMED AB / SYSTEM READY</small><span className="ab-boot-progress"/></div>
+        <svg className="ab-boot-eyes" viewBox="0 0 1000 260" role="presentation">
+            <defs><linearGradient id="ab-eye-light" x1="0" y1="0" x2="0" y2="1"><stop stopColor="#b8ffff"/><stop offset=".38" stopColor="#4ef2ff"/><stop offset="1" stopColor="#00d7ed"/></linearGradient><filter id="ab-eye-glow" x="-45%" y="-120%" width="190%" height="340%"><feGaussianBlur stdDeviation="14"/></filter></defs>
+            <g className="ab-boot-eye"><path className="ab-eye-halo" d="M95 92 C156 98 230 114 306 140 Q343 152 365 182 C283 178 203 164 150 139 Q114 123 95 92Z"/><path className="ab-eye-core" d="M95 92 C156 98 230 114 306 140 Q343 152 365 182 C283 178 203 164 150 139 Q114 123 95 92Z"/></g>
+            <g transform="translate(1000 0) scale(-1 1)"><g className="ab-boot-eye"><path className="ab-eye-halo" d="M95 92 C156 98 230 114 306 140 Q343 152 365 182 C283 178 203 164 150 139 Q114 123 95 92Z"/><path className="ab-eye-core" d="M95 92 C156 98 230 114 306 140 Q343 152 365 182 C283 178 203 164 150 139 Q114 123 95 92Z"/></g></g>
+        </svg>
     </div>;
 }

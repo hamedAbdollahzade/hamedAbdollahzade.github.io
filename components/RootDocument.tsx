@@ -14,6 +14,9 @@ const BOOT_SCRIPT = `(function () {
     var html = document.documentElement;
     html.classList.add("js");
     html.dataset.theme = "dark";
+    if ((location.pathname === "/" || location.pathname === "/en/") && location.hash === "#project-request") {
+        location.replace(location.pathname === "/en/" ? "/en/project-request/" : "/project-request/");
+    }
 })();`;
 
 const PRELOAD: Record<Locale, string[]> = {

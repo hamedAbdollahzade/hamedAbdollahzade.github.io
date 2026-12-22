@@ -17,7 +17,7 @@ export function localePath(locale: Locale, path: string): string {
 }
 
 export const PROJECT_REQUEST_ID = "project-request";
-export const PROJECT_REQUEST_PATH = `/#${PROJECT_REQUEST_ID}`;
+export const PROJECT_REQUEST_PATH = "/project-request/";
 
 /** Splits a pathname into its locale and the locale-free path ("/en/about/" -> en, "/about/"). */
 export function parsePath(pathname: string): {locale: Locale; path: string} {
@@ -29,7 +29,7 @@ export function parsePath(pathname: string): {locale: Locale; path: string} {
 }
 
 /** Paths that exist in both languages (articles exist only in Persian). */
-const TRANSLATED = [/^\/$/, /^\/about\/$/, /^\/developers\/$/, /^\/developers\/[^/]+\/$/, /^\/services\/[^/]+\/$/, /^\/projects\/[^/]+\/$/, /^\/blog\/$/];
+const TRANSLATED = [/^\/$/, /^\/project-request\/$/, /^\/about\/$/, /^\/developers\/$/, /^\/developers\/[^/]+\/$/, /^\/services\/[^/]+\/$/, /^\/projects\/[^/]+\/$/, /^\/blog\/$/];
 
 /** The equivalent page in the other language; articles fall back to the tutorials index, other pages to the home page. */
 export function switchLocalePath(pathname: string, target: Locale): string {

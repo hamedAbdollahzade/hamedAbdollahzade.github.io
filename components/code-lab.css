@@ -15,3 +15,4 @@
 @media(max-width:500px){.lab-bar button{padding:9px 6px;}.lab-panel textarea{font-size:13px;}}
 .section.code-lab {gap:0; grid-template-columns:minmax(0,1fr);}
 .code-lab .landing-section-head {margin-bottom:var(--space-6);}
+@media(max-width:600px){.lab-panel{height:auto;grid-template-columns:minmax(0,1fr)!important;grid-template-rows:220px 240px;}.lab-divider{display:none;}.lab-panel textarea,.lab-panel iframe{height:100%;}}

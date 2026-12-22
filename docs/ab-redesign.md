@@ -30,3 +30,10 @@ A professionally rigged GLB, based on the approved closed-mask design, can repla
 - One midnight/cyan palette on both locales and every route; old light-mode preferences no longer affect the site or HTML resume. The PDF remains print-friendly.
 - Desktop uses an opaque square right-hand navigation rail, with a broader content column, flat sections and a single permanent responsive AB scene. The full hero retains its large actor while subsequent chapters leave room for wide project cards and forms. Mobile keeps the reachable compact bottom dock.
 - Project grid is the default; optional 3D carousel remains.
+
+## Phase 5: compact services, contact and request page
+
+- Four service categories in a responsive 2×2 grid; all five original service detail pages remain reachable. No full-height slide per service.
+- `/project-request/` and `/en/project-request/` are standalone shareable form routes. The legacy `/project-brief/` URL still works; old home anchors redirect. Form submission remains user-controlled via their chosen messenger.
+- Contact has four square actions, a taller map with navigation options, and unified footer. Process cards and code playground adapt to small widths.
+- AB uses matching original, closed-fist windup and forward-strike keyframes. Glass cracks appear at the actual strike point across the viewport; it is decorative, reversible, and respects reduced-motion.

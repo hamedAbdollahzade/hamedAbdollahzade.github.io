@@ -1,27 +1,13 @@
-/* The actual approved AB mask fills the viewport, rather than a separate cartoon eye graphic. */
-.ab-boot{display:none;position:fixed;inset:0;width:100%;height:100%;z-index:500;pointer-events:none;background:#02070c;color:#e8f4fa;place-items:center;overflow:hidden}
-.ab-boot[data-active=true]{display:grid;animation:ab-boot-out 3.1s ease-in-out both}
-.ab-boot-glass{position:absolute;inset:0;background:#02070c;pointer-events:none}
-.ab-boot-closeup{position:absolute;inset:0;overflow:hidden;isolation:isolate;pointer-events:none}
-.ab-boot-closeup::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 43%,transparent 34%,#02070c72 69%,#02070cf5 100%),linear-gradient(0deg,#02070c 0%,#02070c40 22%,transparent 43%,transparent 80%,#02070c77 100%);pointer-events:none}
-.ab-boot-photo-frame{position:absolute;width:clamp(2400px,342vw,6500px);aspect-ratio:3/2;left:50%;top:43%;transform:translate(-48.7%,-31.6%);filter:contrast(1.035);animation:ab-boot-camera 3.1s ease-out both;transform-origin:48.7% 31.6%}
-.ab-boot-photo-frame>img{display:block;width:100%;height:100%;max-width:none;object-fit:contain;filter:brightness(.92)}
-.ab-boot-eyelids{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
-.ab-boot-eye-lid{animation:ab-mask-blink 2.85s cubic-bezier(.33,.04,.45,1) both}
-.ab-boot-unit{position:absolute;bottom:clamp(8%,12vh,16%);display:grid;justify-items:center;gap:10px;direction:ltr;font-family:CoverInter,Arial,sans-serif;animation:ab-boot-in .42s .42s both;text-align:center;z-index:2;text-shadow:0 2px 14px #000b}
-.ab-boot-unit strong{font-size:clamp(38px,6vw,78px);line-height:1;font-weight:850;letter-spacing:-.08em}
-.ab-boot-unit strong span{color:#61edf9}
-.ab-boot-unit small,.ab-boot-code{color:#b4d2da;letter-spacing:.22em;font-size:10px}
-.ab-boot-code{display:flex;align-items:center;gap:8px;font-size:9px;color:#7ce6f4}.ab-boot-code i{width:5px;height:5px;background:#67efff;border-radius:50%;box-shadow:0 0 10px #67efff}
-.ab-boot-progress{width:150px;height:2px;background:#34606d;overflow:hidden;margin-top:8px}
-.ab-boot-progress::after{display:block;content:"";width:100%;height:100%;background:#79f4ff;transform-origin:left;animation:ab-boot-progress 2.15s .32s ease-out both}
-@keyframes ab-mask-blink{0%,7%{opacity:1}17%,36%{opacity:0}44%{opacity:1}52%,68%{opacity:0}75%{opacity:1}84%,100%{opacity:0}}
-@keyframes ab-boot-camera{0%{transform:translate(-48.7%,-31.6%) scale(1.08)}100%{transform:translate(-48.7%,-31.6%) scale(1)}}
-@keyframes ab-boot-out{0%,87%{opacity:1}100%{opacity:0;visibility:hidden}}
-@keyframes ab-boot-in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
-@keyframes ab-boot-progress{from{transform:scaleX(0)}to{transform:scaleX(1)}}
-@media(max-width:800px){.ab-boot-photo-frame{width:clamp(1500px,480vw,2900px);top:40%}.ab-boot-unit{bottom:15%;gap:8px}.ab-boot-unit strong{font-size:48px}.ab-boot-unit small{font-size:9px}}
+/* Pure black, only the recognizable illuminated AB eyes. */
+.ab-boot{display:none;position:fixed;inset:0;width:100%;height:100%;z-index:500;pointer-events:none;background:#000;place-items:center;overflow:hidden;}
+.ab-boot[data-active=true]{display:grid;animation:ab-boot-out 3.1s linear both;}
+.ab-boot-eyes{width:min(94vw,1250px);height:auto;overflow:visible;transform:translateY(-3%);}
+.ab-boot-eye{transform-box:fill-box;transform-origin:center;animation:ab-eyes-blink 3.1s linear both;}
+.ab-eye-core{fill:url(#ab-eye-light);}.ab-eye-halo{fill:#00deff;filter:url(#ab-eye-glow);opacity:.85;}
+@keyframes ab-eyes-blink{0%,6%{opacity:0;transform:scaleY(.04)}13%{opacity:.9;transform:scaleY(.9)}19%,36%{opacity:1;transform:scaleY(1)}43%{opacity:.04;transform:scaleY(.015)}49%,67%{opacity:1;transform:scaleY(1)}73%{opacity:.04;transform:scaleY(.015)}80%,88%{opacity:1;transform:scaleY(1)}94%,100%{opacity:0;transform:scaleY(.04)}}
+@keyframes ab-boot-out{0%,94%{opacity:1}100%{opacity:0;visibility:hidden}}
+@media(max-width:800px){.ab-boot-eyes{width:100vw;}}
 @media(prefers-reduced-motion:reduce){.ab-boot{display:none!important}}
 body:has(.ab-boot[data-active=true]) :is(.site-dock,.site-corner-tools,.chat-fab){visibility:hidden!important}
-/* The mobile persistent actor otherwise sits above the main content's stacking context. */
 body:has(.ab-boot[data-active=true]) .site-shell[data-ab-experience=true] .site-main{z-index:499}
+body:has(.ab-boot[data-active=true]) :is(.ab-persistent-stage,.ab-glass-screen){visibility:hidden!important;}

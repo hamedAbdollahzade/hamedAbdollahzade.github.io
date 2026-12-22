@@ -110,3 +110,20 @@ body[data-ab-audio=playing] .ab-tracking::after{content:" / AUDIO REACTIVE";colo
 @media (min-width:801px){.ab-copy[dir=rtl] p{justify-self:end;max-width:min(38ch,82%);text-shadow:0 2px 6px #02070c,0 0 17px #02070c}.ab-copy[dir=rtl] .ab-actions{justify-self:end}}
 /* The enlarged visual layer never intercepts navigation, text links or the scroll cue. */
 .ab-grid .ab-stage{pointer-events:none}.ab-stage .ab-palm,.ab-stage .ab-motion-toggle{pointer-events:auto}.ab-hero .ab-bottom{position:relative;z-index:9}.ab-hero .ab-bottom a{pointer-events:auto}
+
+/* Distinct closed-fist windup and forward strike; both use the same AB art. */
+.ab-punch-layer{position:absolute;inset:0;pointer-events:none;z-index:3;overflow:visible;mask-image:linear-gradient(to bottom,#000 76%,transparent 100%);}
+.ab-punch-layer img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:0;transform-origin:83% 53%;will-change:opacity,transform;}
+.ab-stage[data-impact] .ab-art{animation:ab-ready-to-fist 3.2s linear both;}
+.ab-stage[data-impact] .ab-art-fallback{animation:none;}
+.ab-stage[data-impact] .ab-punch-windup{animation:ab-windup 3.2s linear both;}
+.ab-stage[data-impact] .ab-punch-strike{animation:ab-strike 3.2s linear both;}
+.ab-stage[data-impact] .ab-palm{visibility:hidden;}
+.ab-glass-screen{position:fixed;inset:0;z-index:450;pointer-events:none;overflow:hidden;}
+.ab-glass-screen .ab-cracked-glass{animation:ab-glass-repair 3.2s both;}
+.ab-glass-screen .ab-impact-flash,.ab-glass-screen .ab-impact-center{animation-delay:.77s;}
+.ab-glass-screen .ab-impact-wave{animation-delay:.78s;}
+@keyframes ab-ready-to-fist{0%,2%{opacity:1}6%,65%{opacity:0}70%,100%{opacity:1}}
+@keyframes ab-windup{0%,2%{opacity:0;transform:scale(1)}6%{opacity:1;transform:translate(1.2%,-.5%) scale(.97)}17%{opacity:1;transform:translate(3.2%,-1%) scale(.93)}22%{opacity:1;transform:translate(1%,-.4%) scale(1.03)}24%,100%{opacity:0;transform:scale(1.09)}}
+@keyframes ab-strike{0%,21%{opacity:0;transform:translate(2%,0) scale(.96)}24%{opacity:1;transform:translate(-1%,0) scale(1.14)}27%{opacity:1;transform:translate(.4%,-.2%) scale(1.09)}33%{opacity:1;transform:translate(-.3%,.2%) scale(1.07)}48%,65%{opacity:1;transform:scale(1.025)}70%,100%{opacity:0;transform:scale(1)}}
+@media(prefers-reduced-motion:reduce){.ab-punch-layer,.ab-glass-screen{display:none!important}.ab-stage .ab-art{animation:none!important;opacity:1!important;}}

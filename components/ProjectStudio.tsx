@@ -4,7 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import {useRef, useState, type CSSProperties, type PointerEvent} from "react";
 import {describeStudioSelection, STUDIO_FEATURES, studioDensities, studioMotions, studioPalettes, studioPreview, studioProjects, studioSampleItems, type StudioSelection} from "@/data/projectStudio";
-import {localePath, PROJECT_REQUEST_ID, type Locale} from "@/lib/locale";
+import {localePath, PROJECT_REQUEST_PATH, type Locale} from "@/lib/locale";
 import StudioCanvas from "./animations/StudioCanvas";
 import {useStudioDraft} from "./StudioDraft";
 import "./project-studio.css";
@@ -173,7 +173,7 @@ export default function ProjectStudio({locale}: {locale: Locale}) {
                     <p className="sr-only" aria-live="polite">{describeStudioSelection({...selection, brand: "", headline: ""}, locale)}</p>
                     <div className="studio-actions">
                         <Link className="btn btn--ghost" href={localePath(locale, `/projects/${project.slug}/`)}>{fa ? "دیدن نمونه‌کار مشابه" : "See a related project"}</Link>
-                        <a className="btn landing-primary" href={`#${PROJECT_REQUEST_ID}`} onClick={() => draft?.setDraft(selection)}>{fa ? "انتقال انتخاب‌ها به فرم" : "Use this design in my request"}</a>
+                        <a className="btn landing-primary" href={localePath(locale,PROJECT_REQUEST_PATH)} onClick={() => draft?.setDraft(selection)}>{fa ? "انتقال انتخاب‌ها به فرم" : "Use this design in my request"}</a>
                     </div>
                 </div>
             </div>

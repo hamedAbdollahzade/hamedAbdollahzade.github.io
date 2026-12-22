@@ -1,19 +1,26 @@
 import Link from "next/link";
 import {localePath, type Locale} from "@/lib/locale";
+import {ServiceIcon} from "./Icons";
 import "./ab-scroll-story.css";
 
 type Service={slug:string;title:string;short:string};
-const LABELS:Record<string,string>={"ai-solutions":"INTELLIGENCE","website-design":"EXPERIENCE","admin-panel-crm":"SYSTEMS","web-app-pwa":"APPLICATIONS","device-interface":"HARDWARE"};
-/** Semantic chapters share the one persistent AB stage mounted by HomeView. */
+/** Four clear service categories, with links to all five detailed services. */
 export default function AbScrollStory({locale,services}:{locale:Locale;services:Service[]}){
-    const fa=locale==="fa",count=services.length+1;
-    return <section id="services" className="ab-scroll-story" aria-labelledby="ab-services-title">
-        <header className="ab-story-header"><div className="ab-section-eyebrow" dir="ltr">01 / THE STUDIO <span>●</span></div><h2 id="ab-services-title">{fa?"از ایده تا تجربهٔ دیجیتال":"From an idea to an experience"}</h2><p>{fa?"اسکرول کن؛ AB هر مرحله را همراهی می‌کند.":"Scroll to explore; AB follows every chapter."}</p></header>
-        <div className="ab-story-chapters">
-            {services.map((service,i)=><article key={service.slug} data-ab-chapter={i} data-ab-label={LABELS[service.slug]??"SERVICE"} className="ab-story-chapter">
-                <div className="ab-story-card"><div className="ab-section-eyebrow" dir="ltr">{String(i+1).padStart(2,"0")} / {LABELS[service.slug]??"SERVICE"}</div><h3>{service.title}<span>.</span></h3><p>{service.short}</p><Link className="ab-story-cta" href={localePath(locale,`/services/${service.slug}/`)}>{fa?"جزئیات خدمات":"Explore service"} <span aria-hidden="true">↗</span></Link><span className="ab-story-card-number" aria-hidden="true" dir="ltr">{String(i+1).padStart(2,"0")}</span></div>
-            </article>)}
-            <article data-ab-chapter={services.length} data-ab-label="SELECTED WORK" className="ab-story-chapter"><div className="ab-story-card ab-story-finale"><div className="ab-section-eyebrow" dir="ltr">{String(count).padStart(2,"0")} / SELECTED WORK</div><h3>{fa?"ایده‌ها به واقعیت تبدیل می‌شوند":"Ideas become reality"}<span>.</span></h3><p>{fa?"نمونه‌های واقعی طراحی و توسعهٔ وبینو را ببین؛ از فروشگاه آنلاین تا پنل‌های هوشمند.":"Explore real Webino projects, from online stores to intelligent interfaces."}</p><a className="ab-story-cta" href="#projects">{fa?"مشاهدهٔ نمونه‌کارها":"View selected work"}<span aria-hidden="true">↓</span></a><span className="ab-story-card-number" aria-hidden="true" dir="ltr">{String(count).padStart(2,"0")}</span></div></article>
+    const fa=locale==="fa";
+    const groups=[
+        {slugs:["website-design"],title:fa?"طراحی وب‌سایت":"Website design",desc:fa?"سایت فروشگاهی، شرکتی و شخصی با تجربهٔ کاربری حرفه‌ای.":"Online stores, business and personal sites."},
+        {slugs:["admin-panel-crm"],title:fa?"پنل مدیریت و CRM":"Admin panels & CRM",desc:fa?"مدیریت مشتری، فروش و فرایندهای کسب‌وکار.":"Custom dashboards, CRM and business workflows."},
+        {slugs:["web-app-pwa"],title:fa?"اپلیکیشن وب و PWA":"Web apps & PWA",desc:fa?"اپلیکیشن سریع، قابل نصب و سازگار با همهٔ دستگاه‌ها.":"Fast, installable apps for every screen."},
+        {slugs:["ai-solutions","device-interface"],title:fa?"هوش مصنوعی و دستگاه‌های هوشمند":"AI & smart devices",desc:fa?"اتوماسیون، دستیار هوشمند و رابط کاربری سخت‌افزار.":"Automation, AI assistants and hardware interfaces."},
+    ];
+    return <section id="services" className="section ab-scroll-story ab-services-compact" aria-labelledby="ab-services-title">
+        <header className="ab-story-header"><div className="ab-section-eyebrow" dir="ltr">01 / THE STUDIO <span>●</span></div><h2 id="ab-services-title">{fa?"خدمات وبینو":"Webino services"}</h2><p>{fa?"چهار مسیر برای ساخت محصول دیجیتال شما.":"Four ways to build your digital product."}</p></header>
+        <div className="ab-services-tiles">
+            {groups.map((group,i)=>{const linked=group.slugs.map(slug=>services.find(s=>s.slug===slug)).filter((s):s is Service=>!!s);return <article key={group.slugs[0]} className="ab-service-tile">
+                <div className="ab-service-tile-top"><span className="ab-service-icon"><ServiceIcon slug={group.slugs[0]}/></span><span className="ab-service-index" dir="ltr">0{i+1}</span></div>
+                <h3>{group.title}</h3><p>{group.desc}</p>
+                <div className="ab-service-links">{linked.map((service,j)=><Link key={service.slug} href={localePath(locale,`/services/${service.slug}/`)}>{linked.length===1?(fa?"جزئیات خدمات":"Explore service"):j===0?(fa?"هوش مصنوعی":"AI"):fa?"رابط دستگاه":"Device UI"}<span aria-hidden="true">↗</span></Link>)}</div>
+            </article>})}
         </div>
     </section>;
 }

@@ -14,11 +14,13 @@ const cracks=[
  "M800 355 L788 338 805 323 822 340 814 363 795 373 780 356 788 338", "M756 381 L748 423 716 463", "M844 315 L850 273 816 250",
 ];
 const shards=["800,355 774,342 758,322 781,323","800,355 843,345 860,370 814,363","800,355 788,383 756,381 742,359","800,355 819,412 845,393 860,370","726,264 681,237 680,283 633,264","904,424 970,451 916,481","716,463 651,503 677,448"];
-export default function AbGlassImpact(){return <svg className="ab-cracked-glass" viewBox="0 0 1000 667" preserveAspectRatio="none" aria-hidden="true">
+export default function AbGlassImpact({point={x:.8,y:.53}}:{point?:{x:number;y:number}}){return <svg className="ab-cracked-glass" viewBox="0 0 1000 667" preserveAspectRatio="none" aria-hidden="true">
     <defs><radialGradient id="ab-impact-glow"><stop stopColor="#b7f9ff" stopOpacity=".42"/><stop offset="1" stopColor="#32d8ff" stopOpacity="0"/></radialGradient></defs>
+    <g transform={`translate(${point.x*1000} ${point.y*667}) scale(1.35) translate(-800 -355)`}>
     <circle className="ab-impact-flash" cx="800" cy="355" r="145" fill="url(#ab-impact-glow)"/>
     <circle className="ab-impact-wave" cx="800" cy="355" r="82" fill="none" stroke="#a0f8ff" strokeWidth="2"/>
-    <g className="ab-glass-shards">{shards.map((p,i)=><polygon key={p} points={p} style={{animationDelay:`${.24+i*.024}s`}}/>)}</g>
-    <g className="ab-glass-lines">{cracks.map((d,i)=><path key={d} d={d} pathLength="1" style={{animationDelay:`${.25+(i%6)*.024}s`}}/>)}</g>
+    <g className="ab-glass-shards">{shards.map((p,i)=><polygon key={p} points={p} style={{animationDelay:`${.77+i*.024}s`}}/>)}</g>
+    <g className="ab-glass-lines">{cracks.map((d,i)=><path key={d} d={d} pathLength="1" style={{animationDelay:`${.78+(i%6)*.024}s`}}/>)}</g>
     <circle className="ab-impact-center" cx="800" cy="355" r="5"/>
+    </g>
 </svg>}
