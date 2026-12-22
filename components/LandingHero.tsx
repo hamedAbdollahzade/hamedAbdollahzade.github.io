@@ -19,6 +19,6 @@ export default function LandingHero({locale}: {locale: Locale}) {
             </div>
             <AbRobotStage locale={locale}/>
         </div>
-        <div className="ab-bottom" dir="ltr"><span className="ab-id"><i/> AB / STUDIO ONLINE</span><a href="#projects">{fa?"اسکرول برای کشف":"SCROLL TO EXPLORE"} ↓</a><div className="cover-spectrum" aria-hidden="true">{Array.from({length:44},(_,i)=><i key={i} style={{height:(12+78*Math.abs(Math.sin(i*.47)*Math.cos(i*.19)))+"%"}}/>)}</div></div>
+        <div className="ab-bottom" dir="ltr"><span className="ab-id"><i/> AB / STUDIO ONLINE</span><a href="#services">{fa?"اسکرول برای کشف":"SCROLL TO EXPLORE"} ↓</a><div className="cover-spectrum" aria-hidden="true">{Array.from({length:44},(_,i)=><i key={i} style={{height:(12+78*Math.abs(Math.sin(i*.47)*Math.cos(i*.19)))+"%"}}/>)}</div></div>
     </section>;
 }

@@ -14,3 +14,9 @@ A review branch, not a production deployment. The existing bilingual Next.js sta
 
 ## Later refinement
 A professionally rigged GLB, based on the approved closed-mask design, can replace the textured actor to enable larger independent head turns, arm movement and cinematic camera moves. Keep the existing fallback and reduced-motion behavior.
+
+## Phase 2 — depth, glass and scroll story
+- Oversized masked-AB hero, natural first-visit full-width blinking-eye intro, repeatable decorative palm impact, branching glass cracks and restoration. After natural intro completion, the impact plays once; pointer/keyboard can replay or pause it on the hero. All controls remain accessible; reduced-motion users skip these effects.
+- Native scroll chapters (not scroll hijacking) with a pinned masked AB background for every service, then selected work. The chapter focus, stage camera, depth-curved render, eye light and palm respond to pointer and progress. Touch devices use lightweight image parallax.
+- The current soundtrack starts after a trusted click/tap or suitable key activation, rather than trying to bypass autoplay restrictions. User pause is remembered; actual Web Audio bass and melody drive the glow and scene colors. Reduced motion keeps the lighting steady.
+- This continues to use the original render mapped onto a curved 2.5D surface; a fully rigged animated humanoid model remains a distinct future upgrade.

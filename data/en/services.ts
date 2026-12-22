@@ -91,7 +91,7 @@ export const SERVICES_EN: Service[] = [
 ];
 
 export const FAQ_EN: [string, string][] = [
-    ["What exactly is Webino-Dev and who is behind it?", "Webino-Dev is a small, agile web and software team in Mashhad with a strong focus on AI. We start with your idea and stay with you until it is live. The core of the team, Hamed Abdollahzade, is a frontend developer with experience on CRM/ERP platforms and vending machine products."],
+    ["What exactly is Webino-Dev and who is behind it?", "Webino-Dev is a small, agile web and software team in Mashhad with a strong focus on AI. We start with your idea and stay with you until it is live. The core of the team, Hamed Abdollahzade, is a full-stack developer with professional experience building web interfaces for CRM/ERP platforms and vending machine products, and is currently expanding his backend skills."],
     ["How can you add AI to my product?", "After a short conversation we find where AI adds the most value, such as a support chatbot, a panel assistant or automation of repetitive work. Then we connect it to your site, panel or app."],
     ["I only have a rough idea and I am not technical. What do I do?", "No problem. In a short conversation we clarify the idea, propose the simplest version that can be built, and write down time and cost clearly."],
     ["Is the first consultation paid?", "No. Reviewing your idea and the first proposal are free."],

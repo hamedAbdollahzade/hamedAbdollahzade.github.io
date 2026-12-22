@@ -1,16 +1,19 @@
-.ab-boot{display:none;position:fixed;inset:0;z-index:500;pointer-events:none;background:#050a10;color:#e8f4fa;place-items:center;overflow:hidden}
-.ab-boot[data-active=true]{display:grid;animation:ab-boot-out 2.1s ease-in-out both}
-.ab-boot::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 48%,#08404d60,transparent 58%);opacity:.8}
-.ab-boot-unit{position:relative;display:grid;justify-items:center;gap:12px;direction:ltr;font-family:CoverInter,Arial,sans-serif}
-.ab-boot-unit strong{font-size:clamp(42px,8vw,88px);line-height:1;font-weight:850;letter-spacing:-.08em;animation:ab-boot-in .42s .42s both}
+.ab-boot{display:none;position:fixed;inset:0;width:100%;height:100%;z-index:500;pointer-events:none;background:#02070c;color:#e8f4fa;place-items:center;overflow:hidden}
+.ab-boot[data-active=true]{display:grid;animation:ab-boot-out 3.1s ease-in-out both}
+.ab-boot-glass{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 46%,#0b475d90 0%,#071725 38%,#02070c 78%),repeating-linear-gradient(90deg,transparent 0,transparent calc(25% - 1px),#57cbec18 calc(25% - 1px),#57cbec18 25%);pointer-events:none}
+.ab-boot-visor{position:absolute;width:100vw;max-width:none;height:clamp(210px,58vh,650px);top:45%;left:50%;transform:translate(-50%,-50%);overflow:visible;filter:drop-shadow(0 10px 60px #02c6ff42)}
+.ab-boot-eye{transform-box:view-box;animation:ab-eyelid 2.85s cubic-bezier(.33,.04,.45,1) both}
+.ab-boot-unit{position:absolute;bottom:clamp(10%,13vh,18%);display:grid;justify-items:center;gap:10px;direction:ltr;font-family:CoverInter,Arial,sans-serif;animation:ab-boot-in .42s .42s both;text-align:center}
+.ab-boot-unit strong{font-size:clamp(38px,6vw,78px);line-height:1;font-weight:850;letter-spacing:-.08em}
 .ab-boot-unit strong span{color:#61edf9}
-.ab-boot-unit small{color:#a7c3cc;letter-spacing:.22em;font-size:10px;animation:ab-boot-in .3s .8s both}
-.ab-boot-eyes{height:31px;display:flex;align-items:center;gap:20px;animation:ab-boot-in .25s .12s both}
-.ab-boot-eyes i{width:37px;height:7px;background:#67f3ff;box-shadow:0 0 25px #23e4ff;transform:skewY(9deg);border-radius:1px 5px 5px 3px}
-.ab-boot-eyes i+i{transform:skewY(-9deg)}
-.ab-boot-progress{width:128px;height:1px;background:#34606d;overflow:hidden;margin-top:8px;animation:ab-boot-in .4s .8s both}
-.ab-boot-progress::after{display:block;content:"";width:100%;height:100%;background:#79f4ff;transform-origin:left;animation:ab-boot-progress .85s .65s both}
-@keyframes ab-boot-out{0%,82%{opacity:1}100%{opacity:0;visibility:hidden}}
-@keyframes ab-boot-in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+.ab-boot-unit small,.ab-boot-code{color:#a7c3cc;letter-spacing:.22em;font-size:10px}
+.ab-boot-code{display:flex;align-items:center;gap:8px;font-size:9px;color:#7ce6f4}.ab-boot-code i{width:5px;height:5px;background:#67efff;border-radius:50%;box-shadow:0 0 10px #67efff}
+.ab-boot-progress{width:150px;height:2px;background:#34606d;overflow:hidden;margin-top:8px}
+.ab-boot-progress::after{display:block;content:"";width:100%;height:100%;background:#79f4ff;transform-origin:left;animation:ab-boot-progress 2.15s .32s ease-out both}
+@keyframes ab-eyelid{0%,7%{transform:scaleY(.04);opacity:.28}17%,36%{transform:scaleY(1);opacity:1}44%{transform:scaleY(.045);opacity:.45}52%,68%{transform:scaleY(1);opacity:1}75%{transform:scaleY(.025);opacity:.3}84%,100%{transform:scaleY(1);opacity:1}}
+@keyframes ab-boot-out{0%,87%{opacity:1}100%{opacity:0;visibility:hidden}}
+@keyframes ab-boot-in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
 @keyframes ab-boot-progress{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@media(max-width:800px){.ab-boot-visor{width:125vw;height:52vh;top:44%}.ab-boot-unit{bottom:15%;gap:8px}.ab-boot-unit strong{font-size:48px}.ab-boot-unit small{font-size:9px}}
 @media(prefers-reduced-motion:reduce){.ab-boot{display:none!important}}
+body:has(.ab-boot[data-active=true]) :is(.site-dock,.site-corner-tools,.chat-fab){visibility:hidden!important}

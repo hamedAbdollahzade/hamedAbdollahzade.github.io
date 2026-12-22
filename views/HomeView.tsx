@@ -8,6 +8,7 @@ import JsonLd from "@/components/JsonLd";
 import OpenChat from "@/components/OpenChat";
 import Avatar from "@/components/Avatar";
 import LandingHero from "@/components/LandingHero";
+import AbScrollStory from "@/components/AbScrollStory";
 import ProjectCard from "@/components/ProjectCard";
 import ProjectShowcase from "@/components/ProjectShowcase";
 import ProjectRequestSection from "@/components/ProjectRequestSection";
@@ -89,11 +90,7 @@ export default function HomeView({locale}: {locale: Locale}) {
             <JsonLd data={graph(locale)}/>
             <JsonLd data={{"@context": "https://schema.org", "@type": "FAQPage", mainEntity: faq.map(([q, a]) => ({"@type": "Question", name: q, acceptedAnswer: {"@type": "Answer", text: a}}))}}/>
 
-            <section className="section ab-services" id="services" aria-labelledby="ab-services-title" data-reveal>
-                <div className="ab-section-eyebrow" dir="ltr">01 / THE STUDIO <span>●</span></div>
-                <div className="landing-section-head"><div><h2 id="ab-services-title">{fa ? "از ایده تا تجربهٔ دیجیتال" : "From an idea to an experience"}</h2><p>{fa ? "تخصص‌های وبینو برای ساخت محصولات دیجیتال کاربردی و متمایز." : "Webino’s services for useful, distinctive digital products."}</p></div></div>
-                <div className="ab-services-grid">{services.map((service,i)=><Link className="ab-service-card" href={to(`/services/${service.slug}/`)} key={service.slug}><span className="ab-service-index" dir="ltr">0{number.format(i+1)} / <span>↗</span></span><h3>{service.title}</h3><p>{service.short}</p><span className="ab-service-more">{fa?"جزئیات خدمات":"Explore service"} {t.arrow}</span></Link>)}</div>
-            </section>
+            <AbScrollStory locale={locale} services={services.map(({slug,title,short})=>({slug,title,short}))}/>
 
             <section className="section landing-projects" id="projects" aria-labelledby="projects-title" data-reveal>
                 <span className="landing-anchor" id="showcase" aria-hidden="true"/>
