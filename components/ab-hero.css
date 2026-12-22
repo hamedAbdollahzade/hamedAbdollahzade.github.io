@@ -52,7 +52,6 @@
 body:has(.ab-hero) .chat-fab{background:#80eff5;color:#06171c;border-color:#76eff7;box-shadow:0 10px 24px #0f728438}
 body:has(.ab-hero) .chat-fab:hover{background:#c9faff;color:#06171c}
 body:has(.ab-hero) .site-corner-tools .icon-btn{border-color:#6dbccc34}
-@media (max-width:800px){body:has([data-cover]) .site-corner-tools .soundtrack{bottom:15px;left:20px}body:has([data-cover]) .chat-fab{bottom:61px;left:20px}.ab-hero .ab-bottom{padding-bottom:25px}}
 /* Phase two: a near-life-size character, full-bleed glass, and pronounced depth. */
 .creative-cover.ab-hero{padding-inline:clamp(22px,6vw,104px)}
 .ab-grid{position:relative;grid-template-columns: minmax(0,.92fr) minmax(0,1.08fr);min-height:clamp(520px,72svh,940px)}

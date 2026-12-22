@@ -96,7 +96,7 @@
         transform: none;
     }
     .site-dock-item:last-child::after { inset-inline: auto 0; }
-    body:has(.site-dock) .chat-fab { bottom: calc(78px + env(safe-area-inset-bottom)); width: 44px; height: 44px; }
+
 }
 
 .site-main { flex: 1; min-width: 0; container-type: inline-size; }
@@ -209,12 +209,12 @@ html:has(.site-menu[open]) { overflow: hidden; }
     .site-dock-item::after {inset:50% calc(100% + 10px) auto auto;transform:translateY(-50%);background:#102633;border:1px solid #335968;}
     .site-corner-tools {top:18px;left:auto;right:20px;}
     .site-corner-tools .icon-btn {border-radius:8px;background:#102633;backdrop-filter:none;border-color:#335968;}
-    .site-shell:not([data-ab-experience]) .content {width:min(calc(100% - 120px),var(--site-width));margin-left:auto;margin-right:max(88px,calc((100% - var(--site-width))/2));}
+    .site-shell:not([data-ab-experience]) .content {width:min(calc(100% - 160px),var(--site-width));margin-left:auto;margin-right:max(130px,calc((100% - var(--site-width))/2));}
 }
 
 /* Mobile dock: five equally spaced slots, project request always in the exact center.
    The remaining destinations stay accessible in the existing hamburger dialog. */
-@media (max-width:800px) {
+@media (max-width:1000px) {
     .site-shell:not([data-cover]) .site-dock nav {display:grid;grid-template-columns:repeat(5,minmax(0,1fr));align-items:center;justify-items:center;gap:0;box-sizing:border-box;width:min(340px,calc(100vw - 24px));padding:5px;border-radius:20px;}
     .site-shell:not([data-cover]) .site-dock [data-dock-kind="secondary"] {display:none;}
     .site-shell:not([data-cover]) .site-dock [data-dock-kind="home"] {order:1;}
@@ -225,4 +225,57 @@ html:has(.site-menu[open]) { overflow: hidden; }
     .site-shell:not([data-cover]) .site-dock .site-dock-item {width:44px;height:44px;border-radius:12px;}
     .site-shell:not([data-cover]) .site-dock .site-dock-request {width:50px;height:50px;border-radius:14px;}
     .site-shell:not([data-cover]) .site-dock .site-dock-request svg {width:25px;height:25px;}
+}
+
+/* Keep the controls in dedicated edge regions, independent of text direction. */
+@media (min-width: 1001px) {
+    .site-shell:not([data-ab-experience]) .site-footer { padding-right: max(130px, var(--site-gutter)); }
+    body:has(.site-dock) .chat-fab { left: auto; right: 20px; bottom: 20px; border-radius: 8px; }
+    .site-dock nav { gap: clamp(4px, 1vh, 9px); }
+    .site-dock .site-dock-item { width: clamp(40px, 6.6vh, 52px); height: clamp(40px, 6.6vh, 52px); }
+}
+@media (min-width: 1001px) and (max-height: 570px) {
+    .site-dock [data-dock-kind="secondary"] { display: none; }
+    .site-dock nav { max-height: calc(100dvh - 164px); overflow-y: auto; }
+    .site-dock .site-dock-item { flex-shrink: 0; }
+}
+@media (max-width: 1000px) {
+    html:has(.site-dock) { scroll-padding-block: calc(76px + env(safe-area-inset-top)) calc(90px + env(safe-area-inset-bottom)); }
+    body:has(.site-dock) {
+        --tools-top: calc(12px + env(safe-area-inset-top));
+        --tools-right: calc(12px + env(safe-area-inset-right));
+    }
+    body:has([data-cover]) { --tools-right: calc(62px + env(safe-area-inset-right)); }
+    .site-corner-tools { top: var(--tools-top); right: var(--tools-right); left: auto; }
+    body:has(.site-dock) .chat-fab {
+        inset: var(--tools-top) calc(var(--tools-right) + 100px) auto auto;
+        width: 44px;
+        height: 44px;
+        border-radius: 14px;
+    }
+    body:has([data-cover]) :is(.site-corner-tools, .chat-fab, .site-dock) { position: absolute; }
+    .site-shell[data-cover] .site-dock { inset: var(--tools-top) calc(12px + env(safe-area-inset-right)) auto auto; }
+    .site-shell[data-cover] .site-dock nav { padding: 0; border: 0; border-radius: 14px; }
+    .site-shell[data-cover] .site-dock a { display: none; }
+    .site-shell[data-cover] .site-dock-item { width: 44px; }
+    .site-shell[data-cover] .site-dock-item::after { display: none; }
+    .site-shell:not([data-cover]) .site-dock {
+        inset-block-end: 0;
+        padding-block: 6px calc(10px + env(safe-area-inset-bottom));
+        background: var(--bg);
+        pointer-events: auto;
+    }
+    .site-shell:not([data-cover]) .site-dock::before {
+        content: "";
+        position: fixed;
+        inset: 0 0 auto;
+        height: calc(68px + env(safe-area-inset-top));
+        background: var(--bg);
+        pointer-events: auto;
+    }
+    .site-shell:not([data-cover]) .site-dock-item:not(:focus-visible)::after { display: none; }
+    .site-shell:not([data-cover]) .site-dock-item[data-dock-kind="menu"]::after { inset-inline: auto 0; }
+    .site-shell:has(.brief :is(input, textarea, select):focus) .site-dock { padding: 0; }
+    .site-shell:has(.brief :is(input, textarea, select):focus) .site-dock nav { display: none; }
+    .site-shell:not([data-landing="true"]) .content { padding-block-start: calc(84px + env(safe-area-inset-top)); }
 }

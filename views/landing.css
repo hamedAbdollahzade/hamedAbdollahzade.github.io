@@ -413,16 +413,6 @@ html:has(:target) .studio-curtain {display: none;}
 .cover-actions a:first-child, .cover-actions a:hover { background:#83fbe0; color:#091530; border-color:transparent; }
 .cover-actions a:first-child:hover { background:white; }
 .cover-contact { position:absolute; bottom:26px; right:5%; font-size:14px; padding:8px; }
-.site-shell[data-cover] .site-dock { inset:12px 4% auto auto; }
-.site-shell[data-cover] .site-dock nav { padding:0; background:none; border:none; box-shadow:none; }
-.site-shell[data-cover] .site-dock a { display:none; }
-body:has([data-cover]) .site-corner-tools { left:auto; right:calc(4% + 52px); direction:ltr; }
-body:has([data-cover]) .site-corner-tools .icon-btn { background:none; border:none; backdrop-filter:none; color:white; }
-body:has([data-cover]) .site-corner-tools .soundtrack {
-    position:fixed; left:5%; bottom:24px; display:flex; width:auto; gap:10px; color:#83fbe0;
-}
-body:has([data-cover]) .soundtrack::after { content:"Sundown"; color:white; font:500 14px CoverInter,sans-serif; }
-body:has([data-cover]) .chat-fab { bottom:100px; width:44px; height:44px; }
 @media (max-width: 800px) {
     .creative-cover { height:max(540px,100svh); padding: max(86px,12svh) 0 78px; }
     .creative-cover nav { display:none; }
@@ -434,8 +424,6 @@ body:has([data-cover]) .chat-fab { bottom:100px; width:44px; height:44px; }
     .cover-actions a { padding:11px clamp(12px,4vw,22px); font-size:14px; }
     .cover-stage { order:2; margin:16px 0 0; }
     .cover-spectrum { inset:12% 0; }
-    body:has([data-cover]) .chat-fab { bottom:66px; }
-    body:has([data-cover]) .site-corner-tools .soundtrack { bottom:14px; }
     .cover-contact { bottom:16px; }
 }
 
