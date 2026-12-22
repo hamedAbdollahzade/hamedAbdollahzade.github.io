@@ -49,7 +49,7 @@ export const DEVELOPER_EN: Record<string, {role: string; bio: string; timeline?:
   "hamed-abdollahzade": {
     timeline: TIMELINE_EN,
     role: "Founder · Full-Stack Developer",
-    bio: "I build web interfaces with React, Next.js and Vue and backend services with Node.js, NestJS and TypeScript. My backend work includes API design, data modeling, authentication and access control. My experience also includes CRM and ERP dashboards, offline apps, and vending machine interfaces. An important part of my learning happened in the Faravin program, and I learned a lot from teachers such as Mojtaba Ghasemzadeh Tehrani and Erfan Taghinia.",
+    bio: "I am a full-stack developer with over four years of professional web development experience. My established expertise is building web interfaces with React, Next.js and Vue, and I am currently expanding my backend skills with Node.js, NestJS and TypeScript, including API design, data modeling, authentication and access control. My experience also includes CRM and ERP dashboards, offline apps, and vending machine interfaces. An important part of my learning happened in the Faravin program, and I learned a lot from teachers such as Mojtaba Ghasemzadeh Tehrani and Erfan Taghinia.",
     mentors: [
       {
         name: "Mojtaba Ghasemzadeh Tehrani",

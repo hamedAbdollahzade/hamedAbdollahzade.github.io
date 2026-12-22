@@ -7,8 +7,8 @@ import {AUTHOR, AUTHOR_EN, AUTHOR_NAMES, SITE, pageMeta, summarize} from "@/lib/
 import {UI} from "@/lib/ui";
 
 const KEYWORDS = {
-    fa: [...AUTHOR_NAMES, "طراح سایت مشهد", "برنامه‌نویس فرانت‌اند مشهد", "Webino-Dev", "وبینو دو", "هوش مصنوعی", "چت‌بات هوش مصنوعی", "افزودن هوش مصنوعی به سایت", "برنامه‌نویسی با هوش مصنوعی", "طراحی سایت مشهد", "توسعه پنل مدیریتی", "CRM", "ERP", "اپلیکیشن وب", "PWA", "برنامه‌نویس React", "Next.js", "سفارش نرم‌افزار"],
-    en: [AUTHOR_EN, "Hamed Abdollahzade web developer", "Webino-Dev", "AI", "AI chatbot", "add AI to website", "web development Mashhad", "admin panel", "CRM", "ERP", "web app", "PWA", "React developer", "Next.js", "custom software"],
+    fa: [...AUTHOR_NAMES, "طراح سایت مشهد", "برنامه‌نویس فول‌استک مشهد", "Webino-Dev", "وبینو دو", "هوش مصنوعی", "چت‌بات هوش مصنوعی", "افزودن هوش مصنوعی به سایت", "برنامه‌نویسی با هوش مصنوعی", "طراحی سایت مشهد", "توسعه پنل مدیریتی", "CRM", "ERP", "اپلیکیشن وب", "PWA", "برنامه‌نویس React", "Next.js", "سفارش نرم‌افزار"],
+    en: [AUTHOR_EN, "Hamed Abdollahzade Full-stack Developer", "Webino-Dev", "AI", "AI chatbot", "add AI to website", "web development Mashhad", "admin panel", "CRM", "ERP", "web app", "PWA", "React developer", "Next.js", "custom software"],
 };
 
 export function homeMeta(locale: Locale): Metadata {

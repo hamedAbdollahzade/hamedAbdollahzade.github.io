@@ -14,7 +14,7 @@ import "./site-shell.css";
 
 export interface Crumb {label: string; href?: string}
 
-export default function Shell({children, crumbs, intro}: {children: ReactNode; crumbs?: Crumb[]; intro?: ReactNode}) {
+export default function Shell({children, crumbs, intro, background}: {children: ReactNode; crumbs?: Crumb[]; intro?: ReactNode; background?: ReactNode}) {
     const {locale, t} = useLocale();
     const fa = locale === "fa";
     const pathname = usePathname() || "/";
@@ -66,7 +66,8 @@ export default function Shell({children, crumbs, intro}: {children: ReactNode; c
     ] : []);
 
     return (
-        <div className="site-shell main" data-landing={Boolean(intro)} data-cover={atCover ? "" : undefined}>
+        <div className="site-shell main" data-landing={Boolean(intro)} data-ab-experience={background ? "true" : undefined} data-cover={atCover ? "" : undefined}>
+            {background && <><div className="ab-fixed-atmosphere" aria-hidden="true"/>{background}</>}
             <header className="site-dock">
                 <nav aria-label={t.mainNav}>
                     <Link className="site-dock-item" href={intro ? "#intro" : to("/")} aria-label={t.homeLabel}

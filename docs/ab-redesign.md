@@ -1,0 +1,26 @@
+# Webino AB cinematic landing — phase 1
+
+A review branch, not a production deployment. The existing bilingual Next.js static export, public routes, project content, SEO and request/contact flows remain in place.
+
+## Design
+- `webino. / Hamed AB`: midnight navy, titanium and cyan. Closed glossy dark mask only; no exposed human face.
+- Short dismissible boot scene; first visit per tab, omitted for deep links/reduced motion.
+- Original lightweight WebP art as an always-available fallback. Desktop loads a Three.js scene with a textured actor, 3D parallax, weighted head/palm surface deformation, ambient particles, eye/palm glows, and pointer/hover/focus responses. The actor is **render-based 2.5D**, not a skeletal, fully rigged 3D character yet. Mobile, limited WebGL, paused or reduced-motion modes remain usable, with motion minimized.
+- Service anchors are restored; a featured Zhin Collection project uses the existing desktop/mobile project screenshots and mock device frames. Existing projects and localized service routes remain.
+- The hero palm is an actual accessible link to the request section. Existing theme toggle, language switch, chat, soundtrack and navigation remain.
+
+## Verification
+`npm ci`, `npm run typecheck`, `npm run build`. Review `/`, `/en/`, mobile layout, intro, desktop WebGL, cursor response, pause, reduced-motion fallback, services, featured project navigation and project request anchor.
+
+## Later refinement
+A professionally rigged GLB, based on the approved closed-mask design, can replace the textured actor to enable larger independent head turns, arm movement and cinematic camera moves. Keep the existing fallback and reduced-motion behavior.
+
+## Phase 2 — depth, glass and scroll story
+- Oversized masked-AB hero, natural first-visit full-width blinking-eye intro, repeatable decorative palm impact, branching glass cracks and restoration. After natural intro completion, the impact plays once; pointer/keyboard can replay or pause it on the hero. All controls remain accessible; reduced-motion users skip these effects.
+- Native scroll chapters (not scroll hijacking) with a pinned masked AB background for every service, then selected work. The chapter focus, stage camera, depth-curved render, eye light and palm respond to pointer and progress. Touch devices use lightweight image parallax.
+- The current soundtrack starts after a trusted click/tap or suitable key activation, rather than trying to bypass autoplay restrictions. User pause is remembered; actual Web Audio bass and melody drive the glow and scene colors. Reduced motion keeps the lighting steady.
+- This continues to use the original render mapped onto a curved 2.5D surface; a fully rigged animated humanoid model remains a distinct future upgrade.
+
+## Phase 3 — persistent viewport
+- A single fixed AB stage is mounted beside the homepage shell and survives every native scroll step, from hero through services, projects, request, process, learning, team, FAQ, contact and footer. Only the foreground content and scroll-driven state change. No second actor/canvas is mounted for service chapters.
+- Desktop content stays in an independently scrolling left column; mobile uses a top pinned, lightweight robot background while foreground cards scroll through the lower viewport. Pointer and scroll tracking, progress label, glass replay, soundtrack and pause controls remain available. No scroll locking or forced navigation.

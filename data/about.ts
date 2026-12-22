@@ -5,7 +5,7 @@ export interface TimelineEntry { kind: "work" | "education"; period?: string; ro
 
 export const SKILLS: SkillGroup[] = [
   {
-    title: "Back-End Development",
+    title: "Back-End Development (Ongoing Learning)",
     icon: '<rect x="3" y="4" width="18" height="7" rx="2"/> <rect x="3" y="13" width="18" height="7" rx="2"/> <path d="M7 8h.01M7 17h.01"/>',
     tags: [
       "Node.js", "NestJS", "TypeScript", "REST API Design", "WebSocket",

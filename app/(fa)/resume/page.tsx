@@ -1,5 +1,5 @@
 export const metadata = {
-    title: "رزومه حامد عبداله زاده",
+    title: "رزومه حامد عبداله زاده | توسعه‌دهنده فول‌استک",
     alternates: {canonical: "/resume.html"},
 };
 

@@ -1,6 +1,6 @@
 "use client";
 
-import {useEffect, useRef, useState} from "react";
+import {useCallback, useEffect, useRef, useState} from "react";
 import {useLocale} from "./LocaleProvider";
 import "./soundtrack.css";
 
@@ -12,7 +12,7 @@ function createPlayer() {
     analyser.fftSize = 2048;
     analyser.smoothingTimeConstant = .65;
     const volume = context.createGain();
-    volume.gain.value = .35;
+    volume.gain.value = .23;
     context.createMediaElementSource(audio).connect(analyser).connect(volume).connect(context.destination);
     return {audio, context, analyser};
 }
@@ -34,6 +34,7 @@ export default function Soundtrack() {
         const {analyser} = player.current;
         const bins = new Uint8Array(analyser.frequencyBinCount);
         const style = document.body.style;
+        document.body.dataset.abAudio="playing";
         const motion = matchMedia("(prefers-reduced-motion: reduce)");
         let spectrum: Element | null = null;
         let bars: HTMLElement[] = [];
@@ -54,7 +55,7 @@ export default function Soundtrack() {
                 bars = Array.from(spectrum?.querySelectorAll("i") ?? []);
             }
             // Mirror logarithmic frequency bands around the portrait.
-            if (spectrum && spectrum.getBoundingClientRect().bottom > 0) {
+            if (spectrum && bars.length > 1 && spectrum.getBoundingClientRect().bottom > 0) {
                 bars.forEach((bar, i) => {
                     const distance = Math.abs(2 * i / (bars.length - 1) - 1);
                     const energy = bins[peak(55 * 90 ** (1 - distance))] / 255;
@@ -73,27 +74,49 @@ export default function Soundtrack() {
             resetBars();
             style.removeProperty("--beat");
             style.removeProperty("--tone");
+            delete document.body.dataset.abAudio;
         };
     }, [playing]);
 
-    async function toggle() {
-        setFailed(false);
+    const starting = useRef(false);
+    const begin = useCallback(async (automatic: boolean) => {
+        if(starting.current)return;
+        starting.current=true;
         try {
-            const p = player.current ??= createPlayer();
-            if (!p.audio.paused) {
-                p.audio.pause();
-                return;
-            }
-            p.audio.onplaying = () => setPlaying(true);
-            p.audio.onpause = p.audio.onwaiting = () => setPlaying(false);
-            p.audio.onerror = () => { setFailed(true); setPlaying(false); };
-            await Promise.all([p.context.resume(), p.audio.play()]);
-        } catch (error) {
-            if (error instanceof DOMException && error.name === "AbortError") return;
-            player.current?.audio.pause();
-            setFailed(true);
-            setPlaying(false);
-        }
+            if(automatic){try{if(localStorage.getItem("webino:sound-preference")==="off")return;}catch{/* Storage optional. */}}
+            const p=player.current??=createPlayer();
+            if(!p.audio.paused)return;
+            p.audio.onplaying=()=>{setPlaying(true);setFailed(false);};
+            p.audio.onpause=p.audio.onwaiting=()=>setPlaying(false);
+            p.audio.onerror=()=>{setFailed(true);setPlaying(false);};
+            await Promise.all([p.context.resume(),p.audio.play()]);
+        }catch(error){
+            if(error instanceof DOMException&&(error.name==="NotAllowedError"||error.name==="AbortError")){if(!automatic)setFailed(true);return;}
+            player.current?.audio.pause();if(!automatic)setFailed(true);setPlaying(false);
+        }finally{starting.current=false;}
+    },[]);
+
+    useEffect(()=>{
+        let manuallyOff=false;try{manuallyOff=localStorage.getItem("webino:sound-preference")==="off";}catch{/* Storage optional. */}
+        if(manuallyOff)return;
+        const controller=new AbortController();
+        // Play only on genuine activation rather than hover/scroll, which browsers may block.
+        const activate=(event:Event)=>{
+            const target=event.target;
+            if(target instanceof Element&&target.closest(".soundtrack")) {controller.abort();return;}
+            if(event instanceof KeyboardEvent && (event.altKey||event.ctrlKey||event.metaKey||event.key==="Tab"))return;
+            controller.abort();void begin(true);
+        };
+        window.addEventListener("pointerup",activate,{signal:controller.signal,passive:true});
+        window.addEventListener("keydown",activate,{signal:controller.signal});
+        return()=>controller.abort();
+    },[begin]);
+
+    async function toggle(){
+        setFailed(false);
+        if(player.current&&!player.current.audio.paused){player.current.audio.pause();try{localStorage.setItem("webino:sound-preference","off");}catch{/* Storage optional. */}return;}
+        try{localStorage.setItem("webino:sound-preference","on");}catch{/* Storage optional. */}
+        await begin(false);
     }
 
     const label = failed ? (fa ? "خطای پخش، تلاش دوباره" : "Playback failed, retry")
