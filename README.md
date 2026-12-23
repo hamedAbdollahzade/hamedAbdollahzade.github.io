@@ -11,8 +11,10 @@ Built with Next.js (static export) and TypeScript, deployed to GitHub Pages with
 ```bash
 npm install
 npm run dev      # http://localhost:3000
-npm run build    # static site in out/
+npm run build    # static site in out/ and webino-host.zip
 ```
+
+For shared hosting, upload `webino-host.zip` to the document root (often `public_html`) and extract it there. Each successful build replaces the archive.
 
 A `Dockerfile` and `docker-compose.yml` are included to serve the built site with nginx:
 

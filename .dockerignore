@@ -8,3 +8,4 @@ out
 !content/**/*.md
 docker-compose.yml
 Dockerfile
+webino-host.zip

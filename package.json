@@ -6,7 +6,7 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build",
-    "postbuild": "node scripts/set-export-permissions.mjs",
+    "postbuild": "node scripts/set-export-permissions.mjs && node scripts/package-export.mjs",
     "start": "npx serve out",
     "typecheck": "tsc --noEmit"
   },
@@ -21,6 +21,7 @@
     "@types/react": "^19.3.0",
     "@types/react-dom": "^19.3.0",
     "@types/three": "^0.187.0",
+    "fflate": "0.8.4",
     "typescript": "^7.0.2"
   }
 }
