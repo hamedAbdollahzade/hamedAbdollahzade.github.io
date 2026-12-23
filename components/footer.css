@@ -2,3 +2,14 @@
 @container(min-width:430px){.footer-grid{grid-template-columns:repeat(2,minmax(0,1fr));}}
 @container(min-width:650px){.footer-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;}}
 @container(max-width:429px){.footer-grid nav+nav{border-top:1px solid #335968;padding-top:18px;}.footer-project-link{width:100%;}}
+
+.footer-grid summary {cursor:pointer;font-weight:800;min-height:44px;line-height:44px}
+.footer-grid a[aria-label] {padding:8px;line-height:0}
+.footer-grid svg {width:23px;height:23px}
+@media(max-width:759px) {
+    .footer-frame,.footer-grid {gap:8px}
+    .footer-grid nav+nav {border-top:1px solid #335968;padding-top:0}
+    .footer-grid ul {padding-block:6px 16px}
+    .footer-masthead {padding-bottom:14px;gap:12px}
+    .footer-brand p {font-size:.875rem}
+}

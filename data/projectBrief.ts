@@ -1,17 +1,25 @@
+import type {Locale} from "@/lib/locale";
+
 interface Field {
     label: string;
     kind: "text" | "long" | "tel";
     required?: boolean;
 }
 
-export const briefSteps: {title: string; fields: Field[]}[] = [
-    {title: "راه ارتباطی", fields: [
-        {label: "نام شما", kind: "text", required: true},
-        {label: "شماره تماس", kind: "tel", required: true},
-    ]},
-    {title: "دربارهٔ پروژه", fields: [
-        {label: "چه سایتی می‌خواهید و مهم‌ترین کار آن چیست؟", kind: "long", required: true},
-        {label: "بودجهٔ حدودی", kind: "text"},
-        {label: "زمان مدنظر برای راه‌اندازی", kind: "text"},
-    ]},
-];
+export function getBriefSteps(locale: Locale): {title: string; fields: Field[]}[] {
+    const fa = locale === "fa";
+    return [
+        {title: fa ? "چه محصولی می‌خوای بسازی؟" : "What would you like to build?", fields: [
+            {label: fa ? "هدفت از این پروژه چیه؟" : "Main goal", kind: "long", required: true},
+        ]},
+        {title: fa ? "امکانات و برنامهٔ اجرا" : "Features and planning", fields: [
+            {label: fa ? "نیازهای دیگر" : "Other requirements", kind: "long"},
+            {label: fa ? "بودجهٔ حدودی" : "Estimated budget", kind: "text"},
+            {label: fa ? "زمان مدنظر برای راه‌اندازی" : "Target launch date", kind: "text"},
+        ]},
+        {title: fa ? "راه ارتباطی و مرور درخواست" : "Contact and review", fields: [
+            {label: fa ? "نامت" : "Your name", kind: "text", required: true},
+            {label: fa ? "شماره تماس" : "Phone number", kind: "tel", required: true},
+        ]},
+    ];
+}

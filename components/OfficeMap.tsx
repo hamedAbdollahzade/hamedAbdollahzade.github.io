@@ -13,6 +13,7 @@ const map = `https://www.openstreetmap.org/export/embed.html?bbox=${bounds}&laye
 
 export default function OfficeMap({fa}: {fa:boolean}) {
     const dialog = useRef<HTMLDialogElement>(null);
+    const [visible, setVisible] = useState(false);
     const [copied, setCopied] = useState(false);
     const title = fa ? "مجتمع اداری متر مربع" : "Metr Morabba Office Complex";
     const address = fa ? "مشهد، فرامرز عباسی ۳۷، کیان سنتر ۱" : "Kian Center 1, Faramarz Abbasi 37, Mashhad";
@@ -26,7 +27,10 @@ export default function OfficeMap({fa}: {fa:boolean}) {
     ];
     return <section className="office" id="location" aria-labelledby="office-title">
         <div className="office-info"><div><h2 id="office-title">{title}</h2><address>{address}</address></div><button className="office-directions" type="button" aria-haspopup="dialog" onClick={()=>dialog.current?.showModal()}><CompassIcon/>{directions}<span aria-hidden="true">↗</span></button></div>
-        <div className="office-view"><iframe src={map} loading="lazy" title={address} tabIndex={-1} aria-hidden="true"/><a className="office-credit" href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">© OpenStreetMap contributors</a></div>
+        <button type="button" className="map-toggle" aria-expanded={visible} onClick={() => setVisible(!visible)}>
+            {visible ? (fa ? "بستن نقشه" : "Hide map") : (fa ? "نمایش نقشه" : "Show map")}
+        </button>
+        {visible && <div className="office-view"><iframe src={map} loading="lazy" title={address} tabIndex={-1} aria-hidden="true"/><a className="office-credit" href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">© OpenStreetMap contributors</a></div>}
         <dialog ref={dialog} className="office-dialog" aria-labelledby="office-choose"
             onClose={()=>setCopied(false)} onClick={e=>{if(e.target===e.currentTarget) dialog.current?.close();}}>
             <div>

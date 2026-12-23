@@ -75,8 +75,8 @@ export default function WatchViewer({color, finish, fa}: {color: string; finish:
                 <button onClick={()=>setView(initial)}>{fa?"بازنشانی":"Reset"}</button>
             </>}
         </div>
-        <small role="status">{ready ? (fa?"برای چرخاندن، ساعت را بکشید.":"Drag the watch to rotate.") :
+        <small role="status">{ready ? (fa?"برای چرخوندن ساعت، روی اون بکش.":"Drag the watch to rotate.") :
             mode==="fallback" ? (fa?"نمای سه‌بعدی در دسترس نیست. پیش‌نمایش دوبعدی فعال است.":"3D unavailable. Showing a 2D preview.") :
-            (fa?"رنگ بند و جنس قاب را امتحان کنید.":"Try different straps and finishes.")}</small>
+            (fa?"رنگ بند و جنس قاب رو امتحان کن.":"Try different straps and finishes.")}</small>
     </div>;
 }

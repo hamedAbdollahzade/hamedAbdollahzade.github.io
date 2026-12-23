@@ -1,36 +1,49 @@
 "use client";
 
-import {useState, useRef, type FormEvent} from "react";
-import {FeaturePicker, useFeatures} from "./playground/Features";
-import {briefSteps} from "@/data/projectBrief";
+import {useEffect, useState, useRef, type FormEvent} from "react";
+import {FeaturePicker, projectTypes, useFeatures, type ProjectType} from "./playground/Features";
+import type {Locale} from "@/lib/locale";
+import {getBriefSteps} from "@/data/projectBrief";
 import {waLink} from "@/lib/site";
 
-export default function ProjectBrief({embedded = false}: {embedded?: boolean}) {
-    const selected = useFeatures();
+export default function ProjectBrief({embedded = false, locale = "fa"}: {embedded?: boolean; locale?: Locale}) {
+    const fa = locale === "fa";
+    const briefSteps = getBriefSteps(locale);
+    const [type, setType] = useState<ProjectType | null>(null);
+    const selected = useFeatures(type ?? "other");
+    const product = projectTypes.find(item => item.id === type);
     const StepHeading = embedded ? "h3" : "h2";
     const [index, setIndex] = useState(0);
     const [answers, setAnswers] = useState<Record<string, string>>({});
+    useEffect(() => {
+        if (new URLSearchParams(window.location.search).get("type") === "store") {
+            setType("store");
+        }
+    }, []);
     const [copyStatus, setCopyStatus] = useState("");
     const heading = useRef<HTMLHeadingElement>(null);
     const step = briefSteps[index];
-    const review = index === briefSteps.length;
+    const last = index === briefSteps.length - 1;
+    const [review, setReview] = useState(false);
     const [submitted, setSubmitted] = useState(false);
     function fieldError(label: string, kind: string, required?: boolean) {
         const value = answers[label]?.trim() ?? "";
-        if (!value) return required ? "این قسمت را تکمیل کنید." : "";
-        if (kind === "tel" && !/^[+۰-۹٠-٩0-9][۰-۹٠-٩0-9 ()-]*$/.test(value)) {
-            return "شماره را با رقم و در صورت نیاز با پیش‌شماره وارد کنید.";
+        if (!value) return required ? (fa ? "این قسمت رو پر کن." : "Complete this field.") : "";
+        if (kind === "tel" && !/^\+?[۰-۹٠-٩0-9]{7,15}$/.test(value.replace(/[ ()-]/g, ""))) {
+            return fa ? "شماره رو با ۷ تا ۱۵ رقم وارد کن." : "Enter a phone number with an optional country code.";
         }
         return "";
     }
     const move = (next: number) => {
         setCopyStatus("");
         setSubmitted(false);
+        setReview(false);
         setIndex(next);
         requestAnimationFrame(() => { heading.current?.focus({preventScroll: true}); heading.current?.scrollIntoView({block: "start"}); });
     };
-    const message = ["فرم اطلاعات پروژه طراحی وب‌سایت",
-        ...(selected.length ? ["", "امکانات انتخابی", ...selected.map(item => "• " + item.fa)] : []),
+    const message = [fa ? "درخواست پروژه" : "Project request",
+        ...(product ? [(fa ? "نوع پروژه" : "Project type") + ": " + product[locale]] : []),
+        ...(selected.length ? ["", fa ? "امکانات انتخابی" : "Selected features", ...selected.map(item => "• " + item[locale])] : []),
         ...briefSteps.flatMap(group => {
         const lines = group.fields.flatMap(({label}) => {
             const value = answers[label]?.trim();
@@ -40,36 +53,54 @@ export default function ProjectBrief({embedded = false}: {embedded?: boolean}) {
     })].join("\n");
     function next(event: FormEvent<HTMLFormElement>) {
         event.preventDefault();
+        if (index === 0 && !type) {
+            setSubmitted(true);
+            document.getElementById("brief-type-store")?.focus();
+            return;
+        }
         const invalid = step.fields.findIndex(({label, kind, required}) => fieldError(label, kind, required));
         if (invalid !== -1) {
             setSubmitted(true);
             document.getElementById(`brief-${index}-${invalid}`)?.focus();
             return;
         }
-        move(index + 1);
+        if (last) {
+            setReview(true);
+            requestAnimationFrame(() => { heading.current?.focus(); heading.current?.scrollIntoView({block:"start"}); });
+        } else move(index + 1);
     }
-    return <div className="brief card" lang="fa" dir="rtl">
-        <p>مرحلهٔ {(index + 1).toLocaleString("fa")} از {(briefSteps.length + 1).toLocaleString("fa")}</p>
-        <progress aria-label="پیشرفت تکمیل فرم" value={index + 1} max={briefSteps.length + 1}/>
-        <StepHeading ref={heading} tabIndex={-1}>{review ? "مرور پیام" : step.title}</StepHeading>
-        {!review && <details open={selected.length > 0} key={`features-${index}`}><summary>امکانات پروژه ({selected.length.toLocaleString("fa")})</summary>
-            <FeaturePicker locale="fa" compact/>
-        </details>}
+    return <div className="brief card" lang={locale} dir={fa ? "rtl" : "ltr"}>
+        <p>{fa ? "مرحلهٔ" : "Step"} {(index + 1).toLocaleString(locale)} {fa ? "از" : "of"} {briefSteps.length.toLocaleString(locale)}</p>
+        <progress aria-label={fa ? "پیشرفت تکمیل فرم" : "Progress"} value={index + 1} max={briefSteps.length}/>
+        <StepHeading ref={heading} tabIndex={-1}>{review ? (fa ? "مرور پیام" : "Review message") : step.title}</StepHeading>
+
         {review ? <>
-            <p>در واتساپ متن پیام آماده است. برای سایر پیام‌رسان‌ها، متن را کپی کنید و در گفت‌وگو بچسبانید و ارسال کنید.</p>
-            <textarea aria-label="متن پیام پروژه" readOnly rows={12} value={message}/>
+            <p>{fa ? "در واتساپ متنت آماده‌ست. برای بقیهٔ پیام‌رسان‌ها، متن رو کپی کن و در گفتگو بفرست." : "WhatsApp opens with your draft. For other messengers, copy and paste it into the chat before sending."}</p>
+            <textarea aria-label={fa ? "متن پیام پروژه" : "Project message"} readOnly rows={12} value={message}/>
             <button type="button" className="btn btn--ghost" onClick={async () => {
-                try { await navigator.clipboard.writeText(message); setCopyStatus("متن پیام کپی شد."); }
-                catch { setCopyStatus("متن کادر بالا را انتخاب و کپی کنید."); }
-            }}>کپی متن پیام</button>
+                try { await navigator.clipboard.writeText(message); setCopyStatus(fa ? "متن پیام کپی شد." : "Copied."); }
+                catch { setCopyStatus(fa ? "متن بالا رو انتخاب و کپی کن." : "Select and copy the text above."); }
+            }}>{fa ? "کپی متن پیام" : "Copy message"}</button>
             <span role="status">{copyStatus}</span>
             <div className="btn-row">
-                <a className="btn btn--wa" href={waLink(message)} target="_blank" rel="noopener noreferrer">واتساپ</a>
-                <a className="btn" href="https://eitaa.com/77356989" target="_blank" rel="noopener noreferrer">ایتا</a>
-                <a className="btn" href="https://ble.ir/h_dev365" target="_blank" rel="noopener noreferrer">بله</a>
-                <a className="btn" href="https://rubika.ir/h_dev365" target="_blank" rel="noopener noreferrer">روبیکا</a>
-                <button className="btn btn--ghost" onClick={() => move(index - 1)}>بازگشت و ویرایش</button></div>
+                <a className="btn btn--wa" href={waLink(message)} target="_blank" rel="noopener noreferrer">{fa ? "واتساپ" : "WhatsApp"}</a>
+                <a className="btn" href="https://eitaa.com/77356989" target="_blank" rel="noopener noreferrer">{fa ? "ایتا" : "Eitaa"}</a>
+                <a className="btn" href="https://ble.ir/h_dev365" target="_blank" rel="noopener noreferrer">{fa ? "بله" : "Bale"}</a>
+                <a className="btn" href="https://rubika.ir/h_dev365" target="_blank" rel="noopener noreferrer">{fa ? "روبیکا" : "Rubika"}</a>
+                <button className="btn btn--ghost" onClick={() => move(index)}>{fa ? "بازگشت و ویرایش" : "Edit"}</button></div>
         </> : <form key={index} noValidate onSubmit={next}>
+            {index === 0 && <fieldset className="brief-types">
+                <legend>{fa ? "نوع پروژه رو انتخاب کن" : "Choose a project type"}</legend>
+                <div>{projectTypes.map(item =>
+                    <label key={item.id}>
+                        <input type="radio" name="project-type" required id={`brief-type-${item.id}`}
+                            checked={item.id === type} onChange={() => setType(item.id)}/>
+                        {item[locale]}
+                    </label>
+                )}</div>
+                {submitted && !type && <span className="brief-error" role="alert">{fa ? "یک گزینه رو انتخاب کن." : "Choose one option."}</span>}
+            </fieldset>}
+            {index === 1 && type && <FeaturePicker locale={locale} type={type}/>}
             {step.fields.map(({label, kind, required}, i) => {
                 const id = `brief-${index}-${i}`;
                 const error = submitted ? fieldError(label, kind, required) : "";
@@ -83,15 +114,15 @@ export default function ProjectBrief({embedded = false}: {embedded?: boolean}) {
                     },
                 };
                 return <div className="brief-field" key={label}>
-                    <label htmlFor={id}>{label}{required && " (الزامی)"}</label>
+                    <label htmlFor={id}>{label}{required ? (fa ? " (الزامی)" : " (required)") : (fa ? " (اختیاری)" : " (optional)")}</label>
                     {kind === "long" ? <textarea {...props} rows={3}/> :
                         <input {...props} type={kind} autoComplete={kind === "tel" ? "tel" : required ? "name" : undefined}
                             dir={kind === "tel" ? "ltr" : undefined}/>}
                     {error && <span className="brief-error" id={`${id}-error`}>{error}</span>}
                 </div>;
             })}
-            <div className="btn-row"><button className="btn" type="submit">{index === briefSteps.length - 1 ? "مرور پیام" : "مرحله بعد"}</button>
-                {index > 0 && <button className="btn btn--ghost" type="button" onClick={() => move(index - 1)}>مرحله قبل</button>}</div>
+            <div className="btn-row"><button className="btn" type="submit">{last ? (fa ? "مرور پیام" : "Review") : (fa ? "مرحله بعد" : "Next")}</button>
+                {index > 0 && <button className="btn btn--ghost" type="button" onClick={() => move(index - 1)}>{fa ? "مرحله قبل" : "Back"}</button>}</div>
         </form>}
     </div>;
 }

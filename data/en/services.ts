@@ -91,13 +91,13 @@ export const SERVICES_EN: Service[] = [
 ];
 
 export const FAQ_EN: [string, string][] = [
-    ["What exactly is Webino-Dev and who is behind it?", "Webino-Dev is a small, agile web and software team in Mashhad with a strong focus on AI. We start with your idea and stay with you until it is live. The core of the team, Hamed Abdollahzade, is a full-stack developer with professional experience building web interfaces for CRM/ERP platforms and vending machine products, and is currently expanding his backend skills."],
-    ["How can you add AI to my product?", "After a short conversation we find where AI adds the most value, such as a support chatbot, a panel assistant or automation of repetitive work. Then we connect it to your site, panel or app."],
-    ["I only have a rough idea and I am not technical. What do I do?", "No problem. In a short conversation we clarify the idea, propose the simplest version that can be built, and write down time and cost clearly."],
+    ["How much does a project cost?", "We estimate the work based on features and development time and send you a written quote."],
+    ["How long does a project take?", "Timing depends on the features and integrations. We provide a delivery schedule with the proposal."],
     ["Is the first consultation paid?", "No. Reviewing your idea and the first proposal are free."],
-    ["How is the project price decided?", "By scope and time. After the conversation you get a written proposal with stages and prices, and payment is in stages."],
+    ["How do payments work?", "Payments are staged. The written proposal sets out each stage and its price."],
     ["Do you offer support after delivery?", "Yes. After delivery there is a support and bug-fix period, and ongoing development if you need it."],
     ["Who owns the code and the project?", "The project and its source code belong to you after payment."],
+    ["I only have a rough idea and I am not technical. What do I do?", "No problem. In a short conversation we clarify the idea, propose the simplest version that can be built, and write down time and cost clearly."],
 ];
 
 export const PROCESS_EN: [string, string][] = [

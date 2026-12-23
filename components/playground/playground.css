@@ -73,3 +73,25 @@
     .lab button:active:not(:disabled) { transform:scale(.97); }
     @keyframes lab-rise { from { opacity:.45; transform:translateY(6px); } }
 }
+
+.lab-progress {display:flex;list-style:none;padding:0;gap:6px}
+.lab-progress li {flex:1;padding-block:8px;color:var(--muted);font-size:clamp(.78rem,2cqw,.92rem);border-top:3px solid var(--line-strong);text-align:center}
+.lab-progress li:is([aria-current],[data-done=true]) {border-color:var(--brand);color:var(--brand)}
+.lab-progress li[aria-current] {font-weight:800;background:var(--brand-soft)}
+.lab-success {color:var(--brand);padding:16px;background:var(--brand-soft);border-radius:12px}
+.lab-switch,.lab button.lab-jump {display:none}
+@container(max-width:660px){
+    .lab-switch {display:grid;grid-template-columns:1fr 1fr;gap:8px}
+    .lab button.lab-jump {display:flex}
+    .lab-grid[data-admin=true] #shop-customer,.lab-grid[data-admin=false] #shop-admin {display:none}
+    .lab-progress li:first-child {flex:1.55}
+}
+
+.lab button.lab-repeat {background:transparent;color:var(--brand);border-color:var(--line-strong);min-height:44px}
+.lab .lab-order button {background:var(--brand);color:var(--on-brand);font-weight:800;min-height:44px}
+.lab .lab-progress li {line-height:1.65}
+@container(max-width:380px){
+    .lab-progress {gap:4px}
+    .lab-progress li {font-size:.75rem}
+    .lab .lab-options button {font-size:.875rem;min-height:44px}
+}

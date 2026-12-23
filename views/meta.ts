@@ -16,6 +16,23 @@ export function homeMeta(locale: Locale): Metadata {
     return pageMeta({title: t.home.meta.title, description: t.home.meta.description, path: "/", locale, translated: true, keywords: KEYWORDS[locale]});
 }
 
+export function projectsMeta(locale: Locale): Metadata {
+    return pageMeta({
+        title: locale === "fa" ? "نمونه‌کارهای وبینو" : "Webino projects",
+        description: locale === "fa" ? "نمونه‌کارهای وبینو را به تفکیک نوع پروژه ببینید." : "Explore Webino’s work by project type.",
+        path: "/projects/", locale, translated: true,
+    });
+}
+
+export function labMeta(locale: Locale): Metadata {
+    const fa = locale === "fa";
+    return pageMeta({
+        title: fa ? "آزمایشگاه کد | وبینو" : "Code Lab | Webino",
+        description: fa ? "کد HTML، CSS و JavaScript را ویرایش کنید و نتیجه را زنده ببینید." : "Edit HTML, CSS and JavaScript with a live preview.",
+        path: "/lab/", locale, translated: true,
+    });
+}
+
 export function aboutMeta(locale: Locale): Metadata {
     const t = UI[locale];
     return pageMeta({title: t.about.meta.title, description: t.about.meta.description, path: "/about/", locale, translated: true, type: "profile"});

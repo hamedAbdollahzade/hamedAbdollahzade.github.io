@@ -1,12 +1,10 @@
-/* One fixed, uninterrupted AB scene for the entire homepage. Native scroll changes
-   the foreground content, not the actor. Other routes keep their normal layout. */
+/* Shared scene and palette for the homepage. */
 .site-shell[data-ab-experience=true]{--ab-progress:0;position:relative;isolation:isolate;background:#06111a;color:#ecf7fb;--bg:#060b12;--bg-2:#09141e;--card:#0d202b;--card-2:#142c39;--card-3:#173441;--card-4:#294653;--panel:#0d202b;--line:#80d2e31f;--line-strong:#80d2e343;--brand:#78eef5;--brand-dark:#a8f9ff;--brand-soft:#6deafa19;--on-brand:#05151b;--ink:#ecf7fb;--ink-soft:#d3e5ed;--muted:#a3bfc9;--muted-2:#8badb8;--footer-bg:#09141e;--landing-surface:#0d202b;--primary:#78eef5;--primary-dark:#a8f9ff;--on-primary:#05151b}
 .site-shell[data-ab-experience=true] .ab-fixed-atmosphere{position:fixed;inset:0;z-index:0;pointer-events:none;background:radial-gradient(ellipse at 74% 44%,#133d48,#0a1c2a 32%,#06101a 68%,#040911 100%);overflow:hidden}
 .ab-fixed-atmosphere::after{content:"";position:absolute;inset:0;opacity:.65;background:repeating-linear-gradient(90deg,transparent 0,transparent calc(25% - 1px),#93dcf410 calc(25% - 1px),#93dcf410 25%);pointer-events:none}
 .site-shell[data-ab-experience=true] .ab-persistent-stage{position:fixed;z-index:2;right:clamp(-140px,-5vw,-18px);top:50%;translate:0 -50%;width:clamp(670px,79vw,1280px);max-width:calc(100vw - 3vw);aspect-ratio:3/2;margin:0;pointer-events:none;transform-origin:72% 50%;transition:filter .25s;isolation:isolate}
 .ab-persistent-stage .ab-palm,.ab-persistent-stage .ab-motion-toggle{pointer-events:auto}
 .ab-persistent-stage .ab-art{mask-image:linear-gradient(to bottom,#000 76%,transparent 100%)}
-.ab-persistent-stage .ab-art-fallback{transform:perspective(1100px) rotateY(calc(var(--look-x,0)*9deg + var(--story-focus,0)*-5deg)) rotateX(calc(var(--look-y,0)*-5deg)) translate3d(calc(var(--look-x,0)*12px),calc(var(--look-y,0)*6px + var(--story-scroll,0)*-18px),0)}
 .ab-persistent-stage .ab-stage-orbit{inset:8% 10%;opacity:.8}
 .ab-persistent-stage .ab-motion-toggle{right:12%;bottom:8%;pointer-events:auto;z-index:5}
 .ab-viewport-chapter{position:absolute;z-index:4;right:11%;top:5%;display:grid;justify-items:end;gap:4px;max-width:40%;text-align:right;color:#a6e5ec;font:650 clamp(9px,1vw,12px)/1.4 CoverInter,Arial,sans-serif;letter-spacing:.11em;direction:ltr;pointer-events:none;text-shadow:0 2px 12px #02070c}
@@ -170,4 +168,186 @@
         bottom: max(calc(6% + 46px), calc(50% - 50dvh + 71px));
         flex-wrap: wrap;
     }
+}
+
+/* Fill the opening viewport while keeping AB's visor clear of the headline. */
+@media (min-width:1001px) {
+    .site-shell[data-ab-experience=true] .ab-persistent-stage[data-hero=true] {
+        --hero-width: max(98vw, 144svh);
+        --stage-offset: calc(44vw - var(--hero-width) / 2);
+        width:var(--hero-width);
+        max-width:none;
+        right:var(--stage-offset);
+    }
+    .ab-persistent-stage[data-hero=true] .ab-art {
+        mask-image:linear-gradient(90deg,transparent 11%,#000 38%);
+    }
+}
+@media (max-width:1000px) {
+    .site-shell[data-ab-experience=true] {
+        --stage-width:min(118vw, 73svh);
+    }
+    .site-shell[data-ab-experience=true] .ab-persistent-stage :is(.ab-motion-toggle,.ab-viewport-chapter) {
+        right:max(6%,calc(50% - 46vw));
+    }
+    .site-shell[data-ab-experience=true] .ab-persistent-stage .ab-tracking {
+        left:max(6%,calc(50% - 46vw));
+    }
+}
+
+/* Keep the actor and its controls outside the reading column. */
+@media(min-width:1001px){
+    .site-shell[data-ab-experience=true] {
+        --ab-content-width:min(63vw,1100px);
+        --ab-content-margin:max(4vw,calc((100vw - 1650px)/2));
+    }
+    .site-shell[data-ab-experience=true] .ab-persistent-stage[data-hero=true] {
+        --hero-width:min(95vw,148svh);
+        --stage-offset:calc(44vw - var(--hero-width) / 2 + 2vw);
+    }
+    .ab-persistent-stage[data-hero=true] .ab-art {
+        mask-image:linear-gradient(90deg,transparent 28%,#000 42%);
+    }
+    .site-shell[data-ab-experience=true] .ab-persistent-stage:not([data-hero]) {
+        --rail:min(580px,calc(100vw - var(--ab-content-width) - var(--ab-content-margin) - 114px));
+        --stage-offset:calc(99px - var(--rail)*.075);
+        width:calc(var(--rail)*1.15);right:var(--stage-offset);
+        transition:opacity .25s,filter .25s;
+    }
+    .ab-persistent-stage:not([data-hero]) :is(.ab-tracking,.ab-viewport-chapter,.ab-stage-orbit) {display:none}
+    .site-shell[data-ab-experience=true]:not(:is([data-ab-section=services],[data-ab-section=why-webino],[data-ab-section=contact])) .ab-persistent-stage:not([data-hero]) {
+        visibility:hidden;opacity:0;
+    }
+    .ab-persistent-stage:not([data-hero]) .ab-art {visibility:hidden}
+    .ab-section-pose {
+        position:absolute;top:50%;left:50%;translate:-50% -50%;width:86%;aspect-ratio:1;
+        background:var(--pose) center/contain no-repeat;
+        mask-image:linear-gradient(black 80%,transparent);
+    }
+    .site-shell[data-ab-section=services] {--pose:url("/assets/images/ab/services.webp")}
+    .site-shell[data-ab-section=why-webino] {--pose:url("/assets/images/ab/proof.webp")}
+    .site-shell[data-ab-section=contact] {--pose:url("/assets/images/ab/contact.webp")}
+    .site-shell[data-ab-experience=true] .site-main>.content>:is(#projects,#playground,#process,#developers,#faq),
+    .site-shell[data-ab-experience=true] .site-footer {
+        width:min(1120px,calc(92vw - 100px));max-width:none;justify-self:end;
+    }
+    .site-shell[data-ab-experience=true]:lang(en) .site-main>.content>:is(#projects,#playground,#process,#developers,#faq){justify-self:start}
+}
+@media(max-width:1000px){
+    .site-shell[data-ab-experience=true] .creative-cover.ab-hero {
+        align-content:start;min-height:auto;padding-top:calc(var(--stage-top) + var(--stage-width) * .66);
+    }
+    .site-shell[data-ab-experience=true] .ab-copy {gap:12px}
+}
+
+.ab-service-tile {position:relative}
+.ab-service-links a:first-child:after {content:"";position:absolute;inset:0;border-radius:14px}
+.ab-service-links a + a {position:relative;z-index:1}
+.ab-service-tile:is(:hover,:focus-within) {border-color:#78eef5}
+.ab-service-tile .ab-service-icon {width:78px;height:74px;border:0;background:none}
+.service-model {display:block;width:100%;height:100%;background:url("/assets/images/ab/icons.webp") 0 0/200% 200% no-repeat}
+.ab-service-tile:nth-child(2) .service-model {background-position:100% 0}
+.ab-service-tile:nth-child(3) .service-model {background-position:0 100%}
+.ab-service-tile:nth-child(4) .service-model {background-position:100% 100%}
+@media(prefers-reduced-motion:no-preference){
+    .service-model {transition:transform .28s}
+    .ab-service-tile:is(:hover,:focus-within) .service-model {transform:translateY(-4px) rotate(4deg)}
+}
+
+.selected-grid {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.all-projects {justify-self:center}
+.landing-benefits h3 svg {width:30px;height:30px}
+#developers .dev-top {flex-wrap:wrap}
+#developers .dev-top > div {flex:1;min-width:120px}
+.profile-link {font-size:.8rem;color:var(--brand);margin-inline-start:auto}
+@media(hover:hover){
+    .dev-card:not(:hover,:focus-visible) .profile-link {opacity:0}
+}
+@media(max-width:760px){
+    .selected-grid {grid-template-columns:minmax(0,1fr);gap:12px}
+    #projects .selected-grid .project-card {display:grid;grid-template-columns:30% minmax(0,1fr);align-content:center;gap:6px;padding:10px}
+    #projects .selected-grid .project-media {grid-row:1/4;align-self:center;aspect-ratio:1;border-radius:8px}
+    #projects .selected-grid .project-card :is(h3,p,.tile-more) {font-size:.875rem;line-height:1.6;padding:0;text-align:start}
+    #projects .selected-grid .tile-more {background:none}
+}
+
+.site-shell[data-ab-experience=true] #process .steps {grid-template-columns:minmax(0,1fr);gap:0;list-style:none;padding:0}
+.site-shell[data-ab-experience=true] #process .step {
+    position:relative;grid-column:auto;gap:18px;padding:0 0 28px;background:none;border:0;box-shadow:none;
+}
+#process .step:not(:last-child)::before {
+    content:"";position:absolute;inset-inline-start:17px;top:36px;bottom:0;width:2px;
+    background:linear-gradient(#78eef5,#78eef5) top/100% 0 no-repeat #254652;
+}
+#process .step[data-reached]::before {background-size:100% 100%}
+#process .step-num {position:relative;display:grid;place-items:center;flex:0 0 36px;height:36px;border-radius:50%;background:#193849;color:#bce6ed}
+#process [data-reached] .step-num {background:#78eef5;color:#06111a;box-shadow:0 0 22px #78eef53d}
+@media(prefers-reduced-motion:no-preference){
+    #process .step::before {transition:background-size .45s}
+    #process .step-num {transition:background .3s,color .3s}
+}
+
+.ab-current {
+    position:fixed;z-index:83;top:82px;right:22px;display:grid;justify-items:center;gap:2px;
+    font-size:12px;line-height:1.45;color:#d4edf1;pointer-events:none;
+    background:#071622ef;padding:6px 9px;border-radius:10px;
+}
+.ab-current b {font-variant-numeric:tabular-nums;color:#78eef5}
+.site-shell[data-ab-experience=true] #process .landing-section-head {justify-content:center;text-align:center}
+.process-layout {display:grid;grid-template-columns:1.2fr 1fr;align-items:center;gap:clamp(24px,5vw,68px)}
+.process-robot {width:100%;max-width:440px;justify-self:center;height:auto;mask-image:linear-gradient(black 86%,transparent)}
+#process .btn {justify-self:center}
+#process .step p {font-size:1rem}
+#process .step h3 {font-size:1.18rem}
+#process .step:last-child {padding-bottom:0}
+#projects .selected-grid .project-media {background:linear-gradient(150deg,#214352,#091520);padding:10px}
+#projects .selected-grid .project-media img {border-radius:8px}
+.site-shell .link-more,.site-shell .ab-service-links a {color:var(--brand);font-weight:750}
+.site-shell .link-more {background:var(--brand-soft);box-shadow:none;border:1px solid var(--line-strong)}
+.site-shell .link-more:is(:hover,:focus-visible) {color:var(--on-brand);background:var(--brand)}
+.site-shell .ab-service-links a {min-height:44px;font-size:.875rem}
+.ab-service-tile p {font-size:clamp(.875rem,1.15vw,1rem)}
+.site-shell[data-ab-experience=true] .ab-hero .ab-bottom a {font-size:.78rem;line-height:1.6;letter-spacing:normal}
+.site-shell .ab-hero .ab-copy p {color:#dae9f1;text-shadow:0 1px 5px #06111a}
+@media(min-width:1001px){
+    .site-shell[data-ab-experience=true] .ab-copy::before {
+        inset:-20px -70px -55px -20px;background:radial-gradient(ellipse 50% 45% at 50% 55%,#06111a 10%,#06111a99 62%,transparent 100%);
+    }
+    .site-shell[data-ab-experience=true] .ab-persistent-stage[data-hero=true] .ab-motion-toggle {
+        right:calc(145px - var(--stage-offset));top:calc(50% - 50dvh + 18px);bottom:auto;min-height:44px;font-size:13px;
+    }
+    .ab-persistent-stage .ab-tracking {display:none}
+    .ab-persistent-stage .ab-viewport-chapter b {display:none}
+}
+@media(min-width:1001px) and (max-height:730px){
+    .ab-current {top:18px;right:150px}
+}
+@media(max-width:1000px){
+    .ab-current {top:calc(12px + env(safe-area-inset-top));left:64px;right:auto;padding:3px 6px;font-size:12px}
+    .site-shell[data-ab-experience=true] .ab-hero :is(.ab-kicker,.ab-id),
+    .ab-persistent-stage :is(.ab-tracking,.ab-viewport-chapter b),
+    .site-main .ab-section-eyebrow,.site-main .shop-panel header span {display:none}
+    .site-shell[data-ab-experience=true] .ab-hero .ab-bottom {justify-content:center}
+    .site-shell[data-ab-experience=true] .ab-copy p {font-size:1rem}
+    .site-shell[data-ab-experience=true] .ab-persistent-stage .ab-motion-toggle {bottom:10%;font-size:12px}
+    .contact-section .contact-robot {width:min(54%,210px)}
+}
+@media(max-width:760px){
+    .process-layout {grid-template-columns:minmax(0,1fr);gap:10px}
+    .process-robot {grid-row:1;width:min(60%,215px)}
+    #process .step p {font-size:.93rem}
+    #projects .selected-grid .project-media {padding:3px}
+    .ab-service-tile .ab-service-icon {width:62px;height:62px}
+    .ab-service-links a {line-height:1.6}
+}
+@media(max-width:379px){
+    .ab-services-tiles {grid-template-columns:minmax(0,1fr)}
+    .ab-services-tiles .ab-service-tile {grid-template-columns:54px minmax(0,1fr);grid-template-rows:auto auto auto;gap:4px 12px;min-height:0}
+    .ab-service-tile-top {grid-row:1/4;align-self:start}
+    .ab-service-tile .ab-service-icon {width:54px;height:54px}
+    .ab-services-tiles .ab-service-index {display:none}
+    .ab-service-links {gap:0 10px}
+    .site-shell .ab-service-links a {font-size:.82rem}
+    .ab-current {left:60px;font-size:11px}
+    .ab-current span {max-width:62px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 }

@@ -440,3 +440,21 @@ html:has(:target) .studio-curtain {display: none;}
 @media(max-width:850px){.ab-services-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.ab-featured-project{grid-template-columns:minmax(0,1fr);gap:22px;min-height:0}.ab-featured-copy h3{font-size:clamp(2.1rem,7vw,4rem)}.ab-device-visual{max-width:690px;width:100%;justify-self:center}.ab-featured-copy h3{white-space:normal}}
 @media(max-width:520px){.ab-services-grid{grid-template-columns:minmax(0,1fr)}.ab-service-card{min-height:0}.ab-featured-project{padding:20px 15px}.ab-device-desktop{padding:4px}.ab-device-phone{padding:3px;border-radius:10px}.ab-device-phone img{border-radius:6px}.ab-featured-copy h3{font-size:2rem}.ab-featured-copy h3 br{display:block}.site-shell[data-landing="true"] .section-guide{grid-template-columns:minmax(0,1fr) 108px}.site-shell[data-landing="true"] .section-guide-character{width:110px}}
 @media(prefers-reduced-motion:reduce){.ab-service-card,.ab-device-phone,.ab-featured-project{transform:none!important;transition:none!important}}
+
+.landing-proof { container-type: inline-size; }
+.landing-benefits {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px;
+    padding-block-end: 24px;
+    border-bottom: 1px solid var(--line-strong);
+}
+.landing-benefits h3 { display: flex; align-items: center; gap: 10px; font-size: var(--text-card); }
+.landing-benefits svg { width: 22px; height: 22px; flex: none; color: var(--brand); }
+.landing-benefits p { margin-block-start: 6px; color: var(--muted); font-size: var(--text-sm); }
+@container (max-width: 470px) {
+    .landing-benefits { grid-template-columns: 1fr; gap: 18px; padding-inline: 8px; }
+}
+@container (min-width: 860px) {
+    .landing-benefits { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}

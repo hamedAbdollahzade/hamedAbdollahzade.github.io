@@ -35,7 +35,9 @@ export default function Shell({children, crumbs, intro, background}: {children: 
         {Icon: MailIcon, label: t.contactUs, href: "/#contact", active: false},
     ];
     const extraLinks = [
+        {label: fa ? "همهٔ پروژه‌ها" : "All projects", href: "/projects/", active: path === "/projects/"},
         {label: fa ? "دموی تعاملی" : "Interactive demo", href: "/#playground", active: false},
+        {label: fa ? "آزمایشگاه کد" : "Code Lab", href: "/lab/", active: path === "/lab/"},
         {label: t.nav.developers, href: "/developers/", active: path.startsWith("/developers/")},
     ];
     const searchEntries = [
@@ -63,23 +65,23 @@ export default function Shell({children, crumbs, intro, background}: {children: 
 
     const dockLinks = links.flatMap(({Icon, label, href, active}) => Icon ? [
         <Link className="site-dock-item" data-dock-kind={href === "/#services" ? "services" : href === "/#projects" ? "projects" : "secondary"} href={to(href)} key={href} aria-label={label}
-            aria-current={active ? "page" : undefined}><Icon/></Link>,
+            aria-current={active ? "page" : undefined}><Icon/><span>{href === "/#projects" ? (fa ? "آثار" : "Work") : label}</span></Link>,
     ] : []);
 
     return (
-        <div className="site-shell main" data-landing={Boolean(intro)} data-ab-experience={background ? "true" : undefined} data-cover={atCover ? "" : undefined}>
+        <div className="site-shell main" id="page-top" data-landing={Boolean(intro)} data-ab-experience={background ? "true" : undefined} data-cover={atCover ? "" : undefined}>
             {background && <><div className="ab-fixed-atmosphere" aria-hidden="true"/>{background}</>}
             <header className="site-dock">
                 <nav aria-label={t.mainNav}>
                     <Link className="site-dock-item" data-dock-kind="home" href={intro ? "#intro" : to("/")} aria-label={t.homeLabel}
-                        aria-current={path === "/" ? "page" : undefined}><HomeIcon/></Link>
+                        aria-current={atCover ? "page" : undefined}><HomeIcon/><span>{t.homeLabel}</span></Link>
                     {dockLinks.slice(0, 2)}
                     <Link className="site-dock-item site-dock-request" data-dock-kind="request" href={to(PROJECT_REQUEST_PATH)}
-                        aria-label={t.requestShort}><PlusIcon/></Link>
+                        aria-label={t.requestShort}><PlusIcon/><span>{fa ? "شروع پروژه" : "Start project"}</span></Link>
                     {dockLinks.slice(2)}
                     <button className="site-dock-item" data-dock-kind="menu" type="button" ref={menuToggle}
                         aria-label={t.openMenu} aria-controls="site-menu" aria-expanded={menuOpen}
-                        onClick={() => { menu.current?.showModal(); setMenuOpen(true); }}><MenuIcon/></button>
+                        onClick={() => { menu.current?.showModal(); setMenuOpen(true); }}><MenuIcon/><span>{fa ? "منو" : "Menu"}</span></button>
                 </nav>
             </header>
             <dialog className="site-menu" id="site-menu" ref={menu} aria-labelledby="site-menu-title"

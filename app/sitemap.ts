@@ -28,6 +28,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
         bilingual("/project-request/", 0.8, now),
         bilingual("/developers/", 0.8, now),
         ...DEVELOPERS.map((d) => bilingual(`/developers/${d.slug}/`, 0.7, now, d.photo ? [`${SITE}/${d.photo}`] : undefined)),
+        bilingual("/projects/", 0.9, now),
+        bilingual("/lab/", 0.6, now),
         bilingual("/blog/", 0.8, now),
         ...PROJECTS.map((p) => bilingual(`/projects/${p.slug}/`, 0.7, now)),
     ];

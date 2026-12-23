@@ -162,7 +162,7 @@ code, kbd, samp, pre { font-family: var(--font-code); }
 .shot img { display: block; width: 100%; height: auto; border-radius: 14px; border: 1px solid var(--line); }
 .shot figcaption { margin-top: 8px; font-size: 13.5px; color: var(--muted); text-align: center; line-height: 1.7; }
 .project-card h3 { padding-inline: 10px; font-size: 18px; font-weight: 800; line-height: 1.7; }
-.project-card p { padding-inline: 10px; color: var(--muted); font-size: var(--text-action); }
+.project-card p { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; padding-inline: 10px; color: var(--muted); font-size: var(--text-action); }
 .project-card .tile-more { padding-inline: 10px; }
 
 /* ---------- Process ---------- */

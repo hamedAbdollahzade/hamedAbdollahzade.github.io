@@ -24,7 +24,7 @@
 .ab-stage{--look-x:0;--look-y:0;position:relative;isolation:isolate;width:100%;aspect-ratio:3/2;min-width:0;perspective:1100px;direction:ltr}
 .ab-stage-orbit{position:absolute;inset:7% 4%;border:1px solid #57c8df28;border-radius:44%;box-shadow:inset 0 0 76px #72edff15,0 0 70px #40bacd13;transform:rotate(-13deg);z-index:-1;pointer-events:none}
 .ab-art{position:absolute;inset:0;overflow:hidden;mask-image:linear-gradient(to bottom,#000 79%,transparent 100%);pointer-events:none}
-.ab-art-fallback{height:100%;width:100%;object-fit:contain;filter:drop-shadow(0 10px 24px #0008);transform:perspective(1000px) rotateY(calc(var(--look-x) * 5deg)) rotateX(calc(var(--look-y) * -3deg)) translate3d(calc(var(--look-x)*5px),calc(var(--look-y)*3px),0);transition:transform .23s ease-out,opacity .28s}
+.ab-art-fallback{height:100%;width:100%;object-fit:contain;filter:drop-shadow(0 10px 24px #0008);transition:opacity .28s}
 .ab-art:has(.ab-webgl[data-ready]) .ab-art-fallback{opacity:0}
 .ab-webgl{position:absolute;inset:0;opacity:0;transition:opacity .28s}
 .ab-webgl[data-ready]{opacity:1}
@@ -60,7 +60,6 @@ body:has(.ab-hero) .site-corner-tools .icon-btn{border-color:#6dbccc34}
 .ab-grid .ab-stage{grid-column:2;position:absolute;right:clamp(-130px,-8vw,-25px);top:50%;translate:0 -50%;width:clamp(720px,79vw,1280px);max-width:calc(100vw - 3vw);aspect-ratio:3/2;z-index:1;transform-origin:68% 50%}
 .ab-stage .ab-stage-orbit{inset:10% 12%;transform:rotate(-13deg);border-color:#57c8df22}
 .ab-stage .ab-art{mask-image:linear-gradient(to bottom,#000 77%,transparent 100%)}
-.ab-stage .ab-art-fallback{transform:perspective(1100px) rotateY(calc(var(--look-x)*9deg)) rotateX(calc(var(--look-y)*-5deg)) translate3d(calc(var(--look-x)*13px),calc(var(--look-y)*6px),0)}
 .ab-stage[data-impact] .ab-art-fallback{animation:ab-art-thump 1.65s both}
 .ab-stage[data-impact] .ab-art{animation:ab-camera-shake .65s .23s ease-out both}
 .ab-stage .ab-palm{top:53%;left:80%;background:transparent;cursor:pointer;min-width:44px;min-height:44px;padding:0;outline-offset:3px}
@@ -126,3 +125,24 @@ body[data-ab-audio=playing] .ab-tracking::after{content:" / AUDIO REACTIVE";colo
 @keyframes ab-windup{0%,2%{opacity:0;transform:scale(1)}6%{opacity:1;transform:translate(1.2%,-.5%) scale(.97)}17%{opacity:1;transform:translate(3.2%,-1%) scale(.93)}22%{opacity:1;transform:translate(1%,-.4%) scale(1.03)}24%,100%{opacity:0;transform:scale(1.09)}}
 @keyframes ab-strike{0%,21%{opacity:0;transform:translate(2%,0) scale(.96)}24%{opacity:1;transform:translate(-1%,0) scale(1.14)}27%{opacity:1;transform:translate(.4%,-.2%) scale(1.09)}33%{opacity:1;transform:translate(-.3%,.2%) scale(1.07)}48%,65%{opacity:1;transform:scale(1.025)}70%,100%{opacity:0;transform:scale(1)}}
 @media(prefers-reduced-motion:reduce){.ab-punch-layer,.ab-glass-screen{display:none!important}.ab-stage .ab-art{animation:none!important;opacity:1!important;}}
+
+/* When WebGL is unavailable, the helmet pivots above a fixed neck. */
+.ab-art-fallback { position:relative; }
+.ab-art-fallback img { position:absolute; inset:0; width:100%; height:100%; object-fit:contain; }
+.ab-fallback-head { display:none; position:absolute; inset:0; }
+.ab-fallback-head i { position:absolute; top:31.6%; }
+.ab-eye-laser { position:fixed; inset:0; width:100%; height:100%; z-index:89; pointer-events:none; opacity:0; transition:opacity .14s; }
+.ab-eye-laser [data-spot] { filter:drop-shadow(0 0 4px #22faff); }
+.ab-eye-laser path { stroke-linecap:round; stroke-linejoin:round; fill:none; }
+.ab-eye-laser[data-flash] [data-spot] { filter:drop-shadow(0 0 8px #6cffff); }
+@media (min-width:860px) and (prefers-reduced-motion:no-preference) {
+    .ab-static-body { clip-path:polygon(0 0,31% 0,31% 42%,41% 46%,45% 51%,52% 51%,56% 46%,64% 42%,64% 0,100% 0,100% 100%,0 100%); }
+    .ab-fallback-head {
+        display:block;
+        clip-path:polygon(31% 0,64% 0,64% 42%,56% 48%,52% 54%,45% 54%,41% 49%,31% 42%);
+        transform-origin:48% 47%;
+        transform:perspective(900px) rotateY(calc(var(--look-x) * 13deg)) rotateX(calc(var(--look-y) * -8deg)) rotate(calc(var(--look-x) * 3deg));
+        transition:transform .18s ease-out;
+    }
+}
+@media (prefers-reduced-motion:reduce) { .ab-eye-laser { display:none; } }

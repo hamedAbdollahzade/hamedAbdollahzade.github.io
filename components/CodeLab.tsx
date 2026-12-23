@@ -65,11 +65,11 @@ export default function CodeLab({fa}: {fa:boolean}) {
         return ()=> clearTimeout(timer);
     },[code]);
 
-    return <section className="section code-lab" id="playground" aria-labelledby="lab-title">
-        <div className="landing-section-head"><div>
-            <h2 id="lab-title">{fa ? "کد بزن، نتیجه رو ببین" : "Code it. See it live."}</h2>
+    return <section className="section code-lab" id="code-lab" aria-labelledby="lab-title">
+        <header className="block-head"><div>
+            <h1 className="block-title" id="lab-title">{fa ? "کد بزن، نتیجه رو ببین" : "Code it. See it live."}</h1>
             <p>{fa ? "کد سمت چپ رو تغییر بده و برای تنظیم اندازه، خط وسط رو بکش." : "Edit the code on the left. Drag the divider to resize."}</p>
-        </div></div>
+        </div></header>
         <div className="lab-bar" dir="ltr">
             {(Object.keys(sample) as Language[]).map(key=><button type="button" key={key}
                 aria-pressed={lang===key} onClick={()=>setLang(key)}>{key}</button>)}

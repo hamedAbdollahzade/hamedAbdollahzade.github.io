@@ -13,7 +13,7 @@ export default function LandingHero({locale}: {locale: Locale}) {
             <div className="ab-copy" dir={fa?"rtl":"ltr"}>
                 <div className="ab-kicker" dir="ltr"><span/> WEBINO BY HAMED AB <i> / </i> 01</div>
                 <h1 id="landing-title" dir="ltr" lang="en">BUILD<br/>{" "}WHAT’S<br/>{" "}NEXT<span>.</span></h1>
-                <p>{fa?"طراحی و توسعهٔ تجربه‌های دیجیتال؛ از اولین ایده تا یک محصول واقعی و ماندگار.":"Creative development studio. From the first idea to a digital experience that lasts."}</p>
+                <p>{fa?"برای کسب‌وکارت وب‌سایت، فروشگاه اینترنتی، نرم‌افزار اختصاصی و راهکارهای هوش مصنوعی می‌سازیم.":"We build websites, online stores, custom software and AI tools for your business."}</p>
                 <div className="ab-actions"><a className="ab-primary" href={localePath(locale,PROJECT_REQUEST_PATH)}>{fa?"شروع پروژه":"Start a project"}<span aria-hidden="true">↗</span></a><a className="ab-secondary" href="#projects">{fa?"نمونه‌کارها":"View work"}<span aria-hidden="true">↘</span></a></div>
             </div>
         </div>

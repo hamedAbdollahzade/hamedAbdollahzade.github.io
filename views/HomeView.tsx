@@ -1,6 +1,5 @@
 import ContactSection from "@/components/ContactSection";
-import CodeLab from "@/components/CodeLab";
-import MotionIntro from "@/components/MotionIntro";
+import {ChatIcon, DashboardIcon, LayersIcon, MobileIcon, SparkIcon, UsersIcon} from "@/components/Icons";
 import Image from "next/image";
 import Link from "next/link";
 import JsonLd from "@/components/JsonLd";
@@ -11,13 +10,12 @@ import AbScrollStory from "@/components/AbScrollStory";
 import AbRobotStage from "@/components/AbRobotStage";
 import "./ab-persistent.css";
 import ProjectCard from "@/components/ProjectCard";
-import ProjectShowcase from "@/components/ProjectShowcase";
+import CountUp from "@/components/CountUp";
 import Shell from "@/components/Shell";
-import {getBrand, getCourseCopy, getCourses, getDevelopers, getFaq, getProcess, getProjects, getServices} from "@/data/localized";
-import {getPosts} from "@/lib/blog";
+import {getBrand, getDevelopers, getFaq, getProcess, getProjects, getServices} from "@/data/localized";
 import {PROJECT_REQUEST_PATH, localePath} from "@/lib/locale";
 import type {Locale} from "@/lib/locale";
-import {AUTHOR, AUTHOR_EN, AUTHOR_NAMES, AUTHOR_URL, OG_IMAGE, SITE, photoAlt, photoObject, summarize} from "@/lib/site";
+import {AUTHOR, AUTHOR_EN, AUTHOR_NAMES, AUTHOR_URL, OG_IMAGE, SITE, photoObject} from "@/lib/site";
 import {UI} from "@/lib/ui";
 import "./landing.css";
 
@@ -66,12 +64,21 @@ function graph(locale: Locale) {
 export default function HomeView({locale}: {locale: Locale}) {
     const t = UI[locale];
     const fa = locale === "fa";
-    const brand = getBrand(locale);
     const to = (path: string) => localePath(locale, path);
-    const posts = getPosts();
-    const courses = getCourses()
-        .map((c) => ({...c, ...getCourseCopy(c.title, locale), count: posts.filter((p) => p.category === c.title).length}))
-        .filter((c) => c.count > 0);
+    const benefits = [
+        {Icon: SparkIcon, title: fa ? "طراحی اختصاصی" : "Custom design",
+            text: fa ? "قبل از کدنویسی، طرح صفحه‌ها رو با هم مرور می‌کنیم." : "Review page prototypes with us before development starts."},
+        {Icon: MobileIcon, title: fa ? "از موبایل تا دسکتاپ" : "Mobile to desktop",
+            text: fa ? "چیدمان، فرم‌ها و منوها رو برای اندازه‌های مختلف صفحه تنظیم می‌کنیم." : "Layouts, forms and menus adapt to different screen sizes."},
+        {Icon: DashboardIcon, title: fa ? "بارگذاری سریع" : "Fast loading",
+            text: fa ? "تصاویر رو فشرده می‌کنیم و محتوای سنگین رو هنگام نیاز بارگذاری می‌کنیم." : "We optimize images and code so pages load faster."},
+        {Icon: UsersIcon, title: fa ? "کنترل دسترسی" : "Access control",
+            text: fa ? "برای هر نقش در پنل مدیریت، دسترسی‌های مشخصی تعریف می‌کنیم." : "Each role in your dashboard gets its own permissions."},
+        {Icon: LayersIcon, title: fa ? "توسعهٔ مرحله‌ای" : "Room to grow",
+            text: fa ? "با امکانات ضروری شروع می‌کنیم و قابلیت‌های بعدی رو به همان محصول اضافه می‌کنیم." : "Start with the essentials and add features as your business grows."},
+        {Icon: ChatIcon, title: fa ? "پشتیبانی پس از تحویل" : "Support after launch",
+            text: fa ? "بعد از انتشار هم برای رفع مشکل و پاسخ به سؤال‌ها کنارت هستیم." : "After launch, we help resolve issues and answer your questions."},
+    ];
     const faq = getFaq(locale);
     const developers = getDevelopers(locale);
     const projects = getProjects(locale);
@@ -85,39 +92,50 @@ export default function HomeView({locale}: {locale: Locale}) {
     ] as const;
     return (
         <Shell intro={<LandingHero locale={locale}/>} background={<AbRobotStage locale={locale}/>}>
-            <MotionIntro/>
             <JsonLd data={graph(locale)}/>
             <JsonLd data={{"@context": "https://schema.org", "@type": "FAQPage", mainEntity: faq.map(([q, a]) => ({"@type": "Question", name: q, acceptedAnswer: {"@type": "Answer", text: a}}))}}/>
 
             <AbScrollStory locale={locale} services={services.map(({slug,title,short})=>({slug,title,short}))}/>
 
-            <Playground locale={locale}/>
-
             <section className="section landing-projects" id="projects" aria-labelledby="projects-title" data-reveal>
                 <span className="landing-anchor" id="showcase" aria-hidden="true"/>
                 <div className="landing-section-head">
                     <div>
-                        <h2 id="projects-title">{t.home.projectsTitle}</h2>
-                        <p>{t.home.projectsDesc}</p>
+                        <h2 id="projects-title">{fa ? "نمونه‌کارهای منتخب" : "Selected projects"}</h2>
+                        <p>{fa ? "از فروشگاه پوشاک تا مدیریت فروش و آزمون آنلاین" : "From clothing stores to sales dashboards and online exams"}</p>
                     </div>
                 </div>
                 <Link className="ab-featured-project" href={to("/projects/zhincollection/")} aria-label={fa?"مشاهدهٔ نمونه‌کار ژین کالکشن":"View Zhin Collection project"}>
-                    <div className="ab-featured-copy"><div className="ab-section-eyebrow" dir="ltr">02 / SELECTED WORK</div><h3 dir="ltr">ZHIN<br/>COLLECTION<span>.</span></h3><p>{fa?"تجربهٔ فروشگاهی هماهنگ در دسکتاپ و موبایل":"A cohesive storefront across desktop and mobile."}</p><span>{fa?"مشاهدهٔ پروژه":"View case study"} ↗</span></div>
+                    <div className="ab-featured-copy"><div className="ab-section-eyebrow" dir="ltr">03 / SELECTED WORK</div><h3 dir="ltr">ZHIN<br/>COLLECTION<span>.</span></h3><p>{fa?"تجربهٔ فروشگاهی هماهنگ در دسکتاپ و موبایل":"A cohesive storefront across desktop and mobile."}</p><span>{fa?"مشاهدهٔ پروژه":"View case study"} ↗</span></div>
                     <div className="ab-device-visual" aria-hidden="true"><div className="ab-device-desktop"><Image src="/assets/images/zhincollection/home.webp" alt="" width={1440} height={960}/><i/></div><div className="ab-device-phone"><Image src="/assets/images/zhincollection/mobile-home.webp" alt="" width={390} height={844}/></div></div>
                 </Link>
-                <ProjectShowcase locale={locale}>
-                    {projects.map((project) => <ProjectCard key={project.slug} project={project} locale={locale}/>)}
-                </ProjectShowcase>
+                <div className="selected-grid">
+                    {["link-crm", "robot-market", "wikiq"].map(slug => {
+                        const project = projects.find(item => item.slug === slug);
+                        return project && <ProjectCard key={slug} project={project} locale={locale}/>;
+                    })}
+                </div>
+                <Link className="btn landing-primary all-projects" href={to("/projects/")}>
+                    {fa ? "مشاهدهٔ همهٔ پروژه‌ها" : "View all projects"} {t.arrow}
+                </Link>
             </section>
 
-            <CodeLab fa={fa}/>
+            <Playground locale={locale}/>
 
-            <section className="landing-proof" aria-labelledby="proof-title" data-reveal>
+            <section className="landing-proof" id="why-webino" data-ab-label="WHY WEBINO" aria-labelledby="proof-title" data-reveal>
                 <div className="landing-section-head landing-section-head--center">
-                    <h2 id="proof-title">{fa ? "وبینو در یک نگاه" : "Webino at a glance"}</h2>
+                    <h2 id="proof-title">{fa ? "چرا وبینو؟" : "Why Webino?"}</h2>
                 </div>
-                <ul>
-                    {stats.map(([value, label]) => <li key={label}><strong>{number.format(value)}</strong><span>{label}</span></li>)}
+                <div className="landing-benefits">
+                    {benefits.map(({Icon, title, text}) => (
+                        <div key={title}>
+                            <h3><Icon/>{title}</h3>
+                            <p>{text}</p>
+                        </div>
+                    ))}
+                </div>
+                <ul aria-label={fa ? "وبینو در یک نگاه" : "Webino at a glance"}>
+                    {stats.map(([value, label]) => <li key={label}><strong><CountUp value={value} locale={locale}/></strong><span>{label}</span></li>)}
                 </ul>
             </section>
 
@@ -126,39 +144,23 @@ export default function HomeView({locale}: {locale: Locale}) {
                     <div>
                         <h2 id="process-title">{fa ? "از اولین گفتگو تا تحویل پروژه" : "From first conversation to launch"}</h2>
                     </div>
-                    <Link className="btn landing-primary" href={to(PROJECT_REQUEST_PATH)}>{t.requestShort}</Link>
                 </div>
-                <ol className="steps">
-                    {process.map(([title, text], i) => (
-                        <li className="step" id={`process-step-${i + 1}`} key={title}><span className="step-num" aria-hidden="true">{number.format(i + 1)}</span><div><h3>{title}</h3><p>{text}</p></div></li>
-                    ))}
-                </ol>
-            </section>
-
-            <section className="section" id="learn" aria-labelledby="learn-title" data-reveal>
-                <div className="block-head">
-                    <div>
-                        <h2 className="block-title" id="learn-title">{t.home.learnTitle}</h2>
-                        <p className="block-desc">{t.home.learnDesc(posts.length.toLocaleString(locale === "fa" ? "fa-IR" : "en-US"))}</p>
-                    </div>
-                    <Link className="link-more" href={to("/blog/")}>{t.home.allLearn} {t.arrow}</Link>
+                <div className="process-layout">
+                    <ol className="steps">
+                        {process.map(([title, text], i) => (
+                            <li className="step" id={`process-step-${i + 1}`} key={title}><span className="step-num" aria-hidden="true">{number.format(i + 1)}</span><div><h3>{title}</h3><p>{text}</p></div></li>
+                        ))}
+                    </ol>
+                    <Image className="process-robot" src="/assets/images/ab/process.webp" width={840} height={840} alt=""/>
                 </div>
-                <div className="grid grid--services">
-                    {courses.map((c) => (
-                        <Link className="tile-card" href={to(`/blog/#${c.slug}`)} key={c.slug}>
-                            <h3>{c.title}</h3>
-                            <p>{c.description}</p>
-                            <span className="tile-more">{c.count.toLocaleString(locale === "fa" ? "fa-IR" : "en-US")} {t.home.lessons} {t.arrow}</span>
-                        </Link>
-                    ))}
-                </div>
+                <Link className="btn landing-primary" href={to(PROJECT_REQUEST_PATH)}>{fa ? "شروع پروژه" : "Start a project"} ↗</Link>
             </section>
 
             <section className="section" id="developers" aria-labelledby="devs-title" data-reveal>
                 <div className="block-head">
                     <div>
-                        <h2 className="block-title" id="devs-title">{t.home.devsTitle}</h2>
-                        <p className="block-desc">{t.home.devsDesc}</p>
+                        <h2 className="block-title" id="devs-title">{fa ? "تیم وبینو" : "Meet Webino"}</h2>
+                        <p className="block-desc">{fa ? "برای آشنایی با تجربه و پروژه‌های هر نفر، پروفایلش رو ببین." : "Explore our team’s work on storefronts, sales dashboards and mobile apps."}</p>
                     </div>
                     <Link className="link-more" href={to("/developers/")}>{t.home.allDevs} {t.arrow}</Link>
                 </div>
@@ -166,11 +168,10 @@ export default function HomeView({locale}: {locale: Locale}) {
                     {developers.map((d) => (
                         <Link className="dev-card" href={to(`/developers/${d.slug}/`)} key={d.slug}>
                             <div className="dev-top">
-                                <Avatar name={d.name} photo={d.photo} size={72} alt={d.slug === "hamed-abdollahzade" ? photoAlt(locale) : `${d.name}، ${d.role}`}/>
+                                <Avatar name={d.name} size={52}/>
                                 <div><h3>{d.name}</h3><div className="dev-role">{d.role}</div></div>
+                                <span className="profile-link">{fa ? "پروفایل" : "Profile"} ↗</span>
                             </div>
-                            <p>{summarize(d.bio, 150)}</p>
-                            <ul className="tags">{d.skills.slice(0, 5).map((s) => <li key={s}>{s}</li>)}</ul>
                         </Link>
                     ))}
                 </div>

@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import {getBrand} from "@/data/localized";
 import {localePath, PROJECT_REQUEST_PATH, type Locale} from "@/lib/locale";
@@ -11,14 +12,23 @@ import "./contact-section.css";
 export default function ContactSection({locale}: {locale: Locale}) {
  const fa=locale==="fa",t=UI[locale],brand=getBrand(locale);
  return <section className="section landing-contact contact-section" id="contact" aria-labelledby="contact-title" data-reveal>
-  <header className="landing-section-head contact-heading"><div><div className="ab-section-eyebrow" dir="ltr">LET'S CONNECT <span>●</span></div><h2 id="contact-title">{t.contactUs}</h2><p>{fa?"برای مشاوره، شروع پروژه یا پرسیدن سؤال، راه ارتباطی دلخواهت را انتخاب کن.":"Choose the way you prefer to get in touch, ask a question or start a project."}</p></div></header>
+  <header className="landing-section-head contact-heading">
+   <div>
+    <div className="ab-section-eyebrow" dir="ltr">09 / LET’S BUILD <span>●</span></div>
+    <h2 id="contact-title">{fa ? "ایده‌ات رو به واقعیت تبدیل کنیم" : "Let’s bring your idea to life"}</h2>
+    <p>{fa ? "از اولین گفتگو تا انتشار محصول کنارت هستیم. جزئیات پروژه رو بفرست یا با یک مشاورهٔ رایگان شروع کن." : "We’re here from the first conversation through launch. Share your brief or start with a free consultation."}</p>
+   </div>
+   <Image className="contact-robot" src="/assets/images/ab/contact.webp" alt="" width={840} height={840}/>
+  </header>
   <div className="contact-actions">
-   <Link className="contact-action contact-action--primary" href={localePath(locale,PROJECT_REQUEST_PATH)}><span className="contact-action-top"><FolderIcon/><span aria-hidden="true">↗</span></span><span><strong>{t.requestShort}</strong><small>{fa?"ثبت جزئیات پروژه":"Share project details"}</small></span></Link>
-   <OpenChat className="contact-action"><span className="contact-action-top"><ChatIcon/><span aria-hidden="true">↗</span></span><span><strong>{t.home.startChat}</strong><small>{fa?"گفتگو در همین سایت":"Chat on this website"}</small></span></OpenChat>
-   <a className="contact-action" href={waLink(t.chat.defaultWa)} target="_blank" rel="noopener noreferrer"><span className="contact-action-top"><WhatsAppIcon/><span aria-hidden="true">↗</span></span><span><strong>{t.footer.whatsapp}</strong><small>{fa?"پیام مستقیم":"Direct message"}</small></span></a>
-   <a className="contact-action" href={`tel:${brand.phone}`}><span className="contact-action-top"><PhoneIcon/><span aria-hidden="true">↗</span></span><span><strong>{t.home.callPhone}</strong><small dir="ltr">{brand.phoneDisplay}</small></span></a>
+   <Link className="btn" href={localePath(locale,PROJECT_REQUEST_PATH)}><FolderIcon/>{fa ? "شروع پروژه" : "Start a project"} ↗</Link>
+   <OpenChat className="btn btn--ghost"><ChatIcon/>{fa ? "مشاورهٔ رایگان" : "Free consultation"}</OpenChat>
   </div>
-  <div className="contact-email"><span className="contact-email-label"><MailIcon/><span>{fa?"ایمیل":"Email"}</span></span><a href={`mailto:${brand.email}`} dir="ltr">{brand.email}</a></div>
+  <div className="contact-links">
+   <a href={waLink(t.chat.defaultWa)} target="_blank" rel="noopener noreferrer"><WhatsAppIcon/>{t.footer.whatsapp}</a>
+   <a href={`tel:${brand.phone}`}><PhoneIcon/>{t.home.callPhone}</a>
+   <a href={`mailto:${brand.email}`}><MailIcon/>{fa ? "ایمیل" : "Email"}</a>
+  </div>
   <OfficeMap fa={fa}/>
  </section>;
 }
