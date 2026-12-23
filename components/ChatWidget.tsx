@@ -3,6 +3,8 @@
 import {useCallback, useEffect, useRef, useState} from "react";
 import type {FormEvent} from "react";
 import {getBrand} from "@/data/localized";
+import {chatAnswer, type Reply} from "@/lib/chatAnswers";
+import "./holo-chat.css";
 import {waLink} from "@/lib/site";
 import {ChatIcon, SendIcon, WhatsAppIcon} from "./Icons";
 import {useLocale} from "./LocaleProvider";
@@ -10,8 +12,8 @@ import {useLocale} from "./LocaleProvider";
 /** Optional: set NEXT_PUBLIC_FORM_ENDPOINT at build time to also POST each request to your own backend. */
 const ENDPOINT = process.env.NEXT_PUBLIC_FORM_ENDPOINT;
 
-type Step = "topic" | "idea" | "name" | "phone" | "ready";
-interface Msg { from: "bot" | "user"; text: string }
+type Step = "ask" | "topic" | "idea" | "name" | "phone" | "ready";
+type Msg = Reply & {from:"bot"|"user"};
 
 const toLatinDigits = (s: string) => s.replace(/[۰-۹]/g, (d) => String("۰۱۲۳۴۵۶۷۸۹".indexOf(d))).replace(/[٠-٩]/g, (d) => String("٠١٢٣٤٥٦٧٨٩".indexOf(d)));
 
@@ -19,11 +21,14 @@ export default function ChatWidget() {
     const {locale, t} = useLocale();
     const brand = getBrand(locale);
     const c = t.chat;
-    const greeting: Msg[] = [{from: "bot", text: c.greeting1}, {from: "bot", text: c.greeting2}];
+    const fa=locale==="fa";
+    const greeting:Msg[]=[{from:"bot",text:fa?"سلام! من دستیار وبینو هستم. دربارهٔ خدمات، هزینه‌ها یا نمونه‌کارها چی می‌خوای بدونی؟":"Hi! I’m Webino’s assistant. Ask me about services, pricing or past projects."}];
+    const suggestions=fa?["خدمات","هزینه‌ها","نمونه‌کارها"]:["Services","Pricing","Projects"];
+
 
     const [open, setOpen] = useState(false);
     const [toast, setToast] = useState(false);
-    const [step, setStep] = useState<Step>("topic");
+    const [step, setStep] = useState<Step>("ask");
     const [msgs, setMsgs] = useState<Msg[]>(greeting);
     const [answers, setAnswers] = useState({topic: "", idea: "", name: "", phone: ""});
     const [value, setValue] = useState("");
@@ -34,6 +39,11 @@ export default function ChatWidget() {
     const closeRef = useRef<HTMLButtonElement>(null);
     const readyRef = useRef<HTMLButtonElement>(null);
     const inputRef = useRef<HTMLTextAreaElement>(null);
+
+    function ask(question:string) {
+        setMsgs(m=>[...m,{from:"user",text:question},{from:"bot",...chatAnswer(locale,question)}]);
+        setValue("");
+    }
 
     const pickTopic = useCallback((topic: string) => {
         setAnswers((a) => ({...a, topic}));
@@ -55,7 +65,7 @@ export default function ChatWidget() {
             opener.current = document.activeElement instanceof HTMLElement ? document.activeElement : null;
             setOpen(true);
             const topic = (e as CustomEvent<{topic?: string}>).detail?.topic;
-            if (topic && step === "topic") pickTopic(topic);
+            if (topic && (step === "ask" || step === "topic")) {setValue("");pickTopic(topic);}
         };
         window.addEventListener("webino:open-chat", onOpen);
         return () => window.removeEventListener("webino:open-chat", onOpen);
@@ -74,7 +84,7 @@ export default function ChatWidget() {
 
     useEffect(() => {
         if (!open) return;
-        if (step === "topic") closeRef.current?.focus();
+        if (step === "topic" || (step==="ask" && matchMedia("(pointer:coarse)").matches)) closeRef.current?.focus();
         else if (step === "ready") readyRef.current?.focus();
         else inputRef.current?.focus();
     }, [open, step]);
@@ -88,6 +98,8 @@ export default function ChatWidget() {
     function onSubmit(e: {preventDefault: () => void}) {
         e.preventDefault();
         const text = value.trim();
+        if (!text) return;
+        if(step==="ask") return ask(text);
         if (step === "idea") {
             if (text.length < 5) return setError(c.shortIdea);
             setAnswers((a) => ({...a, idea: text}));
@@ -124,7 +136,7 @@ export default function ChatWidget() {
         closeChat();
         setToast(true);
         setTimeout(() => {
-            setStep("topic");
+            setStep("ask");
             setMsgs(greeting);
             setAnswers({topic: "", idea: "", name: "", phone: ""});
             setValue("");
@@ -132,18 +144,20 @@ export default function ChatWidget() {
         }, 400);
     }
 
-    const placeholder = step === "idea" ? c.ideaPlaceholder : step === "name" ? c.namePlaceholder : c.phonePlaceholder;
+    const placeholder = step==="ask" ? (fa?"سؤالت رو بنویس…":"Ask a question…") : step === "idea" ? c.ideaPlaceholder : step === "name" ? c.namePlaceholder : c.phonePlaceholder;
 
     return (
         <>
-            <section className={`chat-panel${open ? " is-open" : ""}`} id="site-chat" role="dialog" inert={!open} aria-label={c.title} aria-hidden={!open}>
+            <section className={`chat-panel holo-chat${open ? " is-open" : ""}`} id="site-chat" role="dialog" inert={!open} aria-label={c.title} aria-hidden={!open}>
                 <header className="chat-head">
-                    <span className="chat-avatar"><ChatIcon/></span>
-                    <div><h2>{brand.name}</h2><p>{c.status}</p></div>
+                    <img src="/assets/images/ab/galaxy.webp" className="chat-bot" alt="" width={90} height={60}/>
+                    <div><h2>{fa?"دستیار وبینو":"Webino Assistant"}</h2><p>{fa?"راهنمای خودکار":"Automated guide"}</p></div>
                     <button ref={closeRef} className="chat-close" type="button" aria-label={c.close} onClick={closeChat}>×</button>
                 </header>
                 <div className="chat-body" ref={bodyRef} aria-live="polite">
-                    {msgs.map((m, i) => <div key={i} className={`msg msg--${m.from}`}>{m.text}</div>)}
+                    {msgs.map((m, i) => <div key={i} className={`msg msg--${m.from}`}>{m.text}
+                        {m.links?.map(link=><a key={link.href} href={link.href}>{link.label}</a>)}
+                    </div>)}
                     {step === "topic" && (
                         <div className="chat-chips">
                             {c.topics.map((topic) => <button key={topic} type="button" className="chat-chip" onClick={() => pickTopic(topic)}>{topic}</button>)}
@@ -151,7 +165,11 @@ export default function ChatWidget() {
                     )}
                 </div>
                 <div className="chat-foot">
-                    {(step === "idea" || step === "name" || step === "phone") && (
+                    {step==="ask"&&<div className="chat-chips">
+                        {suggestions.map(q=><button type="button" className="chat-chip" key={q} onClick={()=>ask(q)}>{q}</button>)}
+                        <button className="chat-chip" type="button" onClick={()=>{setValue("");setStep("topic");setMsgs(m=>[...m,{from:"bot",text:c.greeting2}])}}>{fa?"ثبت درخواست":"Start a project"}</button>
+                    </div>}
+                    {(step==="ask" || step === "idea" || step === "name" || step === "phone") && (
                         <form className="chat-form" onSubmit={(e: FormEvent) => onSubmit(e)}>
                             <textarea
                                 ref={inputRef}
@@ -170,6 +188,7 @@ export default function ChatWidget() {
                             <button className="chat-send" type="submit" aria-label={c.send} disabled={!value.trim()}><SendIcon/></button>
                         </form>
                     )}
+                    {step!=="ask"&&<button className="chat-back" type="button" onClick={()=>{setStep("ask");setError("");setValue("");setAnswers({topic:"",name:"",idea:"",phone:""});setMsgs(greeting)}}>{fa?"بازگشت به پرسش و پاسخ":"Back to questions"}</button>}
                     {error && <p id="chat-input-error" className="chat-error" role="alert">{error}</p>}
                     {step === "ready" && (
                         <button type="button" ref={readyRef} className="btn btn--wa btn--lg chat-wa" onClick={sendToWhatsApp}><WhatsAppIcon/>{c.sendWhatsApp}</button>

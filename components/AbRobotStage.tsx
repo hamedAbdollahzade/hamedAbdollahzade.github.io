@@ -1,12 +1,11 @@
 "use client";
 
-import {useCallback,useEffect,useRef,useState} from "react";
-import {createPortal} from "react-dom";
+import {useEffect,useRef,useState} from "react";
+import WorldSwitch from "./WorldSwitch";
 import type {Locale} from "@/lib/locale";
 import type {AbMotion} from "./animations/abScene";
 import MotionIntro from "./MotionIntro";
 import AbEyeLaser from "./AbEyeLaser";
-import AbGlassImpact from "./AbGlassImpact";
 
 // Deterministic coordinates keep the server and client star fields identical.
 function starLayer(seed:number, count:number, size:number) {
@@ -24,7 +23,6 @@ const space=<div className="ab-space" aria-hidden="true">
 </div>;
 
 const ART="/assets/images/ab/galaxy.webp";
-const PUNCH_MS=3250;
 const sections: Record<string, [string,string]> = {
     intro:["خانه","Home"], services:["خدمات","Services"], projects:["پروژه‌ها","Work"],
     playground:["دمو","Demo"], "why-webino":["مزیت‌ها","Benefits"], process:["مراحل","Process"],
@@ -35,18 +33,9 @@ export default function AbRobotStage({locale}:{locale:Locale}) {
     const fa=locale==="fa";
     const root=useRef<HTMLDivElement>(null);
     const motion=useRef<AbMotion>({x:0,y:0,paused:false});
-    const [paused,setPaused]=useState(false),[reduced,setReduced]=useState(false),[impact,setImpact]=useState(0),[mode,setMode]=useState<"idle"|"pointer"|"scroll">("idle");
+    const [paused,setPaused]=useState(false),[reduced,setReduced]=useState(false),[mode,setMode]=useState<"idle"|"pointer"|"scroll">("idle");
     const [chapter,setChapter]=useState<Chapter>({index:0,label:sections.intro[fa ? 0 : 1],hero:true,count:Object.keys(sections).length});
-    const manualPause=useRef(false),impactTimer=useRef(0),trackTimer=useRef(0);
-    const [impactPoint,setImpactPoint]=useState({x:.8,y:.53});
-    const playImpact=useCallback(()=>{
-        if(matchMedia("(prefers-reduced-motion: reduce)").matches||manualPause.current)return;
-        const bounds=root.current?.querySelector(".ab-palm")?.getBoundingClientRect();
-        if(bounds) setImpactPoint({x:(bounds.left+bounds.width/2)/innerWidth,y:(bounds.top+bounds.height/2)/innerHeight});
-        root.current?.removeAttribute("data-engaged");
-        setImpact(n=>n+1);root.current?.setAttribute("data-impact","true");
-        window.clearTimeout(impactTimer.current);impactTimer.current=window.setTimeout(()=>{root.current?.removeAttribute("data-impact");setImpact(0);},PUNCH_MS);
-    },[]);
+    const manualPause=useRef(false),trackTimer=useRef(0);
     useEffect(()=>{
         const el=root.current,shell=el?.closest<HTMLElement>(".site-shell");if(!el||!shell)return;
         const media=matchMedia("(prefers-reduced-motion: reduce)"),desktop=matchMedia("(min-width: 860px)");
@@ -106,11 +95,10 @@ export default function AbRobotStage({locale}:{locale:Locale}) {
         media.addEventListener("change",configure);desktop.addEventListener("change",configure);
         setReduced(media.matches);motion.current.paused=media.matches||manualPause.current;
         schedule();
-        return()=>{resize.disconnect();window.removeEventListener("scroll",schedule);window.removeEventListener("resize",schedule);window.removeEventListener("pointermove",move);document.documentElement.removeEventListener("pointerleave",reset);window.removeEventListener("blur",reset);media.removeEventListener("change",configure);desktop.removeEventListener("change",configure);window.clearTimeout(impactTimer.current);window.clearTimeout(trackTimer.current);if(frame)cancelAnimationFrame(frame);if(story)delete story.dataset.enhanced;};
-    },[playImpact,fa]);
-    useEffect(()=>{manualPause.current=paused;motion.current.paused=paused||reduced||!chapter.hero;const shell=root.current?.closest(".site-shell");shell?.toggleAttribute("data-ab-paused",paused||reduced);if(paused||reduced){motion.current.pointerAt=undefined;motion.current.x=motion.current.y=0;root.current?.style.setProperty("--look-x","0");root.current?.style.setProperty("--look-y","0");root.current?.removeAttribute("data-impact");setImpact(0);setMode("idle");}},[paused,reduced,chapter.hero]);
-    function engage(value:boolean){root.current?.toggleAttribute("data-engaged",value);}
-    return <><MotionIntro stage={root} motion={motion} fa={fa}/><AbEyeLaser stage={root} motion={motion} disabled={!chapter.hero||paused||reduced||impact!==0}/>
+        return()=>{resize.disconnect();window.removeEventListener("scroll",schedule);window.removeEventListener("resize",schedule);window.removeEventListener("pointermove",move);document.documentElement.removeEventListener("pointerleave",reset);window.removeEventListener("blur",reset);media.removeEventListener("change",configure);desktop.removeEventListener("change",configure);window.clearTimeout(trackTimer.current);if(frame)cancelAnimationFrame(frame);if(story)delete story.dataset.enhanced;};
+    },[fa]);
+    useEffect(()=>{manualPause.current=paused;motion.current.paused=paused||reduced||!chapter.hero;const shell=root.current?.closest(".site-shell");shell?.toggleAttribute("data-ab-paused",paused||reduced);if(paused||reduced||!chapter.hero){motion.current.pointerAt=undefined;motion.current.x=motion.current.y=0;root.current?.style.setProperty("--look-x","0");root.current?.style.setProperty("--look-y","0");setMode("idle");}},[paused,reduced,chapter.hero]);
+    return <><MotionIntro stage={root} motion={motion} fa={fa}/><AbEyeLaser stage={root} motion={motion} disabled={!chapter.hero||paused||reduced}/>
     <div ref={root} className="ab-stage ab-persistent-stage" data-following={mode==="pointer"||undefined} data-paused={paused||reduced?"true":undefined} data-chapter={chapter.index+1} data-hero={chapter.hero?"true":undefined}>
         {chapter.hero&&space}
         <div className="ab-stage-orbit" aria-hidden="true"/><div className="ab-ambient-light" aria-hidden="true"/>
@@ -118,14 +106,10 @@ export default function AbRobotStage({locale}:{locale:Locale}) {
             <img className="ab-builder" src={ART} width={1536} height={1024} fetchPriority="high" alt=""/>
             <span className="ab-builder-eye"><i/></span>
             <span className="ab-builder-eye"><i/></span>
-            <BuilderCubes/>
         </div>
-        {chapter.hero&&impact!==0&&typeof document!=="undefined"&&createPortal(<div key={impact} className="ab-glass-screen"><AbGlassImpact point={impactPoint}/></div>,document.body)}
-        {!reduced&&chapter.hero&&<button className="ab-palm" type="button" aria-label={fa?"اجرای ضربه مکعب AB به شیشه":"Replay AB’s glass impact"} disabled={paused||impact!==0} onClick={playImpact} onPointerEnter={()=>engage(true)} onPointerLeave={()=>engage(false)} onFocus={()=>engage(true)} onBlur={()=>engage(false)}>
-            <span className="ab-palm-dot" aria-hidden="true"/><span className="ab-palm-label">{fa?"لمس شیشه":"TOUCH GLASS"}</span>
-        </button>}
+        {chapter.hero&&<WorldSwitch locale={locale}/>}
         <div className="ab-section-pose" aria-hidden="true"/>
-        <div className="ab-tracking" aria-hidden="true" data-tracking={mode!=="idle"?"true":undefined}><i/>{impact&&chapter.hero?"GLASS CONTACT":mode==="pointer"?"POINTER TRACKING":mode==="scroll"?"SCROLL TRACKING":"AB / BUILDING"}</div>
+        <div className="ab-tracking" aria-hidden="true" data-tracking={mode!=="idle"?"true":undefined}><i/>{mode==="pointer"?"POINTER TRACKING":mode==="scroll"?"SCROLL TRACKING":"WEBINO / ONLINE"}</div>
         <div className="ab-viewport-chapter" aria-hidden="true"><span>{String(chapter.index+1).padStart(2,"0")} / {String(chapter.count).padStart(2,"0")}</span><b>{chapter.label}</b></div>
         {chapter.hero&&!reduced&&<button className="ab-motion-toggle" type="button" aria-pressed={paused} onClick={()=>setPaused(v=>!v)}>{paused?(fa?"فعال‌کردن حرکت":"Play motion"):(fa?"توقف حرکت":"Pause motion")}</button>}
     </div>
@@ -133,34 +117,5 @@ export default function AbRobotStage({locale}:{locale:Locale}) {
         <b dir="ltr">{String(chapter.index+1).padStart(2,"0")} / {chapter.count}</b>
         <span>{chapter.label}</span>
     </div>}
-    <a className="ab-mobile-badge" href="#intro" aria-label={fa?"بازگشت به ابتدای سایت و ربات AB":"Back to the top and AB"} title={fa?"بازگشت به ابتدا":"Back to top"}><span aria-hidden="true"/></a></>;
-}
-
-// Coordinates match the two open grippers on the 1536 × 1024 illustration.
-function BuilderCubes() {
-    return <svg className="ab-assembly" viewBox="0 0 1536 1024">
-        <defs>
-            <linearGradient id="ab-facet" x2="1" y2="1">
-                <stop stopColor="#f4caff"/><stop offset=".45" stopColor="#ac56ed"/><stop offset="1" stopColor="#48128a"/>
-            </linearGradient>
-            <g id="ab-block" stroke="#f9deff" strokeWidth="2" strokeLinejoin="round">
-                <path fill="#d99cff" d="M0 -34 39 -17 0 0 -39 -17Z"/>
-                <path fill="url(#ab-facet)" d="M-39 -17 0 0 0 46 -39 29Z"/>
-                <path fill="#6923a6" d="M39 -17 0 0 0 46 39 29Z"/>
-                <path fill="none" strokeOpacity=".4" d="M0 -34V12L39 29M0 12 -39 29"/>
-            </g>
-        </defs>
-        <ellipse cx="1374" cy="855" rx="145" ry="38" fill="#33134d" stroke="#f6bf80" strokeWidth="5"/>
-        <ellipse cx="1374" cy="851" rx="122" ry="28" fill="#7526bd" stroke="#ffe0ff" strokeWidth="3"/>
-        <g transform="translate(1374 777)">
-            <use href="#ab-block"/>
-            <use href="#ab-block" x="-39" y="17"/>
-            <use href="#ab-block" x="39" y="17"/>
-            <use href="#ab-block" y="34"/>
-            <use href="#ab-block" y="-46"/>
-            <use href="#ab-block" x="-39" y="-29" className="ab-feed"/>
-            <use href="#ab-block" x="39" y="-29" className="ab-drop"/>
-            <use href="#ab-block" y="-12" className="ab-lock"/>
-        </g>
-    </svg>;
+    <a className="ab-mobile-badge" href="#intro" aria-label={fa?"بازگشت به ابتدای سایت و ربات وبینو":"Back to the top and Webino"} title={fa?"بازگشت به ابتدا":"Back to top"}><span aria-hidden="true"/></a></>;
 }

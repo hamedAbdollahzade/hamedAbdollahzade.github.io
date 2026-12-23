@@ -23,7 +23,7 @@ export default function MotionIntro({stage, motion, fa}: Props) {
         const restoreY = window.scrollY;
         if (restoreY) window.scrollTo({top:0,behavior:"instant"});
         const targets = Array.from(document.querySelectorAll<HTMLElement>(
-            ".site-dock-item, .ab-hero nav a, .ab-actions a, .ab-bottom a, .ab-palm, .ab-motion-toggle"
+            ".site-dock-item, .ab-hero nav a, .ab-actions a, .ab-bottom a, .world-switch, .ab-motion-toggle"
         )).filter(node => {
             const b = node.getBoundingClientRect();
             return b.width && b.height && b.top < innerHeight && b.bottom > 0 &&
@@ -162,7 +162,7 @@ export default function MotionIntro({stage, motion, fa}: Props) {
         return finish;
     }, [stage,motion]);
 
-    const label = fa ? "AB در حال ساخت دکمه‌ها" : "AB is building the controls";
+    const label = fa ? "وبینو در حال ساخت دکمه‌ها" : "Webino is building the controls";
     return <dialog ref={ref} className="ab-boot" aria-label={label}>
         <section className="ab-wake" aria-hidden="true">
             <svg className="ab-boot-eyes" viewBox="0 0 1000 260" role="presentation">

@@ -1,0 +1,27 @@
+.chat-panel.holo-chat {
+    inset:auto 24px calc(88px + env(safe-area-inset-bottom)) auto;
+    width:min(415px,calc(100vw - 32px));height:min(610px,calc(100dvh - 112px));
+    z-index:100;transform:none;transition:none;isolation:isolate;
+    border:1px solid hsl(var(--hue) 100% 82% / 0.6);border-radius:24px;
+    background:radial-gradient(ellipse at 86% 0,hsl(var(--hue) 47% 40% / 0.5),transparent 58%),hsl(var(--hue) 52% 10% / 0.93);
+    backdrop-filter:blur(22px);box-shadow:0 20px 70px hsl(var(--hue) 71% 4% / 0.7),0 0 28px hsl(var(--hue) 100% 69% / 0.26),inset 0 0 25px hsl(var(--hue) 100% 69% / 0.07);
+}
+.holo-chat .chat-head {background:linear-gradient(120deg,hsl(var(--hue) 100% 74% / 0.13),hsl(var(--hue) 62% 55% / 0.2));border-bottom:1px solid hsl(var(--hue) 100% 85% / 0.27);padding:10px 16px;gap:8px}
+.holo-chat .chat-bot {width:90px;height:60px;filter:drop-shadow(0 0 7px hsl(var(--hue) 100% 71% / 0.5))}
+.holo-chat .chat-head p {color:hsl(var(--hue) 100% 91%)}
+.holo-chat .chat-head p::before {content:"";display:inline-block;width:7px;height:7px;background:hsl(var(--hue) 100% 84%);box-shadow:0 0 9px hsl(var(--hue) 100% 77%);border-radius:50%;margin-inline-end:7px}
+.holo-chat .chat-body {min-height:0;background:radial-gradient(hsl(var(--hue) 100% 83% / 0.07) 1px, transparent 1px) 0 0/19px 19px}
+.holo-chat .msg {flex:none;overflow-wrap:anywhere;line-height:1.75;font-size:14px}
+.holo-chat .msg--bot {background:hsl(var(--hue) 41% 23% / 0.85);border:1px solid hsl(var(--hue) 89% 83% / 0.19)}
+.holo-chat .msg a {display:block;color:hsl(var(--hue) 100% 91%);text-decoration:underline;text-underline-offset:4px;padding-block:5px}
+.holo-chat .chat-foot {background:hsl(var(--hue) 51% 13% / 0.81)}
+.holo-chat .chat-chip {font-size:13px;padding:4px 9px;min-height:35px;border-color:hsl(var(--hue) 84% 75% / 0.4)}
+.holo-chat .chat-back {background:none;border:0;color:var(--brand);cursor:pointer}
+.holo-chat .chat-send {background:var(--brand);color:var(--on-brand)}
+.holo-chat .chat-input {font-size:16px;background:hsl(var(--hue) 55% 10%)}
+@media(max-width:600px),(max-height:520px) {
+    .chat-panel.holo-chat {inset:auto 8px max(8px,env(safe-area-inset-bottom)) auto;width:calc(100vw - 16px);height:min(630px,calc(100dvh - 24px))}
+    .holo-chat .chat-head {padding:5px 10px}
+    .holo-chat .chat-foot {padding:9px}
+    .holo-chat .chat-chips {gap:5px}
+}

@@ -1,16 +1,16 @@
-.lab-bar, .lab-panel {background: #091925; color: #f8f3ff;}
+.lab-bar, .lab-panel {background: #091925; color: var(--ink);}
 .lab-bar {display:flex; align-items:center; gap:4px; padding:10px; border-radius:20px 20px 0 0; border-bottom:1px solid #ffffff25;}
 .lab-bar button {font:600 13px var(--font, sans-serif); background:transparent; color:inherit; border:0; border-radius:10px; padding:10px; cursor:pointer;}
 .lab-bar button:last-child {margin-left:auto;}
 .lab-bar button:hover {background:#ffffff18;}
-.lab-bar button[aria-pressed=true] {background:#d5afff; color:#0c0916;}
+.lab-bar button[aria-pressed=true] {background:var(--brand); color:var(--bg);}
 .lab-panel {display:grid; height:clamp(340px,52vh,510px); overflow:hidden; border-radius:0 0 20px 20px; box-shadow:var(--shadow-lg);}
 .lab-panel textarea,.lab-panel iframe {width:100%; min-width:0; height:100%; border:none; border-radius:0; box-sizing:border-box;}
 .lab-panel iframe {background:white;}
-.lab-panel textarea {font:15px/1.75 monospace; color:#bce9f0; background:#1c162e; resize:none; padding:clamp(8px,2vw,24px); direction:ltr; text-align:left; outline-offset:-3px;}
-.lab-divider {cursor:col-resize; touch-action:none; display:grid; place-items:center; background:#31254b;}
-.lab-divider::before {content:""; width:4px; height:56px; background:#d5afff; border-radius:8px;}
-.lab-divider:is(:hover,:focus-visible,:active) {background:#47375d;}
+.lab-panel textarea {font:15px/1.75 monospace; color:#bce9f0; background:var(--card); resize:none; padding:clamp(8px,2vw,24px); direction:ltr; text-align:left; outline-offset:-3px;}
+.lab-divider {cursor:col-resize; touch-action:none; display:grid; place-items:center; background:var(--card-3);}
+.lab-divider::before {content:""; width:4px; height:56px; background:var(--brand); border-radius:8px;}
+.lab-divider:is(:hover,:focus-visible,:active) {background:var(--card-4);}
 .lab-panel:has(.lab-divider:active) iframe {pointer-events:none;}
 @media(max-width:500px){.lab-bar button{padding:9px 6px;}.lab-panel textarea{font-size:13px;}}
 .section.code-lab {gap:0; grid-template-columns:minmax(0,1fr);}

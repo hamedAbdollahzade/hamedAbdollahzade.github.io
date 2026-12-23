@@ -14,7 +14,7 @@ html:has(.ab-boot[open]) {overflow:hidden; scrollbar-gutter:stable}
 }
 .ab-boot progress {width:clamp(34px,12vw,145px); height:5px; accent-color:#b26ef6}
 .ab-boot button {background:none; color:#c18af8; font:inherit; border:none; cursor:pointer; min-height:36px}
-body:has(.ab-boot[open]) :is(.site-dock-item,.ab-hero nav a,.ab-actions a,.ab-bottom a,.ab-palm,.ab-motion-toggle) {
+body:has(.ab-boot[open]) :is(.site-dock-item,.ab-hero nav a,.ab-actions a,.ab-bottom a,.world-switch,.ab-motion-toggle) {
     clip-path:inset(0 var(--ab-cut,0%) 0 0);
 }
 .ab-boot .ab-wake {

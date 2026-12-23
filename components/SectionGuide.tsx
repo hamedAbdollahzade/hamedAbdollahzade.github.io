@@ -20,7 +20,7 @@ export default function SectionGuide({section, locale}: {section: keyof typeof g
     return (
         <figure className="section-guide" data-pose={pose}>
             <figcaption className="section-guide-copy">
-                <strong>{locale === "fa" ? "حامد AB" : "Hamed AB"}</strong>
+                <strong>{locale === "fa" ? "وبینو" : "Webino"}</strong>
                 <p>{message}</p>
             </figcaption>
             <Image className="section-guide-character" src="/assets/images/ab/galaxy.webp"

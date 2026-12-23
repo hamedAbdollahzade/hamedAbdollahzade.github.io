@@ -9,11 +9,16 @@ import {LocaleProvider} from "./LocaleProvider";
 import RevealInit from "./RevealInit";
 import {UI} from "@/lib/ui";
 
-/* Webino has one fixed, dark brand palette. */
+import {worlds} from "@/lib/worlds";
+import "./worlds.css";
 const BOOT_SCRIPT = `(function () {
     var html = document.documentElement;
     html.classList.add("js");
     html.dataset.theme = "dark";
+    try {
+        var world = localStorage.getItem("webino-world");
+        if (${JSON.stringify(worlds.map(w=>w.id))}.includes(world)) html.dataset.world = world;
+    } catch {}
     if ((location.pathname === "/" || location.pathname === "/en/") && location.hash === "#project-request") {
         location.replace(location.pathname === "/en/" ? "/en/project-request/" : "/project-request/");
     }
@@ -27,7 +32,7 @@ const PRELOAD: Record<Locale, string[]> = {
 /** The <html> document shared by both languages' root layouts. */
 export default function RootDocument({locale, children}: {locale: Locale; children: ReactNode}) {
     return (
-        <html lang={locale} dir={DIR[locale]} data-theme="dark" suppressHydrationWarning>
+        <html lang={locale} dir={DIR[locale]} data-theme="dark" data-world="galaxy" suppressHydrationWarning>
         <head>
             {PRELOAD[locale].map((f) => <link key={f} rel="preload" href={`/fonts/${f}`} as="font" type="font/woff2" crossOrigin=""/>)}
             <link rel="stylesheet" href="/fonts/site-fonts.css"/>
