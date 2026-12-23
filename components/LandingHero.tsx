@@ -1,10 +1,11 @@
+import {Logo} from "./Icons";
 import {PROJECT_REQUEST_PATH, localePath, type Locale} from "@/lib/locale";
 import "./ab-hero.css";
 
 export default function LandingHero({locale}: {locale: Locale}) {
     const fa=locale==="fa";
     return <section className="creative-cover ab-hero" id="intro" aria-labelledby="landing-title">
-        <strong className="cover-brand" dir="ltr">webino<span>.</span></strong>
+        <strong className="cover-brand" dir="ltr"><Logo/></strong>
         <nav aria-label={fa?"دسترسی سریع":"Quick links"}>
             <a href="#services">{fa?"خدمات":"Services"}</a><a href="#projects">{fa?"پروژه‌ها":"Work"}</a>
             <a href={fa?"/blog/":"/en/blog/"}>{fa?"وبلاگ":"Blog"}</a><a href="#contact">{fa?"تماس":"Contact"}</a>

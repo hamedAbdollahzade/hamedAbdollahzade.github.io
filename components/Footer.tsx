@@ -25,7 +25,7 @@ export default function Footer() {
     return (
         <footer className="site-footer">
             <div className="footer-frame">
-                <div className="footer-masthead"><div className="footer-brand"><a className="brand" href={to("/#intro")}><span className="brand-mark"><Logo/></span><span>{brand.name}</span></a><p>{t.footer.about(brand.city)}</p></div><Link className="footer-project-link" href={to(PROJECT_REQUEST_PATH)}>{t.requestShort} <span aria-hidden="true">↗</span></Link></div>
+                <div className="footer-masthead"><div className="footer-brand"><a className="brand" href={to("/#intro")}><Logo/></a><p>{t.footer.about(brand.city)}</p></div><Link className="footer-project-link" href={to(PROJECT_REQUEST_PATH)}>{t.requestShort} <span aria-hidden="true">↗</span></Link></div>
                 <div className="footer-grid">
                     <nav aria-label={t.footer.services}><details open={expanded}><summary>{t.footer.services}</summary><ul>{getServices(locale).map(s=><li key={s.slug}><Link href={to(`/services/${s.slug}/`)}>{s.title}</Link></li>)}</ul></details></nav>
                     <nav aria-label={locale === "fa" ? "دسترسی سریع" : "Quick links"}><details open={expanded}><summary>{locale === "fa" ? "دسترسی سریع" : "Quick links"}</summary><ul><li><Link href={to("/projects/")}>{t.footer.projects}</Link></li><li><Link href={to("/about/")}>{t.footer.aboutUs}</Link></li><li><Link href={to("/developers/")}>{t.footer.developers}</Link></li><li><Link href={to("/blog/")}>{t.footer.learn}</Link></li><li><a href="/resume/">{t.footer.resume}</a></li><li><Link href={to("/#faq")}>{t.footer.faq}</Link></li></ul></details></nav>

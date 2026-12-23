@@ -3,7 +3,7 @@
 .ab-hero::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(ellipse at 70% 45%,hsl(var(--hue) 48% 24%) 0%,hsl(var(--hue) 54% 11%) 29%,hsl(var(--hue) 50% 5%) 60%,hsl(var(--hue) 43% 4%) 85%),linear-gradient(90deg,transparent 0%,hsl(var(--hue) 69% 71% / 0.08) 50%,transparent 100%);pointer-events:none}
 .ab-hero::after{content:"";position:absolute;inset:0;z-index:-1;background:repeating-linear-gradient(90deg,transparent 0,transparent calc(25% - 1px),hsl(var(--hue) 71% 77% / 0.06) calc(25% - 1px),hsl(var(--hue) 71% 77% / 0.06) 25%);pointer-events:none;mask-image:linear-gradient(to bottom,transparent,#000 20%,#000 85%,transparent)}
 .ab-hero .cover-brand{top:29px;left:clamp(22px,6vw,104px);font:850 clamp(28px,3vw,42px)/1 CoverInter,Arial,sans-serif;letter-spacing:-.08em;z-index:2}
-.ab-hero .cover-brand span{color:var(--ab-accent)}
+@media(max-width:1000px){.ab-hero .cover-brand .webino-logo{width:min(36vw,155px,calc(100vw - 230px))}}
 .ab-hero nav{top:32px;left:50%;transform:translateX(-50%);white-space:nowrap;gap:clamp(15px,3vw,38px);font-size:.84rem;text-transform:uppercase;letter-spacing:.04em;z-index:2}
 .ab-hero nav a{opacity:.79;transition:opacity .2s,color .2s}
 .ab-hero nav a:hover,.ab-hero nav a:focus-visible{opacity:1;color:var(--ab-accent)}
