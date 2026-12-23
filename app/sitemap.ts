@@ -24,6 +24,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     const pages = [
         bilingual("/", 1, now, [AUTHOR_PHOTO, OG_IMAGE]),
         ...SERVICES.map((s) => bilingual(`/services/${s.slug}/`, 0.9, now)),
+        bilingual("/project-request/advanced/", 0.8, now),
         bilingual("/about/", 0.8, now),
         bilingual("/project-request/", 0.8, now),
         bilingual("/developers/", 0.8, now),

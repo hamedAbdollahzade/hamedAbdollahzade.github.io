@@ -4,11 +4,22 @@ import {useEffect, useState, useRef, type FormEvent} from "react";
 import {FeaturePicker, projectTypes, useFeatures, type ProjectType} from "./playground/Features";
 import type {Locale} from "@/lib/locale";
 import {getBriefSteps} from "@/data/projectBrief";
+import {advancedBrief} from "@/data/advancedBrief";
 import {waLink} from "@/lib/site";
 
-export default function ProjectBrief({embedded = false, locale = "fa"}: {embedded?: boolean; locale?: Locale}) {
+export default function ProjectBrief({advanced = false, embedded = false, locale = "fa"}: {advanced?: boolean; embedded?: boolean; locale?: Locale}) {
     const fa = locale === "fa";
-    const briefSteps = getBriefSteps(locale);
+    const {groups, steps} = advancedBrief(locale);
+    const briefSteps = advanced ? steps : getBriefSteps(locale);
+    const [choices, setChoices] = useState<Record<string, string[]>>({});
+    function toggle(title: string, option: string, single: boolean) {
+        setChoices(previous => {
+            const values = previous[title] ?? [];
+            const next = values.includes(option) ? values.filter(v => v !== option)
+                : single ? [option] : [...values, option];
+            return {...previous, [title]: next};
+        });
+    }
     const [type, setType] = useState<ProjectType | null>(null);
     const selected = useFeatures(type ?? "other");
     const product = projectTypes.find(item => item.id === type);
@@ -29,6 +40,14 @@ export default function ProjectBrief({embedded = false, locale = "fa"}: {embedde
     function fieldError(label: string, kind: string, required?: boolean) {
         const value = answers[label]?.trim() ?? "";
         if (!value) return required ? (fa ? "این قسمت رو پر کن." : "Complete this field.") : "";
+        if (advanced && kind === "text" && !/\p{L}/u.test(value))
+            return fa ? "نام خانوادگی را با حروف وارد کنید." : "Enter a family name using letters.";
+        if (advanced && kind === "tel") {
+            const number = value.replace(/[۰-۹٠-٩]/g, d => String(d.charCodeAt(0) & 15)).replace(/[ ()-]/g, "");
+            const valid = /^(?:0|\+98|0098)9\d{9}$/.test(number)
+                || (!/^(?:\+98|0098)/.test(number) && /^\+[1-9]\d{7,14}$/.test(number));
+            return valid ? "" : fa ? "شماره موبایل معتبر مثل ۰۹۱۲۱۲۳۴۵۶۷ وارد کنید." : "Enter a mobile number with country code.";
+        }
         if (kind === "tel" && !/^\+?[۰-۹٠-٩0-9]{7,15}$/.test(value.replace(/[ ()-]/g, ""))) {
             return fa ? "شماره رو با ۷ تا ۱۵ رقم وارد کن." : "Enter a phone number with an optional country code.";
         }
@@ -44,6 +63,8 @@ export default function ProjectBrief({embedded = false, locale = "fa"}: {embedde
     const message = [fa ? "درخواست پروژه" : "Project request",
         ...(product ? [(fa ? "نوع پروژه" : "Project type") + ": " + product[locale]] : []),
         ...(selected.length ? ["", fa ? "امکانات انتخابی" : "Selected features", ...selected.map(item => "• " + item[locale])] : []),
+        ...(advanced ? groups.flatMap(({title}) => choices[title]?.length
+            ? [title + ": " + choices[title].join(fa ? "، " : ", ")] : []) : []),
         ...briefSteps.flatMap(group => {
         const lines = group.fields.flatMap(({label}) => {
             const value = answers[label]?.trim();
@@ -101,6 +122,16 @@ export default function ProjectBrief({embedded = false, locale = "fa"}: {embedde
                 {submitted && !type && <span className="brief-error" role="alert">{fa ? "یک گزینه رو انتخاب کن." : "Choose one option."}</span>}
             </fieldset>}
             {index === 1 && type && <FeaturePicker locale={locale} type={type}/>}
+            {advanced && groups.filter(group => group.step === index).map(({title, choices: options, single}) =>
+                <fieldset key={title} className="lab-features request-options">
+                    <legend>{title} <small>{single ? (fa ? "یک انتخاب" : "Pick one") : (fa ? "چند انتخاب" : "Pick any")}</small></legend>
+                    <div>{options.map(option => {
+                        const active = choices[title]?.includes(option) ?? false;
+                        return <button key={option} type="button" aria-pressed={active} onClick={() => toggle(title, option, single)}>
+                            <span aria-hidden="true">{active ? "✓" : "+"}</span>{option}
+                        </button>;
+                    })}</div>
+                </fieldset>)}
             {step.fields.map(({label, kind, required}, i) => {
                 const id = `brief-${index}-${i}`;
                 const error = submitted ? fieldError(label, kind, required) : "";
@@ -116,7 +147,7 @@ export default function ProjectBrief({embedded = false, locale = "fa"}: {embedde
                 return <div className="brief-field" key={label}>
                     <label htmlFor={id}>{label}{required ? (fa ? " (الزامی)" : " (required)") : (fa ? " (اختیاری)" : " (optional)")}</label>
                     {kind === "long" ? <textarea {...props} rows={3}/> :
-                        <input {...props} type={kind} autoComplete={kind === "tel" ? "tel" : required ? "name" : undefined}
+                        <input {...props} type={kind} autoComplete={kind === "tel" ? "tel" : required ? (advanced ? "family-name" : "name") : undefined}
                             dir={kind === "tel" ? "ltr" : undefined}/>}
                     {error && <span className="brief-error" id={`${id}-error`}>{error}</span>}
                 </div>;

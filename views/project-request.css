@@ -17,3 +17,25 @@
     .brief-types label {font-size:.875rem;padding:8px;gap:5px}
     .brief-types input[type=radio] {width:13px;height:13px}
 }
+
+.request-modes {
+    display: flex;
+    width: min(100%, 320px);
+    padding: 4px;
+    margin-block: 6px;
+    border: 1px solid var(--line-strong);
+    border-radius: 16px;
+    background: var(--card-2);
+}
+.request-modes a {
+    flex: 1;
+    text-align: center;
+    font-weight: 750;
+    padding: 10px 6px;
+    min-height: 44px;
+    border-radius: 12px;
+}
+.request-modes a[aria-current] { background: #86f3da; color: #052320; }
+.request-options { border-top: 1px solid var(--line); margin-top: 12px; }
+.request-options legend small { color: var(--muted); font-weight: 400; margin-inline-start: 8px; }
+.request-options button[aria-pressed=true] { box-shadow: inset 0 0 0 1px var(--brand); }
