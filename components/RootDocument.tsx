@@ -18,6 +18,14 @@ const BOOT_SCRIPT = `(function () {
     try {
         var world = localStorage.getItem("webino-world");
         if (${JSON.stringify(worlds.map(w=>w.id))}.includes(world)) html.dataset.world = world;
+        if (["/", "/en/", "/en"].includes(location.pathname) && !location.hash &&
+            !matchMedia("(prefers-reduced-motion: reduce)").matches && !sessionStorage.getItem("webino:intro:eyes")) {
+            html.dataset.waking = "";
+            // Release the pre-hydration cover if the app bundle fails to start.
+            window.addEventListener("load", function () {
+                setTimeout(function () { delete html.dataset.waking; }, 3000);
+            }, {once:true});
+        }
     } catch {}
     if ((location.pathname === "/" || location.pathname === "/en/") && location.hash === "#project-request") {
         location.replace(location.pathname === "/en/" ? "/en/project-request/" : "/project-request/");

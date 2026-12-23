@@ -48,7 +48,7 @@ export default function AbEyeLaser({stage,motion,disabled}:{
         };
         const tick=(now:number)=>{
             frame=0;
-            if(state.paused || !desktop.matches || document.querySelector("dialog[open],.chat-panel.is-open,.ab-boot[data-active=true]")) return clear();
+            if(state.paused || !desktop.matches || document.querySelector("dialog[open],.chat-panel.is-open")) return clear();
             if(mouse) {
                 const next=nearest(mouse);
                 mouse=null;

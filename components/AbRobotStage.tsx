@@ -4,7 +4,7 @@ import {useEffect,useRef,useState} from "react";
 import WorldSwitch from "./WorldSwitch";
 import type {Locale} from "@/lib/locale";
 import type {AbMotion} from "./animations/abScene";
-import MotionIntro from "./MotionIntro";
+import MotionIntro, {WebinoEyes} from "./MotionIntro";
 import AbEyeLaser from "./AbEyeLaser";
 
 // Deterministic coordinates keep the server and client star fields identical.
@@ -98,14 +98,13 @@ export default function AbRobotStage({locale}:{locale:Locale}) {
         return()=>{resize.disconnect();window.removeEventListener("scroll",schedule);window.removeEventListener("resize",schedule);window.removeEventListener("pointermove",move);document.documentElement.removeEventListener("pointerleave",reset);window.removeEventListener("blur",reset);media.removeEventListener("change",configure);desktop.removeEventListener("change",configure);window.clearTimeout(trackTimer.current);if(frame)cancelAnimationFrame(frame);if(story)delete story.dataset.enhanced;};
     },[fa]);
     useEffect(()=>{manualPause.current=paused;motion.current.paused=paused||reduced||!chapter.hero;const shell=root.current?.closest(".site-shell");shell?.toggleAttribute("data-ab-paused",paused||reduced);if(paused||reduced||!chapter.hero){motion.current.pointerAt=undefined;motion.current.x=motion.current.y=0;root.current?.style.setProperty("--look-x","0");root.current?.style.setProperty("--look-y","0");setMode("idle");}},[paused,reduced,chapter.hero]);
-    return <><MotionIntro stage={root} motion={motion} fa={fa}/><AbEyeLaser stage={root} motion={motion} disabled={!chapter.hero||paused||reduced}/>
+    return <><MotionIntro stage={root} fa={fa}/><AbEyeLaser stage={root} motion={motion} disabled={!chapter.hero||paused||reduced}/>
     <div ref={root} className="ab-stage ab-persistent-stage" data-following={mode==="pointer"||undefined} data-paused={paused||reduced?"true":undefined} data-chapter={chapter.index+1} data-hero={chapter.hero?"true":undefined}>
         {chapter.hero&&space}
         <div className="ab-stage-orbit" aria-hidden="true"/><div className="ab-ambient-light" aria-hidden="true"/>
         <div className="ab-art" aria-hidden="true">
             <img className="ab-builder" src={ART} width={1536} height={1024} fetchPriority="high" alt=""/>
-            <span className="ab-builder-eye"><i/></span>
-            <span className="ab-builder-eye"><i/></span>
+            <WebinoEyes/>
         </div>
         {chapter.hero&&<WorldSwitch locale={locale}/>}
         <div className="ab-section-pose" aria-hidden="true"/>

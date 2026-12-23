@@ -133,7 +133,7 @@
  .ab-mobile-badge span{display:block;width:100%;height:100%;background-image:url('/assets/images/ab/galaxy.webp');background-repeat:no-repeat;background-size:310% auto;background-position:49% 11%;}
  .site-shell[data-ab-section]:not([data-ab-section=intro]) .ab-mobile-badge{opacity:1;visibility:visible;pointer-events:auto;transform:none;}
  .ab-mobile-badge:focus-visible {outline:2px solid var(--brand);outline-offset:3px;}
- body:has(.ab-boot[data-active=true]) .ab-mobile-badge{visibility:hidden!important;pointer-events:none!important;}
+ body:has(.ab-boot[open]) .ab-mobile-badge{visibility:hidden!important;pointer-events:none!important;}
 }
 @media(prefers-reduced-motion:reduce){.ab-mobile-badge{transition:none!important;}}
 

@@ -1,32 +1,52 @@
-html:has(.ab-boot[open]) {overflow:hidden; scrollbar-gutter:stable}
+html[data-waking]::before {
+    content:"";position:fixed;inset:0;z-index:9999;background:#05040a;pointer-events:none;
+}
+html[data-waking] .ab-boot:not([open]) {display:block;z-index:10000;pointer-events:none}
+html:has(.ab-boot[open]) {overflow:hidden;scrollbar-gutter:stable}
 .ab-boot {
-    position:fixed; inset:0; margin:0; padding:0; border:0;
-    width:100%; height:100%; max-width:none; max-height:none;
-    background:transparent; color:white; overflow:hidden; font:inherit;
+    position:fixed;inset:0;margin:0;padding:0;border:0;
+    width:100%;height:100%;max-width:none;max-height:none;
+    background:#05040a;color:white;overflow:hidden;font:inherit;
 }
 .ab-boot::backdrop {background:transparent}
-.ab-boot canvas {position:absolute; inset:0; pointer-events:none}
-.ab-boot > div {
-    position:absolute; bottom:max(14px,env(safe-area-inset-bottom)); left:50%;
-    transform:translateX(-50%); display:flex; align-items:center; gap:12px;
-    background:#0b051cf5; border:1px solid #b26ef660; border-radius:30px;
-    padding:5px 14px; white-space:nowrap; font-size:clamp(11px,2.7vw,14px);
+.ab-boot-eyes {
+    position:absolute;inset:0;
+    background:radial-gradient(ellipse at center,#241031 0%,#0b0612 45%,#05040a 78%);
 }
-.ab-boot progress {width:clamp(34px,12vw,145px); height:5px; accent-color:#b26ef6}
-.ab-boot button {background:none; color:#c18af8; font:inherit; border:none; cursor:pointer; min-height:36px}
-body:has(.ab-boot[open]) :is(.site-dock-item,.ab-hero nav a,.ab-actions a,.ab-bottom a,.world-switch,.ab-motion-toggle) {
-    clip-path:inset(0 var(--ab-cut,0%) 0 0);
+.ab-boot-eyes .ab-builder-eye {
+    --size:min(25vw,35dvh,310px);
+    left:calc(50% - var(--size) * .86);top:50%;
+    width:var(--size);height:var(--size);
+    box-shadow:0 0 calc(var(--size)*.2) #bc41ff88,0 0 calc(var(--size)*.65) #9220ff42;
+    animation:webino-wake 1.4s ease-in-out both;
 }
-.ab-boot .ab-wake {
-    position:absolute; inset:0; z-index:1; margin:0; padding:0;
-    display:grid; place-items:center; background:#000;
+.ab-boot-eyes .ab-builder-eye + .ab-builder-eye {
+    left:calc(50% + var(--size) * .86);
+    width:var(--size);top:50%;
 }
-.ab-boot .ab-wake[hidden] {display:none}
-.ab-boot-eyes{width:min(94vw,1250px);height:auto;overflow:visible;transform-origin:50% 52.6923%;translate:0 -2.6923%;}
-.ab-boot-eye{transform-box:fill-box;transform-origin:center;animation:ab-eyes-blink 1.04s linear both;}
-.ab-eye-core{fill:url(#ab-eye-light);}.ab-eye-halo{fill:#7f0ff0;filter:url(#ab-eye-glow);opacity:.85;}
-@keyframes ab-eyes-blink{0%,6%{opacity:0;transform:scaleY(.04)}13%{opacity:.9;transform:scaleY(.9)}19%,36%{opacity:1;transform:scaleY(1)}43%{opacity:.04;transform:scaleY(.015)}49%,67%{opacity:1;transform:scaleY(1)}73%{opacity:.04;transform:scaleY(.015)}80%,100%{opacity:1;transform:scaleY(1)}}
+.ab-boot-eyes .ab-builder-eye::after {display:none}
+.ab-boot-eyes .ab-builder-eye i {animation:webino-glance 1.4s ease-in-out both}
+@keyframes webino-wake {
+    0%,5% {scale:1 .025;opacity:.5}
+    23%,38%,53%,69%,86%,100% {scale:1;opacity:1}
+    45%,76% {scale:1 .025;opacity:.68}
+}
+@keyframes webino-glance {
+    0%,23% {transform:translate(0,5%)}
+    36%,45% {transform:translate(-12%,0)}
+    62%,76% {transform:translate(12%,0)}
+    93%,100% {transform:none}
+}
+.ab-boot button {
+    position:absolute;bottom:max(24px,env(safe-area-inset-bottom));left:50%;translate:-50% 0;
+    border:1px solid var(--line-strong);color:var(--brand-dark);background:var(--bg-2);
+    border-radius:24px;padding:0 22px;min-height:44px;font:inherit;font-size:14px;cursor:pointer;
+}
 
-.ab-boot > div {z-index:2;max-width:96vw;gap:8px}
-.ab-boot button {border:1px solid #d5afff75;background:#211441;border-radius:22px;padding-inline:12px;min-height:44px;font-weight:700}
-@media(max-width:360px){.ab-boot progress {display:none}}
+.ab-boot[data-waiting] .ab-builder-eye {
+    animation:webino-wake 1.4s ease-in-out both, webino-wait 2.4s ease-in-out infinite;
+}
+@keyframes webino-wait {
+    0%,40%,52%,100% {scale:1}
+    46% {scale:1 .025}
+}
