@@ -1,4 +1,6 @@
 "use client";
+import {TILE_VIEWPORT} from "@/lib/tileMenu";
+import TileMenu from "./TileMenu";
 
 import Link from "next/link";
 import {usePathname} from "next/navigation";
@@ -69,11 +71,20 @@ export default function Shell({children, crumbs, intro, background}: {children: 
     ] : []);
 
     return (
+        <>
+        {intro && <TileMenu locale={locale}/>}
         <div className="site-shell main" id="page-top" data-landing={Boolean(intro)} data-ab-experience={background ? "true" : undefined} data-cover={atCover ? "" : undefined}>
             {background && <><div className="ab-fixed-atmosphere" aria-hidden="true"/>{background}</>}
             <header className="site-dock">
                 <nav aria-label={t.mainNav}>
                     <Link className="site-dock-item" data-dock-kind="home" href={intro ? "#intro" : to("/")} aria-label={t.homeLabel}
+                        onClick={event => {
+                            if (intro && matchMedia(TILE_VIEWPORT).matches) {
+                                event.preventDefault();
+                                location.hash = "";
+                                window.scrollTo(0, 0);
+                            }
+                        }}
                         aria-current={atCover ? "page" : undefined}><HomeIcon/><span>{t.homeLabel}</span></Link>
                     {dockLinks.slice(0, 2)}
                     <Link className="site-dock-item site-dock-request" data-dock-kind="request" href={to(PROJECT_REQUEST_PATH)}
@@ -122,5 +133,6 @@ export default function Shell({children, crumbs, intro, background}: {children: 
             </main>
             <Footer/>
         </div>
+        </>
     );
 }

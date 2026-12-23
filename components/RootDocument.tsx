@@ -1,3 +1,4 @@
+import {TILE_VIEWPORT} from "@/lib/tileMenu";
 import Soundtrack from "./Soundtrack";
 import LanguageSwitch from "./LanguageSwitch";
 import ClickSound from "./ClickSound";
@@ -18,7 +19,7 @@ const BOOT_SCRIPT = `(function () {
     try {
         var world = localStorage.getItem("webino-world");
         if (${JSON.stringify(worlds.map(w=>w.id))}.includes(world)) html.dataset.world = world;
-        if (["/", "/en/", "/en"].includes(location.pathname) && !location.hash &&
+        if (["/", "/en/", "/en"].includes(location.pathname) && !location.hash && !matchMedia(${JSON.stringify(TILE_VIEWPORT)}).matches &&
             !matchMedia("(prefers-reduced-motion: reduce)").matches && !sessionStorage.getItem("webino:intro:eyes")) {
             html.dataset.waking = "";
             // Release the pre-hydration cover if the app bundle fails to start.

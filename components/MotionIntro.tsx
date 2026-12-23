@@ -1,4 +1,5 @@
 "use client";
+import {TILE_VIEWPORT} from "@/lib/tileMenu";
 
 import {useEffect, useRef, type RefObject} from "react";
 import "./motionIntro.css";
@@ -20,7 +21,7 @@ export default function MotionIntro({stage, fa}: Props) {
         const media = matchMedia("(prefers-reduced-motion: reduce)");
         const key = "webino:intro:eyes";
         delete document.documentElement.dataset.waking;
-        if (!dialog?.showModal || !robot || media.matches || location.hash || scrollY > 0) return;
+        if (matchMedia(TILE_VIEWPORT).matches || !dialog?.showModal || !robot || media.matches || location.hash || scrollY > 0) return;
         try { if (sessionStorage.getItem(key)) return; } catch { /* Storage is optional. */ }
 
         const events = new AbortController();
