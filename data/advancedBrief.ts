@@ -31,7 +31,7 @@ export function advancedBrief(locale: Locale) {
             ["زیر ۳۰ میلیون","۳۰ تا ۷۰ میلیون","۷۰ تا ۱۵۰ میلیون","بیش از ۱۵۰ میلیون","نیاز به برآورد دارم"],
             ["Under 30M","30–70M","70–150M","Over 150M","Need an estimate"], true),
         group(2, "روش تماس ترجیحی", "Preferred contact",
-            ["تماس تلفنی","واتساپ","پیامک","ایتا","بله","روبیکا"], ["Phone call","WhatsApp","SMS","Eitaa","Bale","Rubika"], true),
+            ["تلگرام","روبیکا","بله","پیامک"], ["Telegram","Rubika","Bale","SMS"], true),
     ];
     const steps = [
         {title: fa ? "محصول و هدف" : "Product and goals", fields: []},

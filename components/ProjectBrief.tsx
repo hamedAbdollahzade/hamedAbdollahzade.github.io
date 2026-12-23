@@ -5,12 +5,42 @@ import {FeaturePicker, projectTypes, useFeatures, type ProjectType} from "./play
 import type {Locale} from "@/lib/locale";
 import {getBriefSteps} from "@/data/projectBrief";
 import {advancedBrief} from "@/data/advancedBrief";
-import {waLink} from "@/lib/site";
+import MessagePages from "./MessagePages";
+
 
 export default function ProjectBrief({advanced = false, embedded = false, locale = "fa"}: {advanced?: boolean; embedded?: boolean; locale?: Locale}) {
     const fa = locale === "fa";
     const {groups, steps} = advancedBrief(locale);
     const briefSteps = advanced ? steps : getBriefSteps(locale);
+    type Screen = {
+        title: string;
+        fields: typeof briefSteps[number]["fields"];
+        group?: typeof groups[number];
+        features?: boolean;
+    };
+    const screen = (title: string): Screen => ({title, fields: []});
+    const features = {...screen(fa ? "امکانات پروژه" : "Project features"), features: true};
+    const contact = briefSteps[briefSteps.length - 1];
+    const screens: Screen[] = [screen(fa ? "نوع پروژه" : "Project type")];
+    if (advanced) {
+        for (const group of groups) {
+            if (group === groups.find(item => item.step === 1)) screens.push(features);
+            const parts = Math.ceil(group.choices.length / 8);
+            const size = Math.ceil(group.choices.length / parts);
+            for (let part = 0; part < parts; part++) {
+                const suffix = parts > 1 ? " (" + (part + 1) + "/" + parts + ")" : "";
+                screens.push({...screen(group.title + suffix),
+                    group: {...group, choices: group.choices.slice(part * size, (part + 1) * size)}});
+            }
+        }
+    } else {
+        const [goal, planning] = briefSteps;
+        screens.push(goal, features,
+            {title: planning.fields[0].label, fields: planning.fields.slice(0, 1)},
+            {title: fa ? "بودجه و زمان" : "Budget and timing", fields: planning.fields.slice(1)});
+    }
+    screens.push({...contact, fields: contact.fields.slice(0, 2)});
+    if (advanced) screens.push({title: contact.fields[2].label, fields: contact.fields.slice(2)});
     const [choices, setChoices] = useState<Record<string, string[]>>({});
     function toggle(title: string, option: string, single: boolean) {
         setChoices(previous => {
@@ -33,8 +63,8 @@ export default function ProjectBrief({advanced = false, embedded = false, locale
     }, []);
     const [copyStatus, setCopyStatus] = useState("");
     const heading = useRef<HTMLHeadingElement>(null);
-    const step = briefSteps[index];
-    const last = index === briefSteps.length - 1;
+    const step = screens[index];
+    const last = index === screens.length - 1;
     const [review, setReview] = useState(false);
     const [submitted, setSubmitted] = useState(false);
     function fieldError(label: string, kind: string, required?: boolean) {
@@ -58,7 +88,7 @@ export default function ProjectBrief({advanced = false, embedded = false, locale
         setSubmitted(false);
         setReview(false);
         setIndex(next);
-        requestAnimationFrame(() => { heading.current?.focus({preventScroll: true}); heading.current?.scrollIntoView({block: "start"}); });
+        requestAnimationFrame(() => { heading.current?.focus({preventScroll: true}); if (embedded) heading.current?.scrollIntoView({block: "start"}); });
     };
     const message = [fa ? "درخواست پروژه" : "Project request",
         ...(product ? [(fa ? "نوع پروژه" : "Project type") + ": " + product[locale]] : []),
@@ -72,6 +102,32 @@ export default function ProjectBrief({advanced = false, embedded = false, locale
         });
         return lines.length ? ["", group.title, ...lines] : [];
     })].join("\n");
+    const [appleMobile, setAppleMobile] = useState(false);
+    useEffect(() => {
+        setAppleMobile(/iPhone|iPad|iPod/.test(navigator.userAgent) ||
+            (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1));
+    }, []);
+    const encoded = encodeURIComponent(message);
+    async function copyDraft() {
+        try {
+            await navigator.clipboard.writeText(message);
+            setCopyStatus(fa ? "متن کامل کپی شد." : "Full message copied.");
+        } catch {
+            const field = document.createElement("textarea");
+            field.value = message;
+            field.style.cssText = "position:fixed;top:0;opacity:0";
+            document.body.append(field);
+            field.select();
+            try {
+                if (!document.execCommand("copy")) throw new Error();
+                setCopyStatus(fa ? "متن کامل کپی شد." : "Full message copied.");
+            } catch {
+                window.prompt(fa ? "متن را انتخاب و کپی کن" : "Select and copy the message", message.replace(/\n/g, " • "));
+            } finally {
+                field.remove();
+            }
+        }
+    }
     function next(event: FormEvent<HTMLFormElement>) {
         event.preventDefault();
         if (index === 0 && !type) {
@@ -87,28 +143,25 @@ export default function ProjectBrief({advanced = false, embedded = false, locale
         }
         if (last) {
             setReview(true);
-            requestAnimationFrame(() => { heading.current?.focus(); heading.current?.scrollIntoView({block:"start"}); });
+            requestAnimationFrame(() => { heading.current?.focus(); if (embedded) heading.current?.scrollIntoView({block:"start"}); });
         } else move(index + 1);
     }
-    return <div className="brief card" lang={locale} dir={fa ? "rtl" : "ltr"}>
-        <p>{fa ? "مرحلهٔ" : "Step"} {(index + 1).toLocaleString(locale)} {fa ? "از" : "of"} {briefSteps.length.toLocaleString(locale)}</p>
-        <progress aria-label={fa ? "پیشرفت تکمیل فرم" : "Progress"} value={index + 1} max={briefSteps.length}/>
+    return <div className="brief card" data-review={review || undefined} lang={locale} dir={fa ? "rtl" : "ltr"}>
+        <p>{fa ? "مرحلهٔ" : "Step"} {(index + 1).toLocaleString(locale)} {fa ? "از" : "of"} {screens.length.toLocaleString(locale)}</p>
+        <progress aria-label={fa ? "پیشرفت تکمیل فرم" : "Progress"} value={index + 1} max={screens.length}/>
         <StepHeading ref={heading} tabIndex={-1}>{review ? (fa ? "مرور پیام" : "Review message") : step.title}</StepHeading>
 
         {review ? <>
-            <p>{fa ? "در واتساپ متنت آماده‌ست. برای بقیهٔ پیام‌رسان‌ها، متن رو کپی کن و در گفتگو بفرست." : "WhatsApp opens with your draft. For other messengers, copy and paste it into the chat before sending."}</p>
-            <textarea aria-label={fa ? "متن پیام پروژه" : "Project message"} readOnly rows={12} value={message}/>
-            <button type="button" className="btn btn--ghost" onClick={async () => {
-                try { await navigator.clipboard.writeText(message); setCopyStatus(fa ? "متن پیام کپی شد." : "Copied."); }
-                catch { setCopyStatus(fa ? "متن بالا رو انتخاب و کپی کن." : "Select and copy the text above."); }
-            }}>{fa ? "کپی متن پیام" : "Copy message"}</button>
-            <span role="status">{copyStatus}</span>
+            <p className="review-tip">{fa ? "برای بله و روبیکا، متن کپی‌شده را در گفتگو بچسبان و بفرست." : "For Bale and Rubika, paste the copied draft into the chat and send it."}</p>
+            {embedded ? <textarea aria-label={fa ? "متن پیام پروژه" : "Project message"} readOnly rows={12} value={message}/> : <MessagePages message={message} fa={fa}/>}
             <div className="btn-row">
-                <a className="btn btn--wa" href={waLink(message)} target="_blank" rel="noopener noreferrer">{fa ? "واتساپ" : "WhatsApp"}</a>
-                <a className="btn" href="https://eitaa.com/77356989" target="_blank" rel="noopener noreferrer">{fa ? "ایتا" : "Eitaa"}</a>
-                <a className="btn" href="https://ble.ir/h_dev365" target="_blank" rel="noopener noreferrer">{fa ? "بله" : "Bale"}</a>
-                <a className="btn" href="https://rubika.ir/h_dev365" target="_blank" rel="noopener noreferrer">{fa ? "روبیکا" : "Rubika"}</a>
+                <button type="button" className="btn btn--ghost" onClick={copyDraft}>{fa ? "کپی متن پیام" : "Copy message"}</button>
+                <a className="btn" href={`https://t.me/h_dev365?text=${encoded}`} target="_blank" rel="noopener noreferrer">{fa ? "تلگرام" : "Telegram"}</a>
+                <a className="btn" href="https://rubika.ir/h_dev365" onClick={copyDraft} target="_blank" rel="noopener noreferrer">{fa ? "روبیکا" : "Rubika"}</a>
+                <a className="btn" href="https://ble.ir/h_dev365" onClick={copyDraft} target="_blank" rel="noopener noreferrer">{fa ? "بله" : "Bale"}</a>
+                <a className="btn" href={`sms:+989107902735${appleMobile ? "&" : "?"}body=${encoded}`}>{fa ? "پیامک" : "SMS"}</a>
                 <button className="btn btn--ghost" onClick={() => move(index)}>{fa ? "بازگشت و ویرایش" : "Edit"}</button></div>
+            <span role="status">{copyStatus}</span>
         </> : <form key={index} noValidate onSubmit={next}>
             {index === 0 && <fieldset className="brief-types">
                 <legend>{fa ? "نوع پروژه رو انتخاب کن" : "Choose a project type"}</legend>
@@ -121,8 +174,8 @@ export default function ProjectBrief({advanced = false, embedded = false, locale
                 )}</div>
                 {submitted && !type && <span className="brief-error" role="alert">{fa ? "یک گزینه رو انتخاب کن." : "Choose one option."}</span>}
             </fieldset>}
-            {index === 1 && type && <FeaturePicker locale={locale} type={type}/>}
-            {advanced && groups.filter(group => group.step === index).map(({title, choices: options, single}) =>
+            {step.features && type && <FeaturePicker locale={locale} type={type}/>}
+            {step.group && [step.group].map(({title, choices: options, single}) =>
                 <fieldset key={title} className="lab-features request-options">
                     <legend>{title} <small>{single ? (fa ? "یک انتخاب" : "Pick one") : (fa ? "چند انتخاب" : "Pick any")}</small></legend>
                     <div>{options.map(option => {

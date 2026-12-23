@@ -1,41 +1,81 @@
-/* Independent form route, intentionally calm and focused. */
-.project-request-page{display:grid;gap:clamp(24px,4vw,48px);width:min(100%,1040px);margin-inline:auto;}
-.project-request-page header{display:grid;gap:10px;max-width:760px;}.project-request-page h1{font-size:clamp(2rem,4.5vw,3.8rem);line-height:1.28;}.project-request-page h1 span,.request-kicker{color:var(--brand);}.request-kicker{font:700 .75rem/1.5 Arial,sans-serif;letter-spacing:.14em;}.project-request-page header p,.request-page-copy p{color:var(--muted);max-width:60ch;}
-.request-page-layout{display:grid;grid-template-columns:minmax(0,.78fr) minmax(0,1.22fr);gap:clamp(20px,4vw,56px);align-items:start;}.request-page-layout>*{min-width:0;}.request-page-copy{display:grid;gap:16px;border-inline-start:2px solid var(--brand);padding-inline-start:clamp(16px,3vw,30px);}.request-page-copy h2{font-size:clamp(1.2rem,2.4vw,1.65rem);}.request-page-copy ul{display:grid;gap:9px;color:var(--ink-soft);}.request-page-copy li::before{content:"✓";color:var(--brand);margin-inline-end:9px;}.request-page-copy a{color:var(--brand);justify-self:start;}.request-page-layout .brief{width:100%;margin:0;}.request-page-layout :is(input,textarea){max-width:100%;min-width:0;}
-@media(max-width:800px){.request-page-layout{grid-template-columns:minmax(0,1fr);}.request-page-copy{order:2;}.request-page-layout .brief{order:1;}.project-request-page{gap:20px;}}
-
-.brief .brief-types {padding:0;border:0;margin:0}
-.brief-types legend {font-weight:650;margin-bottom:10px}
-.brief-types > div {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,165px),1fr));gap:8px}
-.brief-types label {display:flex;align-items:center;gap:8px;padding:10px;min-height:48px;cursor:pointer;font-size:.93rem;border:1px solid var(--line-strong);border-radius:12px;background:var(--card-2)}
-.brief-types label:has(:checked) {background:var(--brand-soft);border-color:var(--brand);color:var(--brand)}
-.brief-types input[type=radio] {accent-color:var(--brand);width:16px;height:16px;flex:none}
-.brief-types label:focus-within {outline:2px solid var(--brand);outline-offset:2px}
-.brief .lab-features button {font-size:.9rem}
-@media(max-width:520px){
-    .brief-types > div {grid-template-columns:repeat(2,minmax(0,1fr))}
-    .brief-types label {font-size:.875rem;padding:8px;gap:5px}
-    .brief-types input[type=radio] {width:13px;height:13px}
+body:has(.request-screen) > :is(.site-corner-tools,.chat-fab) {display:none}
+.request-screen {
+    display:grid;place-items:center;min-height:100dvh;
+    padding: max(8px,env(safe-area-inset-top)) 12px max(8px,env(safe-area-inset-bottom));
 }
-
-.request-modes {
-    display: flex;
-    width: min(100%, 320px);
-    padding: 4px;
-    margin-block: 6px;
-    border: 1px solid var(--line-strong);
-    border-radius: 16px;
-    background: var(--card-2);
+.project-request-page {width:min(100%,720px);min-width:0;display:grid;gap:14px}
+.project-request-page header,.request-modes,.message-controls {
+    display:flex;align-items:center;justify-content:space-between;gap:6px;
 }
-.request-modes a {
-    flex: 1;
-    text-align: center;
-    font-weight: 750;
-    padding: 10px 6px;
-    min-height: 44px;
-    border-radius: 12px;
+.project-request-page header>a {color:var(--brand);font-weight:700;font-size:14px}
+.project-request-page h1 {font-size:clamp(15px,3vw,23px);line-height:1.3}
+.request-modes {background:var(--card-2);border:1px solid var(--line-strong);padding:3px;border-radius:14px}
+.request-modes a {font-weight:700;font-size:14px;padding:7px 14px;border-radius:11px}
+.request-modes a[aria-current] {background:var(--brand);color:var(--bg)}
+.request-screen .brief {
+    display:flex;flex-direction:column;min-width:0;gap:10px;
+    height:min(660px,calc(100dvh - 106px));padding:clamp(12px,3vw,28px);
 }
-.request-modes a[aria-current] { background: #86f3da; color: #052320; }
-.request-options { border-top: 1px solid var(--line); margin-top: 12px; }
-.request-options legend small { color: var(--muted); font-weight: 400; margin-inline-start: 8px; }
-.request-options button[aria-pressed=true] { box-shadow: inset 0 0 0 1px var(--brand); }
+.request-screen .brief > p {font-size:14px;color:var(--muted);margin:0;line-height:1.5}
+.request-screen .brief progress {flex:none}
+.request-screen .brief h2 {font-size:clamp(18px,3vw,24px);line-height:1.4;margin:0}
+.request-screen .brief form {display:flex;flex-direction:column;gap:12px;flex:1}
+.request-screen .brief fieldset {border:0;padding:0;margin:0;min-width:0}
+.request-screen .brief legend {font-size:14px;color:var(--muted);margin:0 0 8px}
+.request-screen .request-options legend {font-size:0}
+.request-options legend small {font-size:14px}
+.request-screen .lab-features p {display:none}
+.request-screen .brief fieldset>div {
+    display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;
+}
+.request-screen .brief fieldset :is(label,button) {
+    display:flex;align-items:center;gap:6px;padding:8px 10px;
+    border:1px solid var(--line-strong);border-radius:12px;line-height:1.4;
+    font-size:clamp(13px,2vw,16px);min-height:clamp(46px,8dvh,68px);
+    background:var(--card-2);cursor:pointer;text-align:start;
+}
+.request-screen .brief input[type=radio] {accent-color:var(--brand);width:15px;height:15px;flex:none}
+.request-screen .brief fieldset :is(label:has(:checked),button[aria-pressed=true]) {
+    background:color-mix(in srgb,var(--brand) 13%,var(--card-2));border-color:var(--brand);color:var(--ink)
+}
+.request-screen .brief-field {gap:4px;line-height:1.4;font-size:14px}
+.request-screen .brief-field :is(input,textarea) {font-size:16px;resize:none}
+.request-screen .brief-field textarea {height:min(22dvh,160px)}
+.request-screen .brief .btn-row {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin: auto 0 0}
+.request-screen .brief .btn {padding:6px;min-height:42px;font-size:14px;line-height:1.25}
+.request-screen .btn-row button:only-child {grid-column:1/-1}
+.request-screen .brief[data-review] .btn-row {grid-template-columns:repeat(3,minmax(0,1fr))}
+.request-screen .brief[data-review] > :is(progress,p:first-child) {display:none}
+.message-pages {
+    flex:1;min-height:0;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.7;
+    column-width:auto;column-count:1;column-fill:auto;column-gap:0;overflow:hidden;
+    orphans:1;widows:1;font-size:15px;
+}
+.message-controls button {background:var(--card-2);color:var(--brand);border:0;border-radius:9px;padding:6px 12px;font:inherit;cursor:pointer}
+.message-controls button:disabled {opacity:.45}
+.request-screen [role=status] {font-size:12px;line-height:1.3}
+.request-screen [role=status]:empty {display:none}
+@media(max-width:480px){
+    .request-modes a {padding:7px;font-size:12px}
+    .request-screen .brief fieldset :is(label,button) {padding:6px;gap:4px}
+    .request-screen .brief[data-review] .btn {font-size:12px}
+}
+@media(max-height:620px){
+    .project-request-page,.request-screen .brief,.request-screen .brief form {gap:6px}
+    .request-screen .brief {height:calc(100dvh - 76px);padding:10px}
+    .request-screen .brief fieldset :is(label,button) {min-height:40px;padding:4px;font-size:13px}
+    .request-screen .brief .btn {min-height:36px;font-size:13px}
+    .request-screen .brief h2 {font-size:17px}
+}
+@media(max-height:480px) and (min-width:500px){
+    .request-screen .brief fieldset>div {grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}
+    .request-screen .brief form:has(.brief-field + .brief-field) {display:grid;grid-template-columns:1fr 1fr;align-content:space-between}
+    .request-screen .brief .btn-row {grid-column:1/-1}
+    .request-screen .brief[data-review] .btn-row {grid-template-columns:repeat(6,minmax(0,1fr))}
+    .request-screen .brief progress,.request-screen .brief .review-tip {display:none}
+    .request-screen .brief>p:first-child {position:absolute;inset-inline-end:12px}
+    .request-screen .brief {position:relative}
+    .request-screen .brief legend {margin-bottom:3px}
+    .request-screen .brief-field textarea {height:50px}
+    .message-pages,.message-controls {font-size:13px;line-height:1.4}
+}
