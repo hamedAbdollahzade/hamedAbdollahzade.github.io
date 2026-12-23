@@ -1,5 +1,5 @@
 import {useEffect, useRef, type RefObject} from "react";
-import type {AbMotion} from "./animations/abScene";
+import {eyePositions, type AbMotion} from "./animations/abScene";
 
 type Point = {x:number; y:number};
 const controls = "button:enabled, a[href], [role=button], summary";
@@ -37,15 +37,13 @@ export default function AbEyeLaser({stage,motion,disabled}:{
         const shields=svg.querySelectorAll<SVGRectElement>("[data-shield]");
         const pulse=svg.querySelector("circle")!;
         const state=motion.current;
-        const fallback=robot.querySelectorAll(".ab-fallback-head i");
-        const webgl=robot.querySelector(".ab-webgl")!;
         let target:HTMLElement|null=null, mouse:Point|null=null;
-        let frame=0, start=0, pressed=0;
+        let frame=0, start=0, pressed=0, timeout=0;
 
         const clear=()=>{
+            window.clearTimeout(timeout);
             cancelAnimationFrame(frame);
             frame=0; target=null; mouse=null; pressed=0;
-            state.aiming=false;
             svg.style.opacity="0";
         };
         const tick=(now:number)=>{
@@ -75,13 +73,8 @@ export default function AbEyeLaser({stage,motion,disabled}:{
             const b=target.getBoundingClientRect();
             if(!b.width || !b.height || b.height>145 || b.width>innerWidth*.85) return clear();
 
-            // Use the same projected visor coordinates as the WebGL eye glows.
-            const rect=robot.getBoundingClientRect();
-            const eyes=webgl.hasAttribute("data-ready") && state.eyes?.length===2
-                ? state.eyes.map(p=>({x:rect.left+p.x*rect.width,y:rect.top+p.y*rect.height}))
-                : Array.from(fallback,node=>node.getBoundingClientRect());
+            const eyes=eyePositions(robot);
             if(eyes.some(p=>p.y<0||p.y>innerHeight)) return clear();
-            state.aiming=true;
             const [left,right]=eyes;
             // Keep the text readable by aiming just inside the button's rim.
             const dx=(left.x+right.x-b.left-b.right)/2;
@@ -105,6 +98,8 @@ export default function AbEyeLaser({stage,motion,disabled}:{
         };
         function move(e:PointerEvent) {
             if(e.pointerType!=="mouse" || !desktop.matches || state.paused) return;
+            window.clearTimeout(timeout);
+            timeout=window.setTimeout(clear,3000);
             mouse={x:e.clientX,y:e.clientY};
             if(!frame) frame=requestAnimationFrame(tick);
             if(target) start=Math.max(start,performance.now()-500);

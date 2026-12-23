@@ -151,7 +151,7 @@ export default function HomeView({locale}: {locale: Locale}) {
                             <li className="step" id={`process-step-${i + 1}`} key={title}><span className="step-num" aria-hidden="true">{number.format(i + 1)}</span><div><h3>{title}</h3><p>{text}</p></div></li>
                         ))}
                     </ol>
-                    <Image className="process-robot" src="/assets/images/ab/process.webp" width={840} height={840} alt=""/>
+                    <Image className="process-robot" src="/assets/images/ab/galaxy-process.webp" width={627} height={627} alt=""/>
                 </div>
                 <Link className="btn landing-primary" href={to(PROJECT_REQUEST_PATH)}>{fa ? "شروع پروژه" : "Start a project"} ↗</Link>
             </section>

@@ -6,8 +6,8 @@
     align-content: center;
     justify-items: center;
     gap: 20px;
-    background: radial-gradient(ellipse at 50% 40%, #153b4d, #06111a 72%);
-    color: #ecf7fb;
+    background: radial-gradient(ellipse at 50% 40%, #153b4d, #0c0916 72%);
+    color: #f8f3ff;
     opacity: 0;
     visibility: hidden;
     pointer-events: none;
@@ -28,7 +28,7 @@
     perspective: 700px;
 }
 .portfolio-entry-domain span { display: block; }
-.portfolio-entry-status { color: #78eef5; font-size: .85rem; }
+.portfolio-entry-status { color: #d5afff; font-size: .85rem; }
 
 @media (prefers-reduced-motion: no-preference) {
     :root[data-portfolio-entry="loading"] .portfolio-entry-domain span {

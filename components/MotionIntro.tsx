@@ -1,6 +1,6 @@
 "use client";
 import {useEffect, useRef, type RefObject} from "react";
-import type {AbMotion} from "./animations/abScene";
+import {eyePositions, type AbMotion} from "./animations/abScene";
 import "./motionIntro.css";
 
 type Props = {stage: RefObject<HTMLDivElement|null>; motion: RefObject<AbMotion>; fa: boolean};
@@ -20,8 +20,6 @@ export default function MotionIntro({stage, motion, fa}: Props) {
         if (!ctx) return;
         const progress = dialog.querySelector("progress")!;
         progress.value = 0;
-        const head = robot.querySelector<HTMLElement>(".ab-fallback-head")!;
-        const webgl = robot.querySelector(".ab-webgl")!;
         const restoreY = window.scrollY;
         if (restoreY) window.scrollTo({top:0,behavior:"instant"});
         const targets = Array.from(document.querySelectorAll<HTMLElement>(
@@ -47,7 +45,6 @@ export default function MotionIntro({stage, motion, fa}: Props) {
             targets.forEach(node => node.style.removeProperty("--ab-cut"));
             delete dialog.dataset.active;
             dialog.close();
-            motion.current.aiming = false;
             motion.current.x = motion.current.y = 0;
             robot.style.setProperty("--look-x","0");
             robot.style.setProperty("--look-y","0");
@@ -67,19 +64,11 @@ export default function MotionIntro({stage, motion, fa}: Props) {
         targets.forEach(node => node.style.setProperty("--ab-cut","100%"));
 
         const visor = wake.querySelector("svg")!;
-        motion.current.aiming = true;
-        const eyePositions = (r:DOMRect) => {
-            const state = motion.current;
-            return webgl.hasAttribute("data-ready") && state.eyes?.length === 2
-                ? state.eyes.map(e=>({x:r.left+r.width*e.x,y:r.top+r.height*e.y}))
-                : head.offsetWidth ? Array.from(head.children,eye=>eye.getBoundingClientRect())
-                : [.428,.545].map(u=>({x:r.left+r.width*u,y:r.top+r.height*.316}));
-        };
         const introMs = 1450;
         const start = performance.now() + introMs;
         // SVG eye centers are (230,137) and (770,137) in the 1000 × 260 viewBox.
         const align = (ms:number) => {
-            const [left,right] = eyePositions(robot.getBoundingClientRect());
+            const [left,right] = eyePositions(robot);
             const dx = right.x-left.x, dy = right.y-left.y;
             const t = Math.min(1,Math.max(0,(ms-820)/380));
             const ease = t*t*(3-2*t);
@@ -129,16 +118,15 @@ export default function MotionIntro({stage, motion, fa}: Props) {
                 y += (prev.top + prev.height/2 - y)*(1-ease);
             }
             const state = motion.current;
-            state.aiming = true;
-            state.x = Math.tanh((x-r.left-r.width*.48)/r.width*2);
-            state.y = Math.tanh((y-r.top-r.height*.31)/r.height*2);
+            state.x = Math.tanh((x-r.left-r.width*.639)/r.width*2);
+            state.y = Math.tanh((y-r.top-r.height*.473)/r.height*2);
             robot.style.setProperty("--look-x",String(state.x));
             robot.style.setProperty("--look-y",String(state.y));
-            const eyes = eyePositions(r);
+            const eyes = eyePositions(robot);
             ctx.save();
-            ctx.shadowColor = "#00edff";
+            ctx.shadowColor = "#7f0ff0";
             ctx.shadowBlur = 9;
-            ctx.strokeStyle = "#74faff";
+            ctx.strokeStyle = "#b97cf7";
             ctx.globalAlpha = .68;
             ctx.beginPath();
             for (const eye of eyes) {
@@ -151,7 +139,7 @@ export default function MotionIntro({stage, motion, fa}: Props) {
                 return;
             }
             ctx.globalAlpha = 1;
-            ctx.strokeStyle = "#edffff";
+            ctx.strokeStyle = "#f6eefe";
             ctx.lineWidth = 2;
             ctx.beginPath();
             ctx.moveTo(x,b.top);
@@ -178,7 +166,7 @@ export default function MotionIntro({stage, motion, fa}: Props) {
     return <dialog ref={ref} className="ab-boot" aria-label={label}>
         <section className="ab-wake" aria-hidden="true">
             <svg className="ab-boot-eyes" viewBox="0 0 1000 260" role="presentation">
-            <defs><linearGradient id="ab-eye-light" x1="0" y1="0" x2="0" y2="1"><stop stopColor="#b8ffff"/><stop offset=".38" stopColor="#4ef2ff"/><stop offset="1" stopColor="#00d7ed"/></linearGradient><filter id="ab-eye-glow" x="-45%" y="-120%" width="190%" height="340%"><feGaussianBlur stdDeviation="14"/></filter></defs>
+            <defs><linearGradient id="ab-eye-light" x1="0" y1="0" x2="0" y2="1"><stop stopColor="#dbbcfb"/><stop offset=".38" stopColor="#a659f4"/><stop offset="1" stopColor="#760edf"/></linearGradient><filter id="ab-eye-glow" x="-45%" y="-120%" width="190%" height="340%"><feGaussianBlur stdDeviation="14"/></filter></defs>
             <g className="ab-boot-eye"><path className="ab-eye-halo" d="M95 92 C156 98 230 114 306 140 Q343 152 365 182 C283 178 203 164 150 139 Q114 123 95 92Z"/><path className="ab-eye-core" d="M95 92 C156 98 230 114 306 140 Q343 152 365 182 C283 178 203 164 150 139 Q114 123 95 92Z"/></g>
             <g transform="translate(1000 0) scale(-1 1)"><g className="ab-boot-eye"><path className="ab-eye-halo" d="M95 92 C156 98 230 114 306 140 Q343 152 365 182 C283 178 203 164 150 139 Q114 123 95 92Z"/><path className="ab-eye-core" d="M95 92 C156 98 230 114 306 140 Q343 152 365 182 C283 178 203 164 150 139 Q114 123 95 92Z"/></g></g>
         </svg>

@@ -18,7 +18,7 @@ export default function ContactSection({locale}: {locale: Locale}) {
     <h2 id="contact-title">{fa ? "ایده‌ات رو به واقعیت تبدیل کنیم" : "Let’s bring your idea to life"}</h2>
     <p>{fa ? "از اولین گفتگو تا انتشار محصول کنارت هستیم. جزئیات پروژه رو بفرست یا با یک مشاورهٔ رایگان شروع کن." : "We’re here from the first conversation through launch. Share your brief or start with a free consultation."}</p>
    </div>
-   <Image className="contact-robot" src="/assets/images/ab/contact.webp" alt="" width={840} height={840}/>
+   <Image className="contact-robot" src="/assets/images/ab/galaxy-contact.webp" alt="" width={627} height={627}/>
   </header>
   <div className="contact-actions">
    <Link className="btn" href={localePath(locale,PROJECT_REQUEST_PATH)}><FolderIcon/>{fa ? "شروع پروژه" : "Start a project"} ↗</Link>

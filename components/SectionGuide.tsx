@@ -23,7 +23,7 @@ export default function SectionGuide({section, locale}: {section: keyof typeof g
                 <strong>{locale === "fa" ? "حامد AB" : "Hamed AB"}</strong>
                 <p>{message}</p>
             </figcaption>
-            <Image className="section-guide-character" src="/assets/images/ab/ab-hero.webp"
+            <Image className="section-guide-character" src="/assets/images/ab/galaxy.webp"
                 alt="" width={1536} height={1024}/>
         </figure>
     );

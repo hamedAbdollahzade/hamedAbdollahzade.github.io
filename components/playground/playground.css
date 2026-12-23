@@ -50,7 +50,7 @@
 .lab-bars button[aria-pressed=false] i { opacity:.55; }
 .lab-bars button:hover i { opacity:1; }
 .lab-jump { display:none; color:var(--brand); }
-.lab-bars i { width:100%; min-height:3px; border-radius:6px 6px 0 0; background:linear-gradient(#78eef5,#167893); }
+.lab-bars i { width:100%; min-height:3px; border-radius:6px 6px 0 0; background:linear-gradient(#d5afff,#167893); }
 .lab-bars small { position:absolute; top:100%; width:100%; text-align:center; }
 .lab-live strong::before { content:""; display:inline-block; width:8px; height:8px; border-radius:50%; margin-inline-end:8px; background:#76efbe; }
 .lab-empty { border:1px dashed var(--line-strong); border-radius:14px; padding:18px; }
